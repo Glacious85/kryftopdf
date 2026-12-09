@@ -117,7 +117,7 @@ li .p{font-size:13px;color:var(--mut);white-space:nowrap}
     <aside>
       <div class="slab"><b id="cnt">0</b><span id="cntl">στοιχεία θα κρυφτούν</span></div>
       <div class="kw"><label for="preset">Για ποιον είναι το έγγραφο;</label>
-        <select id="preset" class="btn wide"><option value="all">Κρύψε όλα τα στοιχεία</option><option value="landlord">Ιδιοκτήτη ή μεσίτη (ενοικίαση)</option><option value="accountant">Λογιστή</option><option value="employer">Εργοδότη</option><option value="partner">Συνεργάτη ή τρίτο πρόσωπο</option></select>
+        <select id="preset" class="btn wide"><option value="all">Κρύψε όλα τα στοιχεία</option><option value="applicant">Ιδιοκτήτη ή μεσίτη: αίτηση ενοικίασης</option><option value="landlord">Ιδιοκτήτη: υπογραφή μίσθωσης</option><option value="employer">Εργοδότη (πρόσληψη)</option><option value="accountant">Λογιστή</option><option value="official">Τράπεζα, συμβολαιογράφο ή δημόσια υπηρεσία</option><option value="partner">Κάποιον άλλον</option></select>
         <p class="small" id="presetNote"></p></div>
       <div class="chips" id="chips"></div>
       <div class="kw"><label for="wm">Υδατογράφημα πάνω στο έγγραφο <span class="small">(προαιρετικό)</span></label>
@@ -446,10 +446,12 @@ function bindCanvas(p){
 /* ---------- έτοιμες επιλογές ανά παραλήπτη (ελαχιστοποίηση δεδομένων) ---------- */
 const PRESETS={
   all:{keep:[],note:'',wm:''},
-  landlord:{keep:['name'],note:'Μένει ορατό μόνο το ονοματεπώνυμο. Ο ιδιοκτήτης συνήθως δεν χρειάζεται ΑΦΜ, ΑΜΚΑ, αριθμό ταυτότητας ή λογαριασμούς.',wm:'Μόνο για την αίτηση ενοικίασης'},
-  accountant:{keep:['name','afm','amka','ama','addr','dob','gemi','akin'],note:'Μένουν ορατά όσα χρειάζεται για δηλώσεις: όνομα, ΑΦΜ, ΑΜΚΑ, μητρώα, διεύθυνση, ακίνητα. Κρύβονται τράπεζα, κάρτες, ταυτότητα, τηλέφωνα.',wm:'Μόνο για χρήση από το λογιστικό γραφείο'},
-  employer:{keep:['name','afm','amka','ama','iban','addr','phone','email','dob'],note:'Μένουν ορατά όσα χρειάζεται η μισθοδοσία: όνομα, ΑΦΜ, ΑΜΚΑ, ΑΜΑ, IBAN, στοιχεία επικοινωνίας. Κρύβονται ταυτότητα, κάρτες, ακίνητα, οχήματα.',wm:'Μόνο για την πρόσληψη'},
-  partner:{keep:['name'],note:'Μένει ορατό μόνο το όνομα. Για τράπεζα ή συμβολαιογράφο συνήθως χρειάζεται πλήρες αντίγραφο: εκεί μην κρύβεις τίποτα.',wm:'Μόνο για τον σκοπό της συνεργασίας'}};
+  applicant:{keep:['name'],note:'Πριν από τη συμφωνία ο ιδιοκτήτης ή ο μεσίτης χρειάζεται μόνο να ξέρει ποιος είσαι. Την ταυτότητα μπορείς να την επιδείξεις, χωρίς να δώσεις αντίγραφο.',wm:'Μόνο για την αίτηση ενοικίασης'},
+  landlord:{keep:['name','afm'],note:'Ο ιδιοκτήτης δηλώνει τη μίσθωση στην ΑΑΔΕ με τον ΑΦΜ του ενοικιαστή, άρα ο ΑΦΜ μένει ορατός. Τα υπόλοιπα (ΑΜΚΑ, ταυτότητα, τράπεζα) δεν χρειάζονται.',wm:'Μόνο για τη σύνταξη και δήλωση της μίσθωσης'},
+  employer:{keep:['name','afm','amka','ama','adt','dob','addr','iban','phone','email'],note:'Για την πρόσληψη ο εργοδότης χρειάζεται ταυτότητα, ΑΦΜ, ΑΜΚΑ και IBAN, γιατί ο μισθός πληρώνεται υποχρεωτικά σε τραπεζικό λογαριασμό. Κρύβονται κάρτες, ακίνητα, οχήματα.',wm:'Μόνο για την πρόσληψη'},
+  accountant:{keep:['name','afm','amka','iban','phone','email','adt','addr','dob','card','plate','lic','gemi','ama','paroxi','akin'].filter(c=>c!=='card'),note:'Ο λογιστής συνήθως χρειάζεται πλήρη στοιχεία: για τις δηλώσεις σου, και γιατί ο νόμος για το ξέπλυμα χρήματος τον υποχρεώνει να ταυτοποιεί τους πελάτες του. Κρύβονται μόνο αριθμοί καρτών. Στοιχεία τρίτων προσώπων κρύψ\' τα με το χέρι.',wm:'Μόνο για χρήση από το λογιστικό γραφείο'},
+  official:{keep:['name','afm','amka','iban','phone','email','adt','addr','dob','card','plate','lic','gemi','ama','paroxi','akin'],note:'Τράπεζες, συμβολαιογράφοι και δημόσιες υπηρεσίες συνήθως έχουν νομική υποχρέωση να δουν πλήρες έγγραφο. Αν κρύψεις στοιχεία, η αίτηση μπορεί να απορριφθεί. Βάλε μόνο υδατογράφημα.',wm:'Μόνο για την υπόθεση με αριθμό …'},
+  partner:{keep:['name'],note:'Για οποιονδήποτε άλλον ισχύει ο κανόνας της ελαχιστοποίησης: δώσε μόνο ό,τι χρειάζεται για τον σκοπό. Αν ζητήσει κάτι παραπάνω, ρώτα γιατί.',wm:'Μόνο για τον σκοπό για τον οποίο στάλθηκε'}};
 let preset='all';
 function applyPreset(){const P=PRESETS[preset];for(const d of dets){if(d.cat==='manual'||d.cat==='kw')continue;d.on=!P.keep.includes(d.cat)&&!d.weak}
   $('#presetNote').textContent=P.note}
