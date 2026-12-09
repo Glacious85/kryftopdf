@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 3h20l11 11v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23101418'/%3E%3Crect x='8' y='17' width='33' height='12' fill='%23ffd84a'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<title>KryftoPDF – απόκρυψη προσωπικών δεδομένων</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#101418">
+<meta property="og:image" content="https://kryftopdf.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kryftopdf.pages.dev/app/">
+<meta property="og:site_name" content="KryftoPDF"><meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kryftopdf.pages.dev/app/">
+<meta property="og:title" content="KryftoPDF – απόκρυψη προσωπικών δεδομένων">
+<meta name="description" content="Ανέβασε PDF ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
+<meta property="og:description" content="Ανέβασε PDF ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
+<meta name="claude:search" content="Εργαλείο που κρύβει ευαίσθητα στοιχεία από ελληνικά έγγραφα PDF και φωτογραφίες, όπως ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα, email και διευθύνσεις. Ο χρήστης ανεβάζει ένα αρχείο, ελέγχει τα στοιχεία που βρέθηκαν, σημαδεύει κι άλλα με το χέρι ή γράφει ονόματα για απόκρυψη, και κατεβάζει καθαρό PDF. Διαβάζει και σκαναρισμένα έγγραφα με OCR. Λευκή, λιτή εμφάνιση με κίτρινο μαρκαδόρο και μαύρες μπάρες απόκρυψης. Redaction tool, GDPR anonymizer.">
+<style>
+/* VOICE: calm, exact, trustworthy – a tool for paperwork
+   IDEA: the redaction marker – yellow highlight that becomes a black bar
+   PICTURE: the working document itself, with live bars over the data
+   COLOUR and TYPE: white, ink #101418, one warm yellow #ffd84a slab; Manrope
+   LAYOUT: tool first; findings column beside the pages, stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#e9edf1);--mut:light-dark(#56606b,#9aa4ae);--line:light-dark(#e1e5ea,#29313a);--card:light-dark(#f4f6f8,#171d23);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{line-height:1.08;text-wrap:balance;margin:0;font-weight:800}
+button,.btn{font:600 16px Manrope,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+select.btn{appearance:none;-webkit-appearance:none;padding-right:38px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23101418' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center}
+button:focus-visible,.btn:focus-within,input:focus-visible{outline:3px solid #1971c2;outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-weight:800;font-size:20px}
+.mark{width:40px;height:40px}
+h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
+.lead{color:var(--mut);max-width:60ch;margin:12px 0 0}
+.drop{margin-top:28px;border:2px dashed var(--line);border-radius:16px;padding:clamp(20px,4vw,40px);display:grid;gap:16px;justify-items:start;background:var(--card);transition:border-color .2s}
+.drop.over{border-color:var(--ink)}
+.drop strong{font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+#status{min-height:24px;font-weight:600}
+.cam{display:none}@media (pointer:coarse){.cam{display:inline-flex}}
+</style>
+<header class="band"><div class="wrap">
+  <a class="top" href="../index.html" style="color:inherit;text-decoration:none"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l11 11v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><rect x="15" y="34" width="14" height="3.4" rx="1.7" fill="currentColor" opacity=".28"/><path d="M9 14c6-3 12 2 18-1s9 1 14-1v13c-5 3-9-1-14 2s-12-2-18 1z" fill="#ffd84a"/></svg>KryftoPDF</a>
+  <h1>Κρύψε ΑΦΜ, ΑΜΚΑ και διευθύνσεις πριν στείλεις ένα έγγραφο</h1>
+  <p class="lead">Ανέβασε PDF ή φωτογραφία. Το εργαλείο βρίσκει τα ευαίσθητα στοιχεία, εσύ ελέγχεις, και κατεβάζεις καθαρό αρχείο. Τίποτα δεν ανεβαίνει σε server: όλη η επεξεργασία γίνεται στη συσκευή σου.</p>
+  <div class="drop" id="drop">
+    <strong>Ρίξε εδώ ένα ή περισσότερα έγγραφα</strong>
+    <div class="row">
+      <label class="btn pri">Επιλογή αρχείων<input id="file" type="file" multiple accept=".pdf,application/pdf,image/jpeg,image/png,image/webp"></label>
+      <label class="btn cam">Φωτογράφισε έγγραφο<input id="cam" type="file" accept="image/*" capture="environment"></label>
+      <select id="sample" class="btn" aria-label="Άνοιξε ένα δείγμα εγγράφου"><option value="">Δοκίμασε με δείγμα…</option><option value="ekkatharistiko">Εκκαθαριστικό εφορίας</option><option value="symfonitiko">Συμφωνητικό μίσθωσης</option><option value="e9">Έντυπο Ε9</option><option value="misthodosia">Απόδειξη μισθοδοσίας</option><option value="revma">Λογαριασμός ρεύματος</option></select>
+    </div>
+    <span class="small">PDF, JPG ή PNG · ένα ή πολλά αρχεία μαζί, έως 20</span>
+  </div>
+  <p id="status" role="status"></p>
+</div></header>
+
+<style>
+#ws{display:none;border-top:1px solid var(--line)}
+#ws.on{display:block}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.bar .row{max-width:1240px;margin:0 auto}
+.sp{flex:1}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;max-width:1240px;margin:0 auto}
+.slab{background:var(--y);color:#101418;border-radius:14px;padding:18px 20px}
+.slab b{display:block;font-size:52px;line-height:1;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.chip{min-height:36px;padding:0 12px;font-size:14px;border-radius:99px}
+.chip i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.chip[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.chip[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--line)}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+li label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--card);cursor:pointer;min-height:48px}
+li input{width:20px;height:20px;accent-color:#101418}
+li .t{overflow-wrap:anywhere;font-weight:600}
+li .c{font-size:13px;color:var(--mut);display:block;font-weight:400}
+li .p{font-size:13px;color:var(--mut);white-space:nowrap}
+.kw label{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.kw input{flex:1;min-height:44px;font:16px Manrope,system-ui,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.kw .chips{margin:10px 0 0}
+.kw{margin:0 0 16px}.kw .small{margin:6px 0 0;color:var(--mute,#5b6570);font-size:13px;line-height:1.45}select.btn.wide{width:100%;text-align:left}
+.note{background:var(--card);border-left:4px solid var(--y);padding:12px 14px;border-radius:8px;font-size:14px;margin:12px 0}
+.pages{display:grid;gap:24px}
+.pg{position:relative;background:#fff;box-shadow:0 1px 3px #0002,0 8px 30px #0001;border-radius:4px;overflow:hidden}
+.pg canvas{display:block;width:100%;height:auto;touch-action:pan-x pan-y pinch-zoom}
+.draw .pg canvas{touch-action:none;cursor:crosshair}
+.fh{margin:8px 0 -10px;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.pg span{position:absolute;right:10px;bottom:8px;font-size:13px;color:#56606b;background:#fffd;padding:2px 8px;border-radius:6px}
+@media(max-width:600px){.bar .row{gap:6px}.bar button{font-size:14px;padding:0 11px;min-height:40px}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.pages{order:-1}.bar .sp{display:none}}
+</style>
+<section id="ws">
+  <div class="bar"><div class="row">
+    <button id="prev" aria-pressed="false">Τελική όψη</button>
+    <button id="drawBtn" aria-pressed="false">Σημάδεψε με το χέρι</button>
+    <button id="undo">Αναίρεση</button>
+    <span class="sp"></span>
+    <button id="reset">Νέο αρχείο</button>
+    <button id="save" class="pri">Κατέβασε καθαρό PDF</button>
+  </div></div>
+  <div class="band"><div class="grid">
+    <aside>
+      <div class="slab"><b id="cnt">0</b><span id="cntl">στοιχεία θα κρυφτούν</span></div>
+      <div class="kw"><label for="preset">Για ποιον είναι το έγγραφο;</label>
+        <select id="preset" class="btn wide"><option value="all">Κρύψε όλα τα στοιχεία</option><option value="landlord">Ιδιοκτήτη ή μεσίτη (ενοικίαση)</option><option value="accountant">Λογιστή</option><option value="employer">Εργοδότη</option><option value="partner">Συνεργάτη ή τρίτο πρόσωπο</option></select>
+        <p class="small" id="presetNote"></p></div>
+      <div class="chips" id="chips"></div>
+      <div class="kw"><label for="wm">Υδατογράφημα πάνω στο έγγραφο <span class="small">(προαιρετικό)</span></label>
+        <div class="row"><input id="wm" placeholder="π.χ. Μόνο για ενοικίαση · Δεκ. 2026" autocomplete="off" maxlength="70"><button type="button" id="wmSug">Πρότεινε</button></div>
+        <p class="small">Γράφεται λοξά σε όλες τις σελίδες και δεν σβήνεται, ώστε το αντίγραφο να μη χρησιμοποιηθεί για άλλο σκοπό.</p></div>
+      <form id="kwf" class="kw"><label for="kwi">Κρύψε επίσης μια λέξη ή ένα όνομα</label>
+        <div class="row"><input id="kwi" placeholder="π.χ. Παπαδοπούλου" autocomplete="off"><button>Πρόσθεσε</button></div>
+        <div id="kwl" class="chips"></div></form>
+      <div id="notes"></div>
+      <ul id="list"></ul>
+      <p class="small">Πάτα ένα κουτί πάνω στη σελίδα για να το αφήσεις ορατό ή να το ξανακρύψεις. Με το «Σημάδεψε με το χέρι» σέρνεις για να καλύψεις ό,τι άλλο θέλεις.</p>
+    </aside>
+    <div class="pages" id="pages"></div>
+  </div></div>
+</section>
+
+<style>
+.how{border-top:1px solid var(--line)}
+.how .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px;margin-top:20px}
+.how h2{font-size:clamp(24px,3vw,32px)}
+.how h3{margin:0 0 6px;font-size:17px}
+.how p{margin:0;color:var(--mut)}
+</style>
+<section class="band how"><div class="wrap">
+  <h2>Τι κρύβει και πώς</h2>
+  <div class="cols">
+    <div><h3>Αριθμοί με έλεγχο εγκυρότητας</h3><p>Ο ΑΦΜ ελέγχεται με το ψηφίο ελέγχου του, το ΑΜΚΑ με την ημερομηνία και τον αλγόριθμο Luhn, το IBAN με τον έλεγχο mod‑97. Έτσι δεν κρύβονται τυχαίοι αριθμοί.</p></div>
+    <div><h3>Στοιχεία επικοινωνίας και ταυτότητας</h3><p>Κινητά και σταθερά, email και αριθμοί ταυτότητας. Διευθύνσεις με ή χωρίς ετικέτα, ονόματα μετά από «Ονοματεπώνυμο:» ή «κ.». Γράψε ένα όνομα πελάτη και κρύβεται παντού στο έγγραφο.</p></div>
+    <div><h3>Πραγματική διαγραφή</h3><p>Το PDF που κατεβάζεις φτιάχνεται από εικόνα της σελίδας με τις μαύρες μπάρες. Το κρυμμένο κείμενο δεν υπάρχει πια μέσα στο αρχείο, ούτε με αντιγραφή-επικόλληση.</p></div>
+  </div>
+  <p class="small" style="margin-top:24px">Φωτογραφίες και σκαναρισμένα PDF διαβάζονται με αναγνώριση κειμένου (OCR) στη συσκευή σου. Η αναγνώριση δεν είναι τέλεια, γι' αυτό ελέγχεις πάντα τη σελίδα πριν κατεβάσεις.</p>
+</div></section>
+
+<footer class="af" style="border-top:1px solid var(--line);padding:22px max(5vw,16px);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between"><span>© 2026 KryftoPDF</span><span><a href="../index.html" style="color:inherit">Αρχική</a> · <a style="color:inherit" href="../aporrito/index.html">Απόρρητο</a> · <a style="color:inherit" href="../oroi/index.html">Όροι χρήσης</a></span></footer>
+
+<script src="../lib/pdfjs/pdf.min.js"></script>
+<script src="../lib/jspdf/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS={afm:['ΑΦΜ','#e8590c'],amka:['ΑΜΚΑ','#c2255c'],adt:['Αρ. ταυτότητας','#7048e8'],iban:['IBAN','#1971c2'],phone:['Τηλέφωνο','#0c8599'],email:['Email','#2f9e44'],name:['Ονοματεπώνυμο','#9c36b5'],addr:['Διεύθυνση','#b35c00'],dob:['Ημ. γέννησης','#d6336c'],card:['Αρ. κάρτας','#1864ab'],plate:['Πινακίδα','#5f3dc4'],lic:['Αρ. διπλώματος','#862e9c'],gemi:['ΓΕΜΗ','#e67700'],ama:['Αρ. μητρώου','#a61e4d'],paroxi:['Αρ. παροχής','#087f5b'],akin:['ΑΤΑΚ / ΚΑΕΚ','#5c7cfa'],kw:['Δική σου λέξη','#5c940d'],manual:['Με το χέρι','#495057']};
+let pages=[],files=[],curFile=0,dets=[],kws=[],nid=1,preview=false,drawMode=false,fileBase='eggrafo',drag=null;
+const IN_CLAUDE=!!(window.claude&&window.claude.use);
+const dlP=IN_CLAUDE?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
+const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+const abs=u=>new URL(u,location.href).href;
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)});
+/* OCR για σκαναρισμένες σελίδες και φωτογραφίες: τρέχει στη συσκευή με tesseract.js */
+async function ocrPages(list){
+  if(!window.Tesseract)await loadScript('../lib/tesseract/tesseract.min.js');
+  let cur=0;status('Φορτώνω την αναγνώριση κειμένου. Την πρώτη φορά θέλει λίγα δευτερόλεπτα…');
+  const w=await withTimeout(Tesseract.createWorker('ell+eng',1,{workerPath:abs('../lib/tesseract/worker.min.js'),corePath:abs('../lib/tesseract-core'),langPath:abs('../lib/lang'),workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')status(`Διαβάζω τη σελίδα ${cur} (${Math.round(m.progress*100)}%)…`)}}),90000);
+  try{for(const p of list){cur=p.i+1;const {data}=await withTimeout(w.recognize(p.base),180000);
+    p.lines=(data.lines||[]).map(l=>mkLine(l.words.filter(x=>x.text.trim()).map(x=>({str:x.text,x:x.bbox.x0,y:x.bbox.y0,w:x.bbox.x1-x.bbox.x0,h:x.bbox.y1-x.bbox.y0})))).filter(L=>L.toks.length);
+    p.ocr=true}}
+  finally{w.terminate()}
+}
+const status=t=>{$('#status').textContent=t};
+
+/* ---------- έλεγχοι εγκυρότητας ---------- */
+const afmSum=s=>{let m=0;for(let i=0;i<8;i++)m+=+s[i]*2**(8-i);return m%11%10};
+const afmOk=s=>!/^(\d)\1{8}$/.test(s)&&afmSum(s)===+s[8];
+const luhn=s=>{let t=0;for(let i=0;i<s.length;i++){let d=+s[s.length-1-i];if(i%2){d*=2;if(d>9)d-=9}t+=d}return t%10===0};
+const amkaOk=s=>{const d=+s.slice(0,2),m=+s.slice(2,4);return d>=1&&d<=31&&m>=1&&m<=12&&luhn(s)};
+const mod97=s=>{let r=0;for(const ch of s)r=(r*10+ +ch)%97;return r};
+const ibanNum=s=>(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);
+const ibanOk=s=>/^GR\d{25}$/.test(s)&&mod97(ibanNum(s))===1;
+const nrm=s=>s.split('').map(c=>(c.normalize('NFD').replace(/\p{M}/gu,'')[0]||c).toLowerCase()[0]).join('').replace(/σ(?![\p{L}])/gu,'ς');
+
+/* ---------- εντοπισμός ανά γραμμή ---------- */
+const STOP=/\s(?:α\.?φ\.?μ|δ\.?ο\.?υ|α\.?μ\.?κ\.?α|α\.?δ\.?τ|τηλ|κιν|ιβαν|διευθυνση|δ\/νση|ημ\/ν|ημερομηνια|γεννησ|πινακιδ|γ\.?ε\.?μ\.?η|α\.?μ\.?α|παροχ|διπλωμ|επαγγελμα|ιδιοτητα|α\.?τ\.?α\.?κ|κ\.?α\.?ε\.?κ|πατρωνυμο|μητρωνυμο|ονομα\s+πατ|ποσοστο|αρμοδια|εκπροσωπος)/,STOPL=/\s(?:e-?mail|iban)/;
+/* το OCR μπερδεύει ελληνικά και λατινικά γράμματα που μοιάζουν: συγκρίνουμε και στις δύο μορφές */
+const L2G={a:'α',b:'β',e:'ε',h:'η',i:'ι',k:'κ',m:'μ',n:'ν',o:'ο',p:'ρ',t:'τ',x:'χ',y:'υ',z:'ζ'},G2L={};for(const k in L2G)G2L[L2G[k]]=k;
+const mapc=(s,M)=>s.split('').map(c=>M[c]||c).join('');
+function scanLine(t){
+  const n0=nrm(t),n=mapc(n0,L2G),nL=mapc(n0,G2L),out=[];let m;
+  const add=(cat,a,b,weak)=>{if(b>a)out.push({cat,a,b,weak:!!weak})};
+  const R=(re,src,fn)=>{re.lastIndex=0;while((m=re.exec(src)))fn(m)};
+  const stop=a=>{const x=[n.slice(a).search(STOP),nL.slice(a).search(STOPL),n.slice(a).indexOf('¦')].filter(v=>v>=0);return x.length?a+Math.min(...x):n.length};
+  const hdr=n.includes('¦')&&(n.match(LBL_G)||[]).length>=2;
+  const lab=(re,cat,src=n)=>R(re,src,m=>{if(hdr)return;const a=m.index+m[0].length;let b=stop(a);while(b>a&&/[\s,;¦:]/.test(t[b-1]))b--;const v=n.slice(a,b).trim();if(!v||/^[:¦\-–]/.test(v)||/^(?:ο|η|οι|του|της|των)\s/.test(v)||LBL_ANY.test(v)||!/[\p{L}\d]/u.test(v))return;add(cat,a,b)});
+  /* χωρίς ετικέτα: «πιθανοί», γιατί κωδικοί σε λογαριασμούς μπορεί να περνούν κατά τύχη τον έλεγχο */
+  R(/(?<!\d)\d{9}(?!\d)/g,t,m=>afmOk(m[0])&&add('afm',m.index,m.index+9,true));
+  R(/(?<!\d)\d{11}(?!\d)/g,t,m=>amkaOk(m[0])&&add('amka',m.index,m.index+11,true));
+  R(/GR\s?[\dOo]{2}(?:\s?[\dOo]{1,4}){5,9}(?![\dOo])/gi,t,m=>{const v=m[0].toUpperCase().replace(/\s/g,'').replace(/(?<=..)O/g,'0');if(ibanOk(v))add('iban',m.index,m.index+m[0].length)});
+  R(/i\.?\s?b\.?\s?a\.?\s?n\.?\s*[:.¦]?\s*/g,nL,m=>{const a=m.index+m[0].length,v=t.slice(a).match(/^[A-Za-z]{2}\s?[\dOo]{2}(?:\s?[\dA-Za-z]{1,4}){3,8}/);if(v)add('iban',a,a+v[0].replace(/\s+$/,'').length)});
+  R(/(?<![\d+])(?:(?:\+|00)30[\s-]?)?(?:69\d|2\d\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)/g,t,m=>add('phone',m.index,m.index+m[0].length));
+  R(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,t,m=>add('email',m.index,m.index+m[0].length));
+  /* αριθμός ταυτότητας: μόνο όταν η ίδια γραμμή έχει ετικέτα, γιατί κωδικοί σε λογαριασμούς μοιάζουν πολύ */
+  if(/α\.?\s?δ\.?\s?τ|ταυτοτητ(?!ας\s+ακινητ)|διαβατηρ|αρ\.?\s?δελτιου|εγγραφου/.test(n))R(/(?<![\p{L}\d])[Α-ΩA-Z]{1,2}[\s-]?\d{6,7}(?!\d)/gu,t,m=>add('adt',m.index,m.index+m[0].length));
+  lab(/(?<![\p{L}])(?:ονοματεπωνυμο|επωνυμο|ονομα|πατρωνυμο|μητρωνυμο|ονοματεπ\.|πελατης|συνδρομητης|δικαιουχος|κατοχος|ασφαλισμενος|εργαζομενος|μισθωτης|εκμισθωτης|εκμισθωτρια|ονομα\s+πατ(?:ερα|ρος)|ονομα\s+μητ(?:ερας|ρος))(?:\s*\/\s*[a-z ]{2,20})?(?:\s+(?:φορ\/νου|φορολογουμενου|υποχρεου|συζυγου(?:\/μσσ)?|η\s+επωνυμια|εργαζομενου|μισθωτη|εκμισθωτη|πατερα|μητερας|πατρος|μητρος)){0,2}\s*[:¦]\s*/gu,'name');
+  lab(/(?<![\p{L}])(?:ταχυδρομικη\s+διευθυνση|διευθυνση(?:\s+(?:κατοικιας|ακινητου|επικοινωνιας|αλληλογραφιας|παροχης|μισθιου)){0,2}|δ\/νση(?:\s+κατοικιας)?|κατοικια|οδος(?:\s*-\s*αριθμος)?)\s*[:¦]\s*/gu,'addr');
+  R(/τ\.?\s?κ\.?\s*[:¦]?\s*(\d{3}\s?\d{2})(?!\d)/g,n,m=>add('addr',m.index+m[0].length-m[1].length,m.index+m[0].length));
+  /* αριθμοί με ετικέτα: κρύβονται ακόμη κι αν το OCR διάβασε λάθος ένα ψηφίο */
+  const labNum=(re,cat,len)=>R(re,n,m=>{const a=m.index+m[0].length,mm=t.slice(a).match(/^[\dOo ]+/);if(!mm)return;let b=a,c=0;for(const ch of mm[0]){if(/[\dOo]/.test(ch)){if(c===len+2)break;c++}else if(c>=len)break;b++}while(b>a&&t[b-1]===' ')b--;if(c>=len-1)add(cat,a,b)});
+  labNum(/(?:α\.?\s?φ\.?\s?μ\.?|αριθμος\s+φορολογικου\s+μητρωου)(?:\s*\(α\.?φ\.?μ\.?\))?(?:\s+(?:εκμισθωτη|μισθωτη|υποχρεου|συζυγου|εργαζομενου|εργοδοτη|δικαιουχου|φορ\/νου))?\s*[:¦]?\s*/g,'afm',9);
+  labNum(/α\.?\s?μ\.?\s?κ\.?\s?α\.?\s*[:¦]?\s*/g,'amka',11);
+  /* «ΑΦΜ - ΟΝΟΜΑΤΕΠΩΝΥΜΟ», όπως στο εκκαθαριστικό (πράξη προσδιορισμού) και στα υποσέλιδά του */
+  R(/(?<![\d\p{L}])(\d{9})\s*[-–]\s*(\p{Lu}[\p{Lu}'.]+(?:[ ]+\p{Lu}[\p{Lu}'.]+){1,3})(?![\p{L}])/gu,t,m=>{add('afm',m.index,m.index+9);const s=m.index+m[0].length-m[2].length;add('name',s,s+m[2].length)});
+  /* συμφωνητικά: «ο/η Όνομα Επώνυμο του Πατρός και της Μητρός» */
+  R(/(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+του\s+(\p{Lu}\p{Ll}+)\s+και\s+της\s+(\p{Lu}\p{Ll}+)/gud,t,m=>{add('name',m.indices[1][0],m.indices[1][1]);add('name',m.indices[2][0],m.indices[3][1])});
+  /* επιπλέον στοιχεία */
+  const MON='(?:ιανουαριου|φεβρουαριου|μαρτιου|απριλιου|μαιου|ιουνιου|ιουλιου|αυγουστου|σεπτεμβριου|οκτωβριου|νοεμβριου|δεκεμβριου)';
+  R(new RegExp('(?:ημερομηνια\\s+γεννησης(?:\\s*\\/\\s*date of birth)?|ημ\\/?νια\\s+γεννησης|ημ\\.?\\s?γεν(?:νησης)?\\.?|γεννηθηκε|γενν\\.)\\s*[:.¦]?\\s*(?:την\\s+|στις\\s+)?(\\d{1,2}[\\/.\\- ]\\d{1,2}[\\/.\\- ](?:19|20)?\\d{2}|\\d{1,2}\\s+'+MON+'\\s+(?:19|20)\\d{2})','g'),n,m=>add('dob',m.index+m[0].length-m[1].length,m.index+m[0].length));
+  R(/(?<![\d\p{L}])(?:\d{4}[ -]){3}\d{4}(?!\d)/gu,t,m=>{const d=m[0].replace(/\D/g,'');if(/^[2-6]/.test(d)&&!/^(\d)\1+$/.test(d)&&luhn(d))add('card',m.index,m.index+m[0].length)});
+  const plateLab=/πινακιδ|αρ\.?\s?κυκλοφοριας|αριθμος\s+κυκλοφοριας|αρ\.?\s?οχηματος|οχημα/.test(n);
+  R(/(?<![\p{L}\d])[ΑΒΕΖΗΙΚΜΝΟΡΤΥΧABEZHIKMNOPTYX]{3}[ -]?[1-9]\d{3}(?![\d\p{L}])/gu,t,m=>add('plate',m.index,m.index+m[0].length,!plateLab));
+  const labVal=(re,cat,min)=>R(re,n,m=>{const a=m.index+m[0].length,mm=t.slice(a).match(/^[A-ZΑ-Ωa-zα-ω0-9][A-ZΑ-Ω0-9 \-\/.]{3,24}/);if(!mm)return;let v=mm[0].replace(/[\s\-\/.]+$/,'');const w=v.match(/^(?:[A-ZΑ-Ω]{0,3}[ \-]?)?[0-9][0-9 \-\/.]*[0-9]/);if(!w)return;v=w[0];if(v.replace(/\D/g,'').length>=min)add(cat,a,a+v.length)});
+  labVal(/(?:αρ\.?\s?)?(?:διπλωματος\s+οδηγησης|διπλωμα\s+οδηγησης|αδειας\s+οδηγησης|αδεια\s+οδηγησης|αρ\.?\s?διπλωματος)\s*(?:αρ\.?|αριθμος)?\s*[:.#¦]?\s*/g,'lic',5);
+  labVal(/(?:αρ\.?\s?)?γ\.?\s?ε\.?\s?μ\.?\s?η\.?\s*(?:αρ\.?|αριθμος)?\s*[:.#¦]?\s*/g,'gemi',8);
+  labVal(/(?<!\p{L})(?:α\.?\s?μ\.?\s?α\.?(?:\s+(?:εφκα|ι\.?κ\.?α\.?))?|αμ\s+ι\.?κ\.?α|αμ\s+εφκα|αρ\.?\s?μητρωου(?:\s+ασφαλισμενου)?|αριθμος\s+μητρωου|α\.?μ\.?\s?(?:ι\.?κ\.?α|εφκα|οαεε|ετααα|τσμεδε))\s*[:.#¦]?\s*/gu,'ama',5);
+  labVal(/(?:(?:αρ\.?\s?παροχης|αριθμος?\s+παροχης)(?:\s+(?:ηλεκτρικου\s+)?(?:ηλεκτροδοτησης|ρευματος|νερου|δ\.?ε\.?η\.?|δεδδηε))?|αρ\.?\s?παροχ\.?|κωδ\.?\s?παροχης|αρ\.?\s?υδρομετρου|αριθμος\s+υδρομετρου|αρ\.?\s?μετρητη)\s*[:.#¦]?\s*/g,'paroxi',6);
+  /* ακίνητα: ΑΤΑΚ και ΚΑΕΚ (Ε9, δηλώσεις μίσθωσης, συμβόλαια) */
+  labVal(/(?<!\p{L})(?:α\.?\s?τ\.?\s?α\.?\s?κ\.?|αριθμος\s+ταυτοτητας\s+ακινητου)(?:\s*\(α\.?τ\.?α\.?κ\.?\))?\s*[:.#¦]?\s*/gu,'akin',7);
+  labVal(/(?<!\p{L})κ\.?\s?α\.?\s?ε\.?\s?κ\.?\s*[:.#¦]?\s*/gu,'akin',10);
+  /* διευθύνσεις χωρίς ετικέτα */
+  R(/(?<!\p{L})(?:οδος|οδο|οδ\.|λεωφορος|λεωφορο|λεωφ\.|πλατεια|πλ\.)(?!\p{L})\s*[\p{L}.' ]{2,40}?\s\d{1,4}(?![\d\p{L}])/gu,n,m=>add('addr',m.index,m.index+m[0].length));
+  R(/(?<![\p{L}\d])\p{Lu}[\p{L}.]+(?:\s\p{Lu}[\p{L}.]+){0,2}\s\d{1,4}[α-ωΑ-Ω]?,\s?(?:(?:Τ\.?\s?Κ\.?\s?)?\d{3}\s?\d{2}\s\p{Lu}\p{L}+|\p{Lu}\p{L}+(?:,?\s?(?:Τ\.?\s?Κ\.?)?\s?\d{3}\s?\d{2}(?!\d))?)/gu,t,m=>{if(!/^(αρθρ|παραγρ|σελιδ|κεφαλ|νομο|εδαφ|τευχ|σημει|πινακ)/.test(nrm(m[0])))add('addr',m.index,m.index+m[0].length)});
+  /* ονόματα μετά από «κ.», «κυρία», «κύριος» */
+  R(/(?<!\p{L})(?:[κΚ]\.|[κΚ]ας|[κΚ]ου|[κΚ]υρία|[κΚ]υρίου|[κΚ]ύριος|[κΚ]υρίας)\s+(\p{Lu}\p{L}+(?:[\s-]\p{Lu}\p{L}+){0,2})/gu,t,m=>add('name',m.index+m[0].length-m[1].length,m.index+m[0].length));
+  out.sort((p,q)=>(q.b-q.a)-(p.b-p.a)||(p.weak-q.weak));
+  const kept=[];for(const o of out)if(!kept.some(k=>o.a<k.b&&k.a<o.b))kept.push(o);
+  return kept;
+}
+function mkLine(toks){let o=0,text='';toks.forEach((k,i)=>{if(i){const p=toks[i-1],gap=k.x-(p.x+p.w),h=Math.max(p.h,k.h)||10;const sep=(gap>h*0.9)?' ¦ ':' ';text+=sep;o+=sep.length}k.o=o;text+=k.str;o+=k.str.length});return{toks,text}}
+function rectFor(L,a,b){
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  for(const k of L.toks){const s=k.o,e=s+k.str.length,p=Math.max(a,s),q=Math.min(b,e);if(q<=p)continue;const n=k.str.length||1;
+    x0=Math.min(x0,k.x+k.w*(p-s)/n);x1=Math.max(x1,k.x+k.w*(q-s)/n);y0=Math.min(y0,k.y);y1=Math.max(y1,k.y+k.h)}
+  const px=Math.max(6,(y1-y0)*.35),py=Math.max(3,(y1-y0)*.15);return x1>x0?{x:x0-px,y:y0-py,w:x1-x0+2*px,h:y1-y0+2*py}:null;
+}
+function kwDets(k){
+  const nk=nrm(k).trim();if(nk.length<2)return;
+  for(const p of pages)for(const L of p.lines){const ln=nrm(L.text);let i=ln.indexOf(nk);
+    while(i>=0){const r=rectFor(L,i,i+nk.length);if(r)dets.push({id:nid++,page:p.i,cat:'kw',kw:k,text:L.text.slice(i,i+nk.length),rects:[r],on:true});i=ln.indexOf(nk,i+nk.length)}}
+}
+/* ετικέτες που μπορεί να έχουν την τιμή τους από κάτω ή σε άλλη στήλη (φόρμες, πίνακες, ταυτότητες) */
+const LABELS=[
+  [/α\.?\s?φ\.?\s?μ\.?|αριθμος\s+φορολογικου\s+μητρωου/,'afm'],[/α\.?\s?μ\.?\s?κ\.?\s?α\.?/,'amka'],[/(?<![a-z])i\.?\s?b\.?\s?a\.?\s?n\.?/,'iban',1],
+  [/α\.?\s?δ\.?\s?τ\.?|αρ\.?\s?ταυτοτητας|αριθμος\s+ταυτοτητας|αρ\.?\s?δελτιου(?:\s+ταυτοτητας)?|αρ\.?\s?διαβατηριου|αριθμος\s+διαβατηριου|διαβατηριο\s+αρ|αρ(?:ιθμος|\.)?\s?εγγραφου|αριθμ\.?\s?ταυτοτητας/,'adt'],
+  [/ονοματεπωνυμο|επωνυμο(?:\s+(?:η|ή)\s+επωνυμια)?|ονομα(?:\s+πατ(?:ερα|ρος)|\s+μητ(?:ερας|ρος))?|πατρωνυμο|μητρωνυμο|πελατης|δικαιουχος|ασφαλισμενος|εργαζομενος/,'name'],
+  [/ταχυδρομικη\s+διευθυνση|διευθυνση(?:\s+(?:κατοικιας|ακινητου|επικοινωνιας))?|δ\/νση|κατοικια|οδος(?:\s*-\s*αριθμος)?|τ\.?\s?κ\.?(?![\p{L}])/,'addr'],[/ημερομηνια\s+γεννησης|ημ\/?νια\s+γεννησης|ημ\.?\s?γεν(?:νησης)?/,'dob'],
+  [/πινακιδα|αρ\.?\s?κυκλοφοριας|αριθμος\s+κυκλοφοριας/,'plate'],[/αρ\.?\s?διπλωματος|διπλωμα\s+οδηγησης|αδεια\s+οδηγησης/,'lic'],
+  [/(?:αρ\.?\s?)?γ\.?\s?ε\.?\s?μ\.?\s?η\.?/,'gemi'],[/(?:α\.?\s?μ\.?\s?α\.?|αρ\.?\s?μητρωου|αριθμος\s+μητρωου)(?:\s+(?:εφκα|ι\.?κ\.?α\.?|ασφαλισμενου))?/,'ama'],[/(?:αρ\.?\s?παροχης|αριθμος\s+παροχης)(?:\s+(?:ηλεκτροδοτησης|ρευματος|νερου|δ\.?ε\.?η\.?|δεδδηε))?/,'paroxi'],[/αριθμος\s+ταυτοτητας\s+ακινητου(?:\s*\(α\.?\s?τ\.?\s?α\.?\s?κ\.?\))?|α\.?\s?τ\.?\s?α\.?\s?κ\.?|κ\.?\s?α\.?\s?ε\.?\s?κ\.?/,'akin'],
+  [/τηλεφωνο|τηλ\.?|κινητο|κιν\.?/,'phone'],[/e-?mail|ηλ\.?\s?ταχυδρομειο/,'email',1]];
+const LBL_G=new RegExp('(?<![\\p{L}\\d])(?:'+LABELS.map(x=>x[0].source).join('|')+')(?![\\p{L}])','gu');
+const LBL_ANY=new RegExp('^(?:'+LABELS.map(x=>x[0].source).join('|')+')\\s*[:.]?','');
+function pendingLabels(L){
+  const n0=nrm(L.text),n=mapc(n0,L2G),nL=mapc(n0,G2L),res=[],hdrN=(n.match(LBL_G)||[]).length;
+  for(const [re,cat,lat] of LABELS){const src=lat?nL:n,g=new RegExp('(?<![\\p{L}\\d])(?:'+re.source+')\\s*[:.]?[ ]*','gu');let m;
+    while((m=g.exec(src))){const a=m.index,b=a+m[0].length;
+      /* μόνο αν μετά την ετικέτα δεν υπάρχει τιμή στην ίδια γραμμή, ή ακολουθεί άλλη ετικέτα */
+      const cell=n.slice(b).split('¦')[0].trim().replace(/^[-–\/]\s*/,''),cell0=n0.slice(b).split('¦')[0].trim();if(cell&&!LBL_ANY.test(cell)&&!/^\/?\s*[a-z .'\/]{0,30}$/.test(cell0))continue;
+      /* «ΕΤΙΚΕΤΑ ¦ τιμή» στην ίδια γραμμή: η τιμή είναι δεξιά, όχι από κάτω (εκτός αν η γραμμή είναι επικεφαλίδα πίνακα) */
+      if(!cell&&n.slice(b).includes('¦')&&hdrN<2)continue;
+      const tk=L.toks.find(k=>a>=k.o&&a<k.o+k.str.length+1)||L.toks[0],te=L.toks.find(k=>b-1>=k.o&&b-1<k.o+k.str.length+1)||tk;
+      res.push({cat,label:L.text.slice(a,b).trim()||'x',x0:tk.x,x1:te.x+te.w,y:tk.y,h:tk.h})}}
+  /* σε πίνακες με πολλές ετικέτες στη σειρά, κάθε ετικέτα «κρατά» μόνο τη δική της στήλη */
+  const all=[];{const g=new RegExp('(?<![\\p{L}\\d])(?:'+LABELS.map(x=>x[0].source).join('|')+')','gu');let m;for(const src of [n,nL]){g.lastIndex=0;while((m=g.exec(src))){const tk=L.toks.find(k=>m.index>=k.o&&m.index<k.o+k.str.length+1);if(tk)all.push(tk.x)}}}
+  const xs=[...new Set(all)].sort((a,b)=>a-b);
+  for(const P of res){const prev=xs.filter(x=>x<P.x0-1).pop(),next=xs.find(x=>x>P.x0+1);
+    P.lo=prev==null?-1e9:(prev+P.x0)/2;P.hi=next==null?1e9:next-P.h*.3}
+  return res;
+}
+function belowValue(p,li,P){
+  /* ψάχνω στις επόμενες 2 γραμμές, κάτω από την ετικέτα ή δεξιά της */
+  const prose=!p.lines[li].text.includes('¦');
+  for(let j=li+1;j<Math.min(p.lines.length,li+7);j++){const L=p.lines[j],t0=L.toks[0];if(!t0)continue;
+    if(t0.y-P.y>P.h*(prose?3.2:6.5))break;
+    /* συνέχεια επικεφαλίδας πίνακα (πιο πυκνή από τις γραμμές τιμών) */
+    let sel=L.toks.filter(k=>k.x+k.w>Math.max(P.lo,P.x0-P.h*1.5)&&k.x>=P.lo-1&&k.x<Math.min(P.hi,P.x0+Math.max(P.h*25,(P.x1-P.x0)*5))&&k.x+k.w<=P.hi+P.h*2);
+    /* σε κείμενο που αναδιπλώνεται, η τιμή πέφτει στην αρχή της επόμενης γραμμής */
+    if(!sel.length&&prose&&j===li+1)sel=L.toks.slice(0,6);
+    if(!sel.length)continue;
+    /* συνέχεια επικεφαλίδας πίνακα: πολύ κοντά, μόνο κεφαλαία γράμματα χωρίς αριθμούς */
+    if(!prose&&t0.y-P.y<P.h*1.45&&sel.every(k=>!/\d/.test(k.str)&&k.str===k.str.toUpperCase()))continue;
+    const cut=[sel[0]];for(let i=1;i<sel.length;i++){if(sel[i].x-(sel[i-1].x+sel[i-1].w)>P.h*2.5)break;cut.push(sel[i])}
+    const txt=cut.map(k=>k.str).join(' ');if(LBL_ANY.test(mapc(nrm(txt),L2G))||LBL_ANY.test(mapc(nrm(txt),G2L)))continue;
+    const L0=P.label.replace(/\s*\/.*$/,'').replace(/[\s¦]+$/,''),lab={str:/[:.]$/.test(L0)?L0:L0+':',x:cut[0].x-2,y:cut[0].y,w:1,h:cut[0].h},syn=mkLine([lab,...cut.map(k=>({...k}))]),off=lab.str.length+1;
+    const found=scanLine(syn.text).filter(f=>f.a>=off&&(f.cat===P.cat||(P.cat==='adt'&&f.cat==='adt')));
+    if(!found.length)continue;
+    const out=found.map(f=>({L:syn,f}));
+    /* κελί σε δύο γραμμές (π.χ. «ΠΑΡΑΔΕΙΓΜΑΤΟΣ / 12»): παίρνω και τη συνέχεια */
+    if(['addr','name'].includes(P.cat)&&!prose){const nx=p.lines[j+1];if(nx&&nx.toks[0]){
+      const x0=Math.min(...cut.map(k=>k.x)),x1=Math.max(...cut.map(k=>k.x+k.w));
+      const more=nx.toks.filter(k=>k.y-cut[0].y>0&&k.y-cut[0].y<cut[0].h*1.6&&k.x+k.w>x0-cut[0].h&&k.x<x1+cut[0].h);
+      if(more.length){const m2=mkLine(more.map(k=>({...k})));if(!LBL_ANY.test(mapc(nrm(m2.text),L2G)))out.push({L:m2,f:{cat:P.cat,a:0,b:m2.text.length}})}}}
+    return out;
+  }
+  return [];
+}
+const inside=(r,q)=>{const ix=Math.max(0,Math.min(r.x+r.w,q.x+q.w)-Math.max(r.x,q.x)),iy=Math.max(0,Math.min(r.y+r.h,q.y+q.h)-Math.max(r.y,q.y));return ix*iy>=.6*r.w*r.h};
+function detect(){
+  dets=[];
+  const push=(p,L,f)=>{const r=rectFor(L,f.a,f.b);if(!r)return;
+    const dup=dets.find(d=>d.page===p.i&&d.rects.some(q=>inside(r,q)||inside(q,r)));
+    if(dup){if(dup.weak&&!f.weak&&dup.cat===f.cat){dup.weak=false;dup.on=true}return}
+    dets.push({id:nid++,page:p.i,cat:f.cat,text:L.text.slice(f.a,f.b).trim(),rects:[r],on:!f.weak,weak:f.weak})};
+  for(const p of pages)p.lines.forEach(L=>{for(const f of scanLine(L.text))push(p,L,f)});
+  for(const p of pages)p.lines.forEach((L,li)=>{for(const P of pendingLabels(L))for(const {L:S,f} of belowValue(p,li,P))push(p,S,f)});
+  /* μπλοκ αλληλογραφίας χωρίς ετικέτες (λογαριασμοί, επιστολές): ΟΝΟΜΑ / ΟΔΟΣ ΑΡΙΘΜΟΣ / Τ.Κ. ΠΟΛΗ, σε όποια στήλη κι αν είναι */
+  const NOTNAME=/λογαριασμ|παροχ|ποσο|συνολ|τιμολογ|πληρωμ|ευρω|αθροισμ|καταναλωσ|χρεωσ|ημερομην|σελιδα|προς|θεμα|ενεργει|προμηθευτ|δημοκρατ|υπουργει|διευθυνσ/;
+  const cells=L=>{const r=[];let a=0;for(const part of L.text.split(' ¦ ')){const tk=L.toks.find(k=>k.o>=a);const lead=part.length-part.trimStart().length;r.push({text:part.trim(),a:a+lead,b:a+lead+part.trim().length,x:tk?tk.x:0,y:tk?tk.y:0,h:tk?tk.h:10});a+=part.length+3}return r};
+  const below=(X,Y)=>Math.abs(X.x-Y.x)<Y.h*2&&Y.y-X.y>0&&Y.y-X.y<Y.h*2.6;
+  for(const p of pages)p.lines.forEach((L,li)=>{
+    const A=p.lines[li-1],N=p.lines[li-2];if(!A)return;
+    for(const c of cells(L)){
+      if(!/^(?:Τ\.?\s?Κ\.?\s*)?\d{3}\s?\d{2}\s+\p{Lu}[\p{L} .'-]{1,30}$/u.test(c.text))continue;
+      const sc=cells(A).find(q=>below(q,c)&&/^\p{Lu}[\p{L}.' ]{1,40}\s\d{1,4}[α-ωΑ-Ωa-z]?$/u.test(q.text));if(!sc)continue;
+      push(p,L,{cat:'addr',a:c.a,b:c.b});push(p,A,{cat:'addr',a:sc.a,b:sc.b});
+      const nc=N&&cells(N).find(q=>below(q,sc)&&/^\p{Lu}[\p{L}'.-]+(?:\s+\p{Lu}[\p{L}'.-]+){1,3}$/u.test(q.text)&&!NOTNAME.test(nrm(q.text)));
+      if(nc)push(p,N,{cat:'name',a:nc.a,b:nc.b});
+    }
+  });
+  /* επικεφαλίδες πινάκων σε 2-4 γραμμές (π.χ. «ΑΡΙΘΜΟΣ / ΤΑΥΤΟΤΗΤΑΣ / ΑΚΙΝΗΤΟΥ (Α.Τ.ΑΚ.)» στο Ε9) */
+  for(const p of pages)p.lines.forEach((L,li)=>{
+    L.toks.forEach((T,ti)=>{
+      const st=[T];let last=T,lj=li;
+      for(let j=li+1;j<Math.min(p.lines.length,li+5);j++){const nx=p.lines[j].toks.find(k=>k.x+k.w>last.x-last.h&&k.x<last.x+last.w+last.h&&k.y-last.y>0&&k.y-last.y<last.h*1.7);if(!nx)break;st.push(nx);last=nx;lj=j}
+      if(st.length<2)return;
+      const txt=st.map(k=>k.str).join(' '),nn=mapc(nrm(txt),L2G),nl=mapc(nrm(txt),G2L);
+      const hit=LABELS.find(([re,cat,lat])=>new RegExp('^(?:'+re.source+')','u').test(lat?nl:nn)&&new RegExp('^(?:'+re.source+')(?:\\s*\\([^)]*\\))?\\s*[:.]?$','u').test(lat?nl:nn));if(!hit)return;
+      const prev=L.toks[ti-1],next=L.toks[ti+1],x0=Math.min(...st.map(k=>k.x)),x1=Math.max(...st.map(k=>k.x+k.w));
+      const P={cat:hit[1],label:txt,x0,x1,y:last.y,h:last.h,lo:prev?(prev.x+prev.w+x0)/2:-1e9,hi:next?next.x-last.h*.3:1e9};
+      for(const {L:S,f} of belowValue(p,lj,P))push(p,S,f);
+    });
+  });
+}
+
+/* ---------- φόρτωση αρχείων ---------- */
+const waitFor=name=>new Promise((res,rej)=>{let n=0;const t=setInterval(()=>{if(window[name]){clearInterval(t);res(window[name])}else if(++n>150){clearInterval(t);rej(new Error('lib'))}},100)});
+function newCanvas(w,h){const c=document.createElement('canvas');c.width=Math.round(w);c.height=Math.round(h);return c}
+async function loadPdf(buf){
+  const lib=await waitFor('pdfjsLib');
+  lib.GlobalWorkerOptions.workerSrc=abs('../lib/pdfjs/pdf.worker.min.js');
+  const pdf=await lib.getDocument({data:buf}).promise,N=Math.min(pdf.numPages,30);
+  for(let i=1;i<=N;i++){
+    status(`Διαβάζω σελίδα ${i} από ${N}…`);
+    const pg=await pdf.getPage(i),v1=pg.getViewport({scale:1}),S=Math.min(2.5,1700/v1.width),vp=pg.getViewport({scale:S});
+    const base=newCanvas(vp.width,vp.height),cx=base.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,base.width,base.height);
+    await pg.render({canvasContext:cx,viewport:vp}).promise;
+    const tc=await pg.getTextContent(),items=[];
+    for(const it of tc.items){if(!it.str||!it.str.trim())continue;const tx=lib.Util.transform(vp.transform,it.transform),fh=Math.hypot(tx[2],tx[3]);
+      items.push({str:it.str,x:tx[4],y:tx[5]-fh*.85,w:it.width*S,h:fh*1.05,bl:tx[5],fh})}
+    items.sort((p,q)=>p.bl-q.bl||p.x-q.x);
+    const groups=[];for(const it of items){const g=groups[groups.length-1];if(g&&Math.abs(g[0].bl-it.bl)<it.fh*.5)g.push(it);else groups.push([it])}
+    addPage(base,groups.map(g=>mkLine(g.sort((p,q)=>p.x-q.x))),v1.width,v1.height,items.length>3);
+  }
+  if(pdf.numPages>30)status('Το demo δείχνει τις πρώτες 30 σελίδες.');
+}
+async function loadImg(file){
+  const img=new Image();img.src=URL.createObjectURL(file);await img.decode();
+  const k=Math.min(1,2000/Math.max(img.width,img.height)),base=newCanvas(img.width*k,img.height*k);
+  base.getContext('2d').drawImage(img,0,0,base.width,base.height);URL.revokeObjectURL(img.src);
+  addPage(base,[],base.width*.48,base.height*.48,false);
+}
+function pageLabel(i){const p=pages[i];if(!p)return'';return files.length>1?`${files[p.file].name.slice(0,22)} · σ. ${p.pn}`:`σελ. ${p.pn}`}
+function addPage(base,lines,ptW,ptH,hasText){
+  const i=pages.length,F=files[curFile],pn=++F.n,el=document.createElement('div');el.className='pg';
+  if(files.length>1&&pn===1){const h=document.createElement('h3');h.className='fh';h.textContent=F.name;$('#pages').append(h)}
+  const cv=newCanvas(base.width,base.height);el.append(cv);const sp=document.createElement('span');sp.textContent=`Σελίδα ${pn}`;el.append(sp);el.id='pg'+i;
+  $('#pages').append(el);const p={i,base,cv,lines,ptW,ptH,hasText,file:curFile,pn};pages.push(p);bindCanvas(p);
+}
+const cleanName=n=>(n||'eggrafo').replace(/\.[^.]+$/,'').replace(/[^\p{L}\d _-]/gu,'').trim().slice(0,60)||'eggrafo';
+async function open(jobs){
+  resetAll();status('Φορτώνω…');const failed=[];
+  for(let k=0;k<jobs.length;k++){
+    const J=jobs[k];let name=cleanName(J.name);while(files.some(f=>f.name===name))name+='-'+(k+1);
+    curFile=files.length;files.push({name,n:0});const before=pages.length;
+    if(jobs.length>1)status(`Ανοίγω αρχείο ${k+1} από ${jobs.length}: ${J.name}`);
+    try{await J.job()}catch(e){failed.push(J.name+(/password/i.test(e&&e.name||'')?' (έχει κωδικό)':''));pages.splice(before);files.pop();[...$('#pages').children].slice(before).forEach(x=>x.remove())}
+  }
+  fileBase=files.length===1?files[0].name:'kryftopdf';
+  if(!pages.length){status(failed.length===1&&/κωδικό/.test(failed[0])?'Το PDF έχει κωδικό. Άνοιξέ το χωρίς κωδικό και ξαναδοκίμασε.':'Δεν μπόρεσα να ανοίξω '+(jobs.length>1?'αυτά τα αρχεία.':'αυτό το αρχείο.'));resetAll();return}
+  const scans=pages.filter(p=>!p.hasText);let ocrOk=false;
+  if(scans.length){try{await ocrPages(scans);ocrOk=true}catch(e){ocrOk=false}}
+  detect();applyPreset();for(const k of kws)kwDets(k);$('#ws').classList.add('on');
+  const found=dets.length;status(found?`Βρέθηκαν ${found} στοιχεία. Έλεγξέ τα πριν κατεβάσεις.`:'Δεν βρέθηκαν στοιχεία αυτόματα. Σημάδεψε με το χέρι ό,τι θέλεις να κρύψεις.');
+  const nums=scans.map(p=>pageLabel(p.i)),which=scans.length===pages.length?(files.length>1?'Τα αρχεία είναι σκαναρισμένα ή φωτογραφίες':'Το αρχείο είναι σκαναρισμένο ή φωτογραφία'):(scans.length===1?'Η σελίδα «'+nums[0]+'» είναι σκαναρισμένη':'Οι σελίδες «'+nums.join('», «')+'» είναι σκαναρισμένες');
+  $('#notes').innerHTML=!scans.length?'':ocrOk?`<div class="note">${which} και ${(scans.length===pages.length?files.length>1:scans.length>1)?'διαβάστηκαν':'διαβάστηκε'} με αναγνώριση κειμένου (OCR). Η αναγνώριση μπορεί να χάσει κάτι: έλεγξε τη σελίδα με το μάτι πριν κατεβάσεις.</div>`
+    :`<div class="note">${which}. Η αναγνώριση κειμένου (OCR) δεν μπόρεσε να τρέξει σε αυτόν τον browser. Μέχρι τότε πάτα «Σημάδεψε με το χέρι» και σύρε πάνω στα στοιχεία.</div>`;
+  if(scans.length===pages.length&&!ocrOk)setDraw(true);
+  const weak=dets.filter(d=>d.weak).length;
+  if(weak)$('#notes').insertAdjacentHTML('beforeend',weak===1?'<div class="note">Βρέθηκε 1 στοιχείο που μοιάζει με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχει ετικέτα. Το άφησα ορατό: πάτα πάνω του αν θες να κρυφτεί.</div>':`<div class="note">Βρέθηκαν ${weak} στοιχεία που μοιάζουν με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχουν ετικέτα. Τα άφησα ορατά: πάτα πάνω τους αν θες να κρυφτούν.</div>`);
+  if(failed.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">Δεν άνοιξ${failed.length===1?'ε':'αν'}: ${esc(failed.join(', '))}</div>`);
+  refresh();$('#ws').scrollIntoView({behavior:'smooth'});
+}
+function handleFiles(list){
+  const all=[...(list||[])];if(!all.length)return;
+  const ok=all.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||/^image\//.test(f.type));
+  if(!ok.length){status('Υποστηρίζονται αρχεία PDF, JPG και PNG.');return}
+  const use=ok.slice(0,20);
+  open(use.map(f=>({name:f.name,job:/^image\//.test(f.type)?()=>loadImg(f):async()=>loadPdf(await f.arrayBuffer())})));
+  if(ok.length>20)setTimeout(()=>status('Άνοιξαν τα πρώτα 20 αρχεία.'),0);
+}
+
+/* ---------- δείγμα (επινοημένα στοιχεία) ---------- */
+/* ---------- σχεδίαση και αλληλεπίδραση ---------- */
+function draw(p){
+  const x=p.cv.getContext('2d');x.drawImage(p.base,0,0);
+  for(const d of dets){if(d.page!==p.i||!CATS[d.cat])continue;const col=CATS[d.cat][1];
+    for(const r of d.rects){
+      if(preview){if(d.on){x.fillStyle='#000';x.fillRect(r.x,r.y,r.w,r.h)}continue}
+      x.lineWidth=3;x.strokeStyle=col;
+      if(d.on){x.fillStyle=col+'59';x.fillRect(r.x,r.y,r.w,r.h);x.setLineDash([])}else x.setLineDash([10,7]);
+      x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
+    }}
+  drawWM(x,p.base.width,p.base.height,!preview);
+  if(drag&&drag.p===p&&drawMode){const r=norm(drag);x.fillStyle='#10141855';x.fillRect(r.x,r.y,r.w,r.h)}
+}
+const norm=d=>({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)});
+function pt(e,c){const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.width/r.width,y:(e.clientY-r.top)*c.height/r.height}}
+function bindCanvas(p){
+  const c=p.cv;
+  c.addEventListener('pointerdown',e=>{const q=pt(e,c);drag={p,x0:q.x,y0:q.y,x1:q.x,y1:q.y};if(drawMode){c.setPointerCapture(e.pointerId);e.preventDefault()}});
+  c.addEventListener('pointermove',e=>{if(!drag||drag.p!==p||!drawMode)return;const q=pt(e,c);drag.x1=q.x;drag.y1=q.y;draw(p)});
+  c.addEventListener('pointercancel',()=>{drag=null;draw(p)});
+  c.addEventListener('pointerup',e=>{
+    if(!drag)return;const q=pt(e,c);drag.x1=q.x;drag.y1=q.y;const r=norm(drag);drag=null;
+    if(drawMode&&r.w>14&&r.h>10){dets.push({id:nid++,page:p.i,cat:'manual',text:'Περιοχή που σημάδεψες',rects:[r],on:true});refresh();return}
+    if(r.w<20&&r.h<20){const hit=[...dets].reverse().find(d=>d.page===p.i&&d.rects.some(b=>q.x>=b.x&&q.x<=b.x+b.w&&q.y>=b.y&&q.y<=b.y+b.h));if(hit){hit.on=!hit.on;refresh();return}}
+    draw(p);
+  });
+}
+/* ---------- έτοιμες επιλογές ανά παραλήπτη (ελαχιστοποίηση δεδομένων) ---------- */
+const PRESETS={
+  all:{keep:[],note:'',wm:''},
+  landlord:{keep:['name'],note:'Μένει ορατό μόνο το ονοματεπώνυμο. Ο ιδιοκτήτης συνήθως δεν χρειάζεται ΑΦΜ, ΑΜΚΑ, αριθμό ταυτότητας ή λογαριασμούς.',wm:'Μόνο για την αίτηση ενοικίασης'},
+  accountant:{keep:['name','afm','amka','ama','addr','dob','gemi','akin'],note:'Μένουν ορατά όσα χρειάζεται για δηλώσεις: όνομα, ΑΦΜ, ΑΜΚΑ, μητρώα, διεύθυνση, ακίνητα. Κρύβονται τράπεζα, κάρτες, ταυτότητα, τηλέφωνα.',wm:'Μόνο για χρήση από το λογιστικό γραφείο'},
+  employer:{keep:['name','afm','amka','ama','iban','addr','phone','email','dob'],note:'Μένουν ορατά όσα χρειάζεται η μισθοδοσία: όνομα, ΑΦΜ, ΑΜΚΑ, ΑΜΑ, IBAN, στοιχεία επικοινωνίας. Κρύβονται ταυτότητα, κάρτες, ακίνητα, οχήματα.',wm:'Μόνο για την πρόσληψη'},
+  partner:{keep:['name'],note:'Μένει ορατό μόνο το όνομα. Για τράπεζα ή συμβολαιογράφο συνήθως χρειάζεται πλήρες αντίγραφο: εκεί μην κρύβεις τίποτα.',wm:'Μόνο για τον σκοπό της συνεργασίας'}};
+let preset='all';
+function applyPreset(){const P=PRESETS[preset];for(const d of dets){if(d.cat==='manual'||d.cat==='kw')continue;d.on=!P.keep.includes(d.cat)&&!d.weak}
+  $('#presetNote').textContent=P.note}
+const MONTHS=['Ιαν.','Φεβ.','Μαρ.','Απρ.','Μαΐου','Ιουν.','Ιουλ.','Αυγ.','Σεπ.','Οκτ.','Νοε.','Δεκ.'];
+const wmSuggest=()=>{const d=new Date();return (PRESETS[preset].wm||'Μόνο για τον σκοπό για τον οποίο στάλθηκε')+' · '+MONTHS[d.getMonth()]+' '+d.getFullYear()};
+function drawWM(x,w,h,soft){const t=($('#wm').value||'').trim();if(!t)return;
+  x.save();const fs=Math.max(18,Math.round(w/30));x.font='700 '+fs+'px Manrope, Arial, sans-serif';x.fillStyle=soft?'rgba(180,35,24,.22)':'rgba(180,35,24,.30)';
+  x.translate(w/2,h/2);x.rotate(-Math.PI/7);const tw=x.measureText(t).width+fs*3,step=fs*5;
+  for(let yy=-h;yy<h;yy+=step)for(let xx=-w-((yy/step)%2?tw/2:0);xx<w;xx+=tw)x.fillText(t,xx,yy);
+  x.restore()}
+function refresh(){
+  for(const p of pages)draw(p);
+  const on=dets.filter(d=>d.on).length;$('#cnt').textContent=on;$('#cntl').textContent=on===1?'στοιχείο θα κρυφτεί':'στοιχεία θα κρυφτούν';
+  const cats=[...new Set(dets.map(d=>d.cat))];
+  $('#chips').innerHTML=cats.map(c=>{const all=dets.filter(d=>d.cat===c),k=all.filter(d=>d.on).length;return`<button class="chip" data-c="${c}" aria-pressed="${k>0}"><i style="background:${CATS[c][1]}"></i>${esc(CATS[c][0])} ${k}/${all.length}</button>`}).join('');
+  $('#list').innerHTML=dets.map(d=>`<li><label><input type="checkbox" data-id="${d.id}" ${d.on?'checked':''}><span><span class="t">${esc(d.text)}</span><span class="c">${esc(CATS[d.cat][0])}${d.weak?' · πιθανός, χωρίς ετικέτα':''}</span></span><span class="p">${esc(pageLabel(d.page))}</span></label></li>`).join('');
+  $('#undo').disabled=!dets.some(d=>d.cat==='manual');$('#save').disabled=!pages.length;
+}
+function setDraw(v){drawMode=v;document.body.classList.toggle('draw',v);$('#drawBtn').setAttribute('aria-pressed',v);if(v&&preview){preview=false;$('#prev').setAttribute('aria-pressed',false)}refresh()}
+function resetAll(){pages=[];files=[];curFile=0;dets=[];$('#pages').innerHTML='';$('#notes').innerHTML='';$('#ws').classList.remove('on');setDraw(false)}
+
+async function savePdf(){
+  if(!pages.length)return;const btn=$('#save');btn.disabled=true;status('Φτιάχνω το καθαρό PDF…');
+  try{
+    const J=(await waitFor('jspdf')).jsPDF;
+    const build=fi=>{let doc;for(const p of pages){if(p.file!==fi)continue;
+      const o=newCanvas(p.base.width,p.base.height),x=o.getContext('2d');x.drawImage(p.base,0,0);x.fillStyle='#000';
+      for(const d of dets)if(d.on&&d.page===p.i)for(const r of d.rects)x.fillRect(r.x,r.y,r.w,r.h);
+      drawWM(x,o.width,o.height,false);
+      const or=p.ptW>p.ptH?'l':'p';
+      if(!doc)doc=new J({unit:'pt',format:[p.ptW,p.ptH],orientation:or,compress:true});else doc.addPage([p.ptW,p.ptH],or);
+      doc.addImage(o.toDataURL('image/jpeg',.9),'JPEG',0,0,p.ptW,p.ptH)}
+      return doc.output('blob')};
+    let blob,outName;
+    if(files.length===1){blob=build(0);outName=fileBase+'-katharo.pdf'}
+    else{if(!window.JSZip)await loadScript('../lib/jszip/jszip.min.js');const z=new JSZip();
+      for(let fi=0;fi<files.length;fi++){status(`Φτιάχνω το καθαρό PDF ${fi+1} από ${files.length}…`);z.file(files[fi].name+'-katharo.pdf',build(fi))}
+      blob=await z.generateAsync({type:'blob'});outName='kryftopdf-katharo-'+files.length+'-arxeia.zip'}
+    if(!IN_CLAUDE){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);status(files.length>1?`Έτοιμο. Κατέβηκε ένα zip με ${files.length} καθαρά PDF.`:'Έτοιμο. Το καθαρό PDF κατέβηκε.');return}
+    const dl=await dlP;
+    if(!dl){status('Η αποθήκευση αρχείων δεν είναι διαθέσιμη σε αυτή την προβολή. Άνοιξε τη σελίδα στο claude.ai από browser.');return}
+    try{await dl.save({filename:outName,data:blob});status('Έτοιμο. Το αρχείο αποθηκεύτηκε.')}
+    catch(e){status(e&&e.code==='declined'?'Η αποθήκευση ακυρώθηκε.':e&&e.code==='host_unavailable'?'Η εφαρμογή δεν αποθηκεύει αρχεία εδώ. Άνοιξε τη σελίδα από browser.':'Δεν ολοκληρώθηκε η αποθήκευση. Δοκίμασε ξανά.')}
+  }catch(e){status('Κάτι πήγε στραβά στη δημιουργία του PDF.')}
+  finally{btn.disabled=false}
+}
+
+$('#file').addEventListener('change',e=>{handleFiles(e.target.files);e.target.value=''});
+$('#cam').addEventListener('change',e=>{const f=e.target.files[0];if(f)handleFiles([new File([f],'fotografia.jpg',{type:f.type||'image/jpeg'})]);e.target.value=''});
+/* δείγματα: πιστή διάταξη πραγματικών εγγράφων, με επινοημένα στοιχεία που δεν ανήκουν σε κανέναν */
+$('#sample').addEventListener('change',e=>{const v=e.target.value;e.target.value='';if(!v)return;
+  open([{name:'deigma-'+v,job:async()=>{const r=await fetch(abs('deigmata/'+v+'.pdf'));if(!r.ok)throw new Error('sample');return loadPdf(await r.arrayBuffer())}}])});
+const dz=$('#drop');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});
+dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');handleFiles(e.dataTransfer.files)});
+$('#prev').addEventListener('click',()=>{preview=!preview;$('#prev').setAttribute('aria-pressed',preview);if(preview&&drawMode)setDraw(false);else refresh()});
+$('#drawBtn').addEventListener('click',()=>setDraw(!drawMode));
+$('#undo').addEventListener('click',()=>{for(let i=dets.length-1;i>=0;i--)if(dets[i].cat==='manual'){dets.splice(i,1);break}refresh()});
+$('#reset').addEventListener('click',()=>{resetAll();status('');window.scrollTo({top:0,behavior:'smooth'})});
+$('#save').addEventListener('click',savePdf);
+$('#preset').addEventListener('change',e=>{preset=e.target.value;applyPreset();const w=$('#wm');if(w.dataset.auto==='1'||!w.value.trim()){if(preset!=='all'){w.value=wmSuggest();w.dataset.auto='1'}else if(w.dataset.auto==='1'){w.value='';w.dataset.auto=''}}refresh()});
+$('#wm').addEventListener('input',e=>{e.target.dataset.auto='';for(const p of pages)draw(p)});
+$('#wmSug').addEventListener('click',()=>{const w=$('#wm');w.value=wmSuggest();w.dataset.auto='1';for(const p of pages)draw(p)});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c,v=b.getAttribute('aria-pressed')!=='true';dets.forEach(d=>{if(d.cat===c)d.on=v});refresh()});
+function renderKw(){$('#kwl').innerHTML=kws.map((k,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="true" aria-label="Αφαίρεση: ${esc(k)}">${esc(k)} ✕</button>`).join('')}
+$('#kwf').addEventListener('submit',e=>{e.preventDefault();const v=$('#kwi').value.trim();$('#kwi').value='';
+  if(v.length<2||kws.includes(v))return;kws.push(v);const before=dets.length;kwDets(v);const n=dets.length-before;
+  status(n?`«${v}»: βρέθηκε ${n} ${n===1?'φορά':'φορές'}.`:`«${v}»: δεν βρέθηκε στο κείμενο.`);renderKw();refresh()});
+$('#kwl').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=kws[+b.dataset.i];kws=kws.filter(x=>x!==k);dets=dets.filter(d=>d.kw!==k);renderKw();refresh()});
+$('#list').addEventListener('change',e=>{const d=dets.find(d=>d.id===+e.target.dataset.id);if(d){d.on=e.target.checked;refresh()}});
+}
+</script>
+</body>
+</html>

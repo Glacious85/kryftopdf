@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<title>Γιατί ένα μαύρο κουτάκι σε PDF δεν κρύβει τίποτα – KryftoPDF</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#101418">
+<meta property="og:image" content="https://kryftopdf.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kryftopdf.pages.dev/blog/mavro-koutaki-pdf/">
+<meta property="og:site_name" content="KryftoPDF"><meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kryftopdf.pages.dev/blog/mavro-koutaki-pdf/">
+<meta name="claude:search" content="Άρθρο οδηγός του KryftoPDF: Γιατί ένα μαύρο κουτάκι σε PDF δεν κρύβει τίποτα. Πώς είναι φτιαγμένο ένα PDF, ένα γνωστό παράδειγμα αποτυχημένης απόκρυψης, και ένας έλεγχος ενός λεπτού. Λευκή σελίδα άρθρου με κίτρινες επισημάνσεις και εικονογράφηση. Blog post, GDPR guide.">
+<meta name="description" content="Πώς είναι φτιαγμένο ένα PDF, ένα γνωστό παράδειγμα αποτυχημένης απόκρυψης, και ένας έλεγχος ενός λεπτού.">
+<meta property="og:title" content="Γιατί ένα μαύρο κουτάκι σε PDF δεν κρύβει τίποτα">
+<meta property="og:description" content="Πώς είναι φτιαγμένο ένα PDF, ένα γνωστό παράδειγμα αποτυχημένης απόκρυψης, και ένας έλεγχος ενός λεπτού.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 3h20l11 11v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23101418'/%3E%3Crect x='8' y='17' width='33' height='12' fill='%23ffd84a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Γιατί ένα μαύρο κουτάκι σε PDF δεν κρύβει τίποτα", "datePublished": "2026-12-08", "inLanguage": "el", "publisher": {"@type": "Organization", "name": "KryftoPDF"}}</script>
+<style>
+/* VOICE: calm, explanatory, trustworthy – a well-set practical guide
+   IDEA: a case file read with a highlighter: key facts marked in yellow
+   PICTURE: the photo of the case redrawn – a house, a car, a readable plate, then the plate blacked out
+   COLOUR and TYPE: white, ink #101418, warm yellow #ffd84a; Manrope for headings, Literata for reading
+   LAYOUT: one reading column, wide figure, fact cards, checklist, closing call to action */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#525c68,#9ea8b3);--line:light-dark(#e3e7eb,#28303a);--soft:light-dark(#f5f6f8,#161c23);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible{outline:3px solid #1971c2;outline-offset:3px}
+mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px Manrope,system-ui,sans-serif;text-decoration:none;background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.nav{border-bottom:1px solid var(--line);font-family:Manrope,system-ui,sans-serif}
+.nav .in{display:flex;align-items:center;gap:20px;min-height:66px;padding:0 max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px}
+</style>
+<style>
+article{max-width:720px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,18px) 0}
+.kicker{font:700 14px Manrope,system-ui,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 14px}
+.kicker b{background:var(--y);color:#101418;padding:2px 10px;border-radius:99px}
+article h1{font-size:clamp(32px,5vw,48px);margin:18px 0 20px}
+.lead{font-size:20px;color:var(--mut)}
+.fig{margin:36px calc(-1*min(6vw,60px));border-radius:16px;overflow:hidden;background:light-dark(#eaf2f7,#18222c)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--mut);padding:12px 18px;background:var(--soft)}
+@media(max-width:760px){.fig{margin-inline:0}}
+#plate-bar{transform-box:fill-box;transform-origin:left;animation:bar .6s 1.6s ease-in both}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<style>
+.body{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+.body h2{font-size:clamp(24px,3vw,30px);margin:48px 0 14px}
+.body p{margin:0 0 18px}
+.sum{background:var(--y);color:#101418;border-radius:16px;padding:24px 26px;margin:8px 0 8px;font-family:Manrope,system-ui,sans-serif}
+.sum h2{font-size:18px;margin:0 0 10px}
+.sum ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 18px;font-family:Manrope,system-ui,sans-serif}
+.two>div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.two .amt{font-size:34px;font-weight:800;line-height:1;margin:6px 0 10px}
+.two small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.two p{font-size:15px;line-height:1.55;color:var(--mut);margin:0}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.check{list-style:none;padding:0;margin:8px 0 20px;display:grid;gap:10px;font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.check li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.check li::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);margin-top:1px}
+.check b{display:block}
+.note{font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.6;border-left:4px solid var(--y);background:var(--soft);padding:14px 18px;border-radius:8px;margin:20px 0}
+</style>
+<style>
+.cta{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px)}
+.cta div{background:#101418;color:#eef1f4;border-radius:18px;padding:clamp(24px,4vw,36px);font-family:Manrope,system-ui,sans-serif}
+.cta h2{font-size:clamp(24px,3vw,30px)}
+.cta p{color:#a9b3be;font-size:16px;line-height:1.6;margin:12px 0 22px}
+.cta .btn{background:var(--y);color:#101418}
+.src{max-width:720px;margin:36px auto 0;padding:0 max(5vw,18px);font:14px/1.6 Manrope,system-ui,sans-serif;color:var(--mut)}
+.src p{margin:0 0 10px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px max(5vw,18px);font:14px Manrope,system-ui,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<style>.more{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px);font-family:Manrope,system-ui,sans-serif}.more h2{font-size:22px;margin:0 0 14px}.rels{display:grid;gap:10px}.rel{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.rel small{display:block;color:var(--mut);font-size:13px;font-weight:700}.rel b{font-size:16px;line-height:1.4}.rel:hover{border-color:var(--ink)}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="123f2ec6-50cd-47b7-a2a8-97476f681ddb" data-domains="kryftopdf.pages.dev"></script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l11 11v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><rect x="15" y="34" width="14" height="3.4" rx="1.7" fill="currentColor" opacity=".28"/><path d="M9 14c6-3 12 2 18-1s9 1 14-1v13c-5 3-9-1-14 2s-12-2-18 1z" fill="#ffd84a"/></svg>KryftoPDF</a>
+  <a class="btn" href="../../app/index.html" data-umami-event="ergaleio-apo-arthro">Δοκίμασε δωρεάν</a>
+</div></header>
+<article>
+  <div class="kicker"><b>Τεχνικά</b><span>8 Δεκεμβρίου 2026</span><span>Ανάγνωση 4 λεπτά</span></div>
+  <h1>Γιατί ένα μαύρο κουτάκι σε PDF δεν κρύβει τίποτα</h1>
+  <p class="lead">Βάζεις μια μαύρη μπάρα πάνω από τον ΑΦΜ, αποθηκεύεις και στέλνεις. Στην οθόνη δεν φαίνεται τίποτα. Μέσα στο αρχείο όμως ο αριθμός μπορεί να είναι ακόμα εκεί, και να βγαίνει με μια απλή αντιγραφή-επικόλληση.</p>
+  <figure class="fig"><svg viewBox="0 0 760 360" role="img" aria-label="Δύο στρώσεις ενός PDF: πάνω η σελίδα με μια μαύρη μπάρα, κάτω το κείμενο όπου ο αριθμός φαίνεται ακόμα.">
+<rect width="760" height="360" style="fill:light-dark(#eaf2f7,#18222c)"/>
+<g transform="translate(400 110)"><rect width="330" height="220" rx="10" fill="#fdfcf8" stroke="#c9d2da" stroke-dasharray="6 6"/>
+<text x="24" y="40" font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#56606b">Το κείμενο από κάτω</text>
+<text x="24" y="104" font-family="Georgia,serif" font-size="20" fill="#101418">ΑΦΜ: 123456789</text>
+<rect x="22" y="128" width="200" height="8" rx="4" fill="#101418" opacity=".15"/><rect x="22" y="150" width="150" height="8" rx="4" fill="#101418" opacity=".15"/>
+<rect x="84" y="84" width="128" height="28" rx="4" fill="none" stroke="#e8590c" stroke-width="3"/></g>
+<g transform="translate(50 40)"><rect width="330" height="220" rx="10" fill="#ffffff" stroke="#101418" stroke-width="2"/>
+<text x="24" y="40" font-family="Manrope,sans-serif" font-size="14" font-weight="700" fill="#56606b">Αυτό που βλέπεις</text>
+<text x="24" y="104" font-family="Georgia,serif" font-size="20" fill="#101418">ΑΦΜ:</text><rect x="80" y="84" width="132" height="28" rx="3" fill="#101418"/>
+<rect x="22" y="128" width="220" height="8" rx="4" fill="#101418" opacity=".15"/><rect x="22" y="150" width="170" height="8" rx="4" fill="#101418" opacity=".15"/><rect x="22" y="172" width="120" height="8" rx="4" fill="#101418" opacity=".15"/></g>
+<path d="M262 138 C330 150 420 190 480 208" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="6 5"/>
+<rect x="548" y="40" width="186" height="34" rx="17" fill="#ffd84a"/><text x="641" y="62" text-anchor="middle" font-family="Manrope,sans-serif" font-size="14" font-weight="800" fill="#101418">Αντιγραφή-επικόλληση</text>
+</svg><figcaption>Αναπαράσταση. Η μαύρη μπάρα είναι ένα ακόμα αντικείμενο πάνω από το κείμενο, όχι διαγραφή του.</figcaption></figure>
+</article>
+<div class="body">
+  <div class="sum"><h2>Με μια ματιά</h2><ul><li>Ένα μαύρο ορθογώνιο ή μια μαύρη επισήμανση σκεπάζει το κείμενο, αλλά δεν το αφαιρεί από το αρχείο.</li><li>Το 2019, ένα δικόγραφο στις ΗΠΑ «αποκαλύφθηκε» με αντιγραφή-επικόλληση από δημοσιογράφους.</li><li>Τρεις απλοί έλεγχοι δείχνουν σε ένα λεπτό αν ένα PDF κρύβει πραγματικά κάτι.</li></ul></div>
+  <h2>Πώς είναι φτιαγμένο ένα PDF</h2>
+  <p>Ένα PDF δεν είναι μια «φωτογραφία» της σελίδας. Συνήθως έχει χωριστά κομμάτια: το κείμενο ως πραγματικούς χαρακτήρες, τα γραφικά, τις εικόνες, τα σχόλια που προστίθενται αργότερα, και πληροφορίες για το ίδιο το αρχείο. Σε σκαναρισμένα έγγραφα υπάρχει συχνά και ένα αόρατο στρώμα κειμένου από την αναγνώριση χαρακτήρων, για να μπορείς να κάνεις αναζήτηση.</p>
+  <p>Όταν ζωγραφίζεις ένα μαύρο ορθογώνιο ή βάφεις μαύρη την επισήμανση, προσθέτεις <mark>ένα ακόμα αντικείμενο πάνω από το κείμενο</mark>. Το κείμενο από κάτω δεν αγγίζεται. Ο αναγνώστης βλέπει μαύρο, αλλά το πρόγραμμα ανάγνωσης βλέπει ακόμα τους χαρακτήρες.</p>
+  <h2>Ένα γνωστό παράδειγμα</h2>
+  <p>Τον Ιανουάριο του 2019, οι δικηγόροι του Paul Manafort κατέθεσαν σε ομοσπονδιακό δικαστήριο των ΗΠΑ ένα PDF με μαύρες μπάρες πάνω σε ευαίσθητα σημεία. Δημοσιογράφοι επέλεξαν τις μπάρες, έκαναν αντιγραφή και επικόλληση σε ένα κενό έγγραφο, και το κείμενο εμφανίστηκε ολόκληρο. Σύμφωνα με ανάλυση νομικού γραφείου που μελέτησε την περίπτωση, η «απόκρυψη» είχε γίνει βάφοντας μαύρο το χρώμα της επισήμανσης, κάτι που δεν αφαιρεί το κείμενο από το αρχείο.</p>
+  <p>Αν αυτό συνέβη σε δικηγόρους σε μια από τις πιο παρακολουθούμενες υποθέσεις της χρονιάς, μπορεί να συμβεί σε οποιοδήποτε γραφείο που στέλνει έγγραφα με ΑΦΜ και διευθύνσεις.</p>
+  <h2>Έλεγξε ένα «κρυμμένο» PDF σε ένα λεπτό</h2>
+  <ul class="check">
+    <li><span><b>Αντιγραφή-επικόλληση</b>Επίλεξε όλη τη σελίδα, αντίγραψέ τη και επικόλλησέ τη σε ένα απλό αρχείο κειμένου. Αν εμφανιστεί ο αριθμός, δεν κρύφτηκε.</span></li>
+    <li><span><b>Αναζήτηση</b>Πάτα Ctrl+F (ή Cmd+F) και γράψε ένα κομμάτι του κρυμμένου στοιχείου, π.χ. τα τρία πρώτα ψηφία του ΑΦΜ. Αν το βρίσκει, είναι ακόμα εκεί.</span></li>
+    <li><span><b>Άλλο πρόγραμμα</b>Άνοιξε το αρχείο σε διαφορετικό πρόγραμμα ανάγνωσης PDF και δοκίμασε να επιλέξεις ή να μετακινήσεις τη μαύρη μπάρα.</span></li>
+  </ul>
+  <h2>Πώς γίνεται σωστά</h2>
+  <p>Υπάρχουν δύο σωστοί τρόποι. Ο πρώτος είναι ένα εργαλείο πραγματικής απόκρυψης, που σβήνει τους χαρακτήρες από το αρχείο και όχι απλώς τους σκεπάζει, μαζί με καθάρισμα των κρυφών πληροφοριών του αρχείου. Ο δεύτερος είναι να ξαναφτιαχτεί κάθε σελίδα ως εικόνα με τις μπάρες ενσωματωμένες, ώστε να μην υπάρχει πια καθόλου κείμενο μέσα στο αρχείο.</p>
+  <p>Το KryftoPDF κάνει το δεύτερο. Το τίμημα είναι ότι το τελικό PDF δεν έχει επιλέξιμο κείμενο. Το όφελος είναι ότι δεν υπάρχει τίποτα από κάτω για να αποκαλυφθεί.</p>
+  <p class="note">Όποιο εργαλείο κι αν χρησιμοποιείς, κάνε τον έλεγχο αντιγραφής-επικόλλησης στο τελικό αρχείο πριν το στείλεις.</p>
+</div>
+<section class="cta"><div>
+  <h2>Κρύψε τα στοιχεία σε λιγότερο από ένα λεπτό</h2>
+  <p>Το KryftoPDF βρίσκει αυτόματα ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα, email και διευθύνσεις σε ελληνικά PDF και φωτογραφίες, και τα σβήνει οριστικά. Όλα γίνονται στη συσκευή σου, χωρίς ανέβασμα αρχείων.</p>
+  <a class="btn" href="../../app/index.html" data-umami-event="ergaleio-apo-arthro">Άνοιξε το KryftoPDF δωρεάν</a>
+</div></section>
+<div class="src">
+  <p><b>Πηγές:</b> <a href="https://www.americanbar.org/groups/judicial/publications/judges_journal/2019/spring/embarrassing-redaction-failures/">American Bar Association, Judges’ Journal (2019)</a>, <a href="https://perkinscoie.com/insights/update/when-redactions-dont-redact">Perkins Coie, «When Redactions Don’t Redact» (2019)</a>, <a href="https://www.cjr.org/analysis/manafort-mueller-redacted-document-ukraine.php">Columbia Journalism Review (2019)</a>.</p>
+  <p>Το άρθρο έχει ενημερωτικό χαρακτήρα και δεν αποτελεί νομική συμβουλή. Για συγκεκριμένες περιπτώσεις μίλησε με νομικό σύμβουλο ή με τον υπεύθυνο προστασίας δεδομένων.</p>
+</div>
+<style>.more{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px);font-family:Manrope,system-ui,sans-serif}.more h2{font-size:22px;margin:0 0 14px}.rels{display:grid;gap:10px}.rel{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.rel small{display:block;color:var(--mut);font-size:13px;font-weight:700}.rel b{font-size:16px;line-height:1.4}.rel:hover{border-color:var(--ink)}</style>
+<section class="more"><h2>Διάβασε επίσης</h2><div class="rels"><a class="rel" href="../prostimo-fotografia-mesites/index.html"><small>Μεσίτες</small><b>Πρόστιμο 20.000 € για μια φωτογραφία ακινήτου: τι πρέπει να κρύβεις πριν στείλεις έγγραφα</b></a><a class="rel" href="../ekkatharistiko-enoikiasi/index.html"><small>Ενοικιαστές</small><b>Ο ιδιοκτήτης ζητά εκκαθαριστικό: τι να κρύψεις πριν το στείλεις</b></a><a class="rel" href="../prostimo-email-paraliptes/index.html"><small>Γραφεία</small><b>Πρόστιμο 9.000 € για ένα email με 55 ορατούς παραλήπτες</b></a><a class="rel" href="../index.html"><b>Όλα τα άρθρα →</b></a></div></section>
+<footer><span>© 2026 KryftoPDF</span><span><a href="../index.html">Άρθρα</a> · <a href="../../index.html">Αρχική</a> · <a href="../../aporrito/index.html">Απόρρητο</a> · <a href="../../oroi/index.html">Όροι χρήσης</a></span></footer>
+</body>
+</html>

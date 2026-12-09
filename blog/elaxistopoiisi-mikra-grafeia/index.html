@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<title>Ελαχιστοποίηση δεδομένων για μικρά γραφεία: επτά πρακτικοί κανόνες – KryftoPDF</title>
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#101418">
+<meta property="og:image" content="https://kryftopdf.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kryftopdf.pages.dev/blog/elaxistopoiisi-mikra-grafeia/">
+<meta property="og:site_name" content="KryftoPDF"><meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kryftopdf.pages.dev/blog/elaxistopoiisi-mikra-grafeia/">
+<meta name="claude:search" content="Άρθρο οδηγός του KryftoPDF: Ελαχιστοποίηση δεδομένων για μικρά γραφεία: επτά πρακτικοί κανόνες. Τι σημαίνει στην πράξη η αρχή της ελαχιστοποίησης του ΓΚΠΔ για λογιστικά, μεσιτικά και δικηγορικά γραφεία, με πραγματικά παραδείγματα προστίμων. Λευκή σελίδα άρθρου με κίτρινες επισημάνσεις και εικονογράφηση. Blog post, GDPR guide.">
+<meta name="description" content="Τι σημαίνει στην πράξη η αρχή της ελαχιστοποίησης του ΓΚΠΔ για λογιστικά, μεσιτικά και δικηγορικά γραφεία, με πραγματικά παραδείγματα προστίμων.">
+<meta property="og:title" content="Ελαχιστοποίηση δεδομένων για μικρά γραφεία: επτά πρακτικοί κανόνες">
+<meta property="og:description" content="Τι σημαίνει στην πράξη η αρχή της ελαχιστοποίησης του ΓΚΠΔ για λογιστικά, μεσιτικά και δικηγορικά γραφεία, με πραγματικά παραδείγματα προστίμων.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 3h20l11 11v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23101418'/%3E%3Crect x='8' y='17' width='33' height='12' fill='%23ffd84a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Ελαχιστοποίηση δεδομένων για μικρά γραφεία: επτά πρακτικοί κανόνες", "datePublished": "2026-12-08", "inLanguage": "el", "publisher": {"@type": "Organization", "name": "KryftoPDF"}}</script>
+<style>
+/* VOICE: calm, explanatory, trustworthy – a well-set practical guide
+   IDEA: a case file read with a highlighter: key facts marked in yellow
+   PICTURE: the photo of the case redrawn – a house, a car, a readable plate, then the plate blacked out
+   COLOUR and TYPE: white, ink #101418, warm yellow #ffd84a; Manrope for headings, Literata for reading
+   LAYOUT: one reading column, wide figure, fact cards, checklist, closing call to action */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#525c68,#9ea8b3);--line:light-dark(#e3e7eb,#28303a);--soft:light-dark(#f5f6f8,#161c23);--y:#ffd84a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.75 Literata,Georgia,serif;overflow-x:clip}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible{outline:3px solid #1971c2;outline-offset:3px}
+mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px Manrope,system-ui,sans-serif;text-decoration:none;background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.nav{border-bottom:1px solid var(--line);font-family:Manrope,system-ui,sans-serif}
+.nav .in{display:flex;align-items:center;gap:20px;min-height:66px;padding:0 max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px}
+</style>
+<style>
+article{max-width:720px;margin:0 auto;padding:clamp(36px,6vw,72px) max(5vw,18px) 0}
+.kicker{font:700 14px Manrope,system-ui,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 14px}
+.kicker b{background:var(--y);color:#101418;padding:2px 10px;border-radius:99px}
+article h1{font-size:clamp(32px,5vw,48px);margin:18px 0 20px}
+.lead{font-size:20px;color:var(--mut)}
+.fig{margin:36px calc(-1*min(6vw,60px));border-radius:16px;overflow:hidden;background:light-dark(#eaf2f7,#18222c)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font:14px/1.5 Manrope,system-ui,sans-serif;color:var(--mut);padding:12px 18px;background:var(--soft)}
+@media(max-width:760px){.fig{margin-inline:0}}
+#plate-bar{transform-box:fill-box;transform-origin:left;animation:bar .6s 1.6s ease-in both}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+</style>
+<style>
+.body{max-width:720px;margin:0 auto;padding:0 max(5vw,18px)}
+.body h2{font-size:clamp(24px,3vw,30px);margin:48px 0 14px}
+.body p{margin:0 0 18px}
+.sum{background:var(--y);color:#101418;border-radius:16px;padding:24px 26px;margin:8px 0 8px;font-family:Manrope,system-ui,sans-serif}
+.sum h2{font-size:18px;margin:0 0 10px}
+.sum ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:16px;line-height:1.55}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 18px;font-family:Manrope,system-ui,sans-serif}
+.two>div{border:1px solid var(--line);border-radius:14px;padding:20px}
+.two .amt{font-size:34px;font-weight:800;line-height:1;margin:6px 0 10px}
+.two small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.two p{font-size:15px;line-height:1.55;color:var(--mut);margin:0}
+@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}}
+.check{list-style:none;padding:0;margin:8px 0 20px;display:grid;gap:10px;font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5}
+.check li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:12px;background:var(--soft);border-radius:12px;padding:14px 16px}
+.check li::before{content:"";width:22px;height:22px;border-radius:6px;border:2px solid var(--ink);margin-top:1px}
+.check b{display:block}
+.note{font-family:Manrope,system-ui,sans-serif;font-size:15px;line-height:1.6;border-left:4px solid var(--y);background:var(--soft);padding:14px 18px;border-radius:8px;margin:20px 0}
+</style>
+<style>
+.cta{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px)}
+.cta div{background:#101418;color:#eef1f4;border-radius:18px;padding:clamp(24px,4vw,36px);font-family:Manrope,system-ui,sans-serif}
+.cta h2{font-size:clamp(24px,3vw,30px)}
+.cta p{color:#a9b3be;font-size:16px;line-height:1.6;margin:12px 0 22px}
+.cta .btn{background:var(--y);color:#101418}
+.src{max-width:720px;margin:36px auto 0;padding:0 max(5vw,18px);font:14px/1.6 Manrope,system-ui,sans-serif;color:var(--mut)}
+.src p{margin:0 0 10px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px max(5vw,18px);font:14px Manrope,system-ui,sans-serif;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+</style>
+<style>.more{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px);font-family:Manrope,system-ui,sans-serif}.more h2{font-size:22px;margin:0 0 14px}.rels{display:grid;gap:10px}.rel{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.rel small{display:block;color:var(--mut);font-size:13px;font-weight:700}.rel b{font-size:16px;line-height:1.4}.rel:hover{border-color:var(--ink)}</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="123f2ec6-50cd-47b7-a2a8-97476f681ddb" data-domains="kryftopdf.pages.dev"></script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="../../index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l11 11v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><rect x="15" y="34" width="14" height="3.4" rx="1.7" fill="currentColor" opacity=".28"/><path d="M9 14c6-3 12 2 18-1s9 1 14-1v13c-5 3-9-1-14 2s-12-2-18 1z" fill="#ffd84a"/></svg>KryftoPDF</a>
+  <a class="btn" href="../../app/index.html" data-umami-event="ergaleio-apo-arthro">Δοκίμασε δωρεάν</a>
+</div></header>
+<article>
+  <div class="kicker"><b>Γραφεία</b><span>8 Δεκεμβρίου 2026</span><span>Ανάγνωση 4 λεπτά</span></div>
+  <h1>Ελαχιστοποίηση δεδομένων για μικρά γραφεία: επτά πρακτικοί κανόνες</h1>
+  <p class="lead">Η ελαχιστοποίηση δεδομένων ακούγεται σαν νομικός όρος για μεγάλες εταιρείες. Στην πράξη είναι μια απλή συνήθεια για κάθε γραφείο που στέλνει έγγραφα: στείλε μόνο ό,τι χρειάζεται.</p>
+  <figure class="fig"><svg viewBox="0 0 760 360" role="img" aria-label="Ένα χωνί: από πάνω μπαίνουν πολλά στοιχεία ενός εγγράφου, από κάτω βγαίνουν μόνο όσα χρειάζεται ο παραλήπτης.">
+<rect width="760" height="360" style="fill:light-dark(#eaf2f7,#18222c)"/>
+<g font-family="Manrope,sans-serif" font-weight="700" font-size="14">
+<rect x="150" y="30" width="96" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="198" y="50" text-anchor="middle" fill="#101418">Όνομα</text>
+<rect x="256" y="30" width="76" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="294" y="50" text-anchor="middle" fill="#101418">ΑΦΜ</text>
+<rect x="342" y="30" width="86" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="385" y="50" text-anchor="middle" fill="#101418">ΑΜΚΑ</text>
+<rect x="438" y="30" width="80" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="478" y="50" text-anchor="middle" fill="#101418">IBAN</text>
+<rect x="528" y="30" width="96" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="576" y="50" text-anchor="middle" fill="#101418">Διεύθυνση</text>
+<rect x="220" y="70" width="110" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="275" y="90" text-anchor="middle" fill="#101418">Εισόδημα</text>
+<rect x="340" y="70" width="100" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="390" y="90" text-anchor="middle" fill="#101418">Τηλέφωνο</text>
+<rect x="450" y="70" width="104" height="30" rx="15" fill="#fff" stroke="#c9d2da"/><text x="502" y="90" text-anchor="middle" fill="#101418">Σύζυγος</text>
+</g>
+<path d="M170 120h420l-150 120v60h-120v-60z" fill="#101418"/>
+<rect x="320" y="252" width="120" height="8" rx="4" fill="#ffd84a"/>
+<g font-family="Manrope,sans-serif" font-weight="800" font-size="15"><rect x="290" y="308" width="180" height="36" rx="18" fill="#ffd84a"/><text x="380" y="332" text-anchor="middle" fill="#101418">Όνομα · Εισόδημα</text></g>
+<text x="380" y="190" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="15" fill="#ffd84a">Τι χρειάζεται;</text>
+</svg><figcaption>Από πολλά στοιχεία, στον παραλήπτη φτάνουν μόνο όσα χρειάζεται.</figcaption></figure>
+</article>
+<div class="body">
+  <div class="sum"><h2>Με μια ματιά</h2><ul><li>Ο ΓΚΠΔ ζητά τα δεδομένα να περιορίζονται στο αναγκαίο για τον σκοπό τους.</li><li>Η ΑΠΔΠΧ έχει επιβάλει πρόστιμα σε μικρές επιχειρήσεις για αποστολές με περιττά στοιχεία.</li><li>Επτά απλοί κανόνες καλύπτουν τις περισσότερες καθημερινές αποστολές.</li></ul></div>
+  <h2>Τι λέει ο κανονισμός, σε μία πρόταση</h2>
+  <p>Ο ΓΚΠΔ ζητά τα προσωπικά δεδομένα να είναι <mark>κατάλληλα, συναφή και περιορισμένα στο αναγκαίο</mark> για τον σκοπό τους. Για ένα μικρό γραφείο, αυτό μεταφράζεται σε μια καθημερινή ερώτηση πριν από κάθε αποστολή: τι χρειάζεται πραγματικά ο παραλήπτης;</p>
+  <p>Δεν είναι θεωρία. Η Αρχή Προστασίας Δεδομένων έχει επιβάλει πρόστιμα σε μικρές επιχειρήσεις για αποστολές που περιείχαν περισσότερα απ' όσα χρειαζόταν: <a href="../prostimo-fotografia-mesites/index.html">20.000 € για μια φωτογραφία ακινήτου</a> με ορατή πινακίδα, και <a href="../prostimo-email-paraliptes/index.html">9.000 € για ένα email</a> με ΑΦΜ και διευθύνσεις ορατά σε όλους τους παραλήπτες.</p>
+  <h2>Επτά πρακτικοί κανόνες για κάθε γραφείο</h2>
+  <ul class="check">
+    <li><span><b>Ρώτα πριν στείλεις</b>«Για ποιον σκοπό το χρειάζεστε;» Η απάντηση σού λέει τι μπορεί να λείπει από το αντίγραφο.</span></li>
+    <li><span><b>Στείλε απόσπασμα, όχι ολόκληρο φάκελο</b>Αν χρειάζονται μία σελίδα, μη στέλνεις και τις δέκα.</span></li>
+    <li><span><b>Κρύψε ό,τι περισσεύει, με πραγματική απόκρυψη</b>Όχι με <a href="../mavro-koutaki-pdf/index.html">μαύρο κουτάκι από πάνω</a>, που αφήνει το κείμενο μέσα στο αρχείο.</span></li>
+    <li><span><b>Πρόσεχε τα τρίτα πρόσωπα</b>Σύζυγοι, παιδιά, προηγούμενοι ενοικιαστές, άλλοι πελάτες: τα στοιχεία τους σπάνια χρειάζονται.</span></li>
+    <li><span><b>Κρυφή κοινοποίηση στα μαζικά email</b>Ποτέ πολλοί άγνωστοι μεταξύ τους στο «Προς».</span></li>
+    <li><span><b>Μην κρατάς αντίγραφα «για καλό και για κακό»</b>Ό,τι δεν χρειάζεσαι πια, σβήσ' το. Ό,τι δεν έχεις, δεν μπορεί να διαρρεύσει.</span></li>
+    <li><span><b>Αν γίνει λάθος, μην το κρύψεις</b>Μια παραβίαση μπορεί να πρέπει να γνωστοποιηθεί στην Αρχή, κατά κανόνα μέσα σε 72 ώρες. Στην απόφαση για το email, η μη γνωστοποίηση κόστισε το μεγαλύτερο κομμάτι του προστίμου.</span></li>
+  </ul>
+  <h2>Ένα παράδειγμα από την καθημερινότητα</h2>
+  <p>Ένας πελάτης σού ζητά να στείλεις στον μελλοντικό ιδιοκτήτη του σπιτιού του μια βεβαίωση εισοδήματος. Το εκκαθαριστικό που έχεις έχει ΑΦΜ, διεύθυνση, στοιχεία συζύγου και αναλυτικούς κωδικούς. Ο ιδιοκτήτης χρειάζεται το όνομα, το έτος και το συνολικό εισόδημα. Κρύβεις τα υπόλοιπα, ελέγχεις την τελική όψη, και στέλνεις. Δύο λεπτά δουλειά, πολύ λιγότερος κίνδυνος.</p>
+  <p class="note">Οι κανόνες αυτοί είναι πρακτική καθοδήγηση και δεν αντικαθιστούν τη συμβουλή του υπευθύνου προστασίας δεδομένων ή νομικού συμβούλου.</p>
+</div>
+<section class="cta"><div>
+  <h2>Κρύψε τα στοιχεία σε λιγότερο από ένα λεπτό</h2>
+  <p>Το KryftoPDF βρίσκει αυτόματα ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα, email και διευθύνσεις σε ελληνικά PDF και φωτογραφίες, και τα σβήνει οριστικά. Όλα γίνονται στη συσκευή σου, χωρίς ανέβασμα αρχείων.</p>
+  <a class="btn" href="../../app/index.html" data-umami-event="ergaleio-apo-arthro">Άνοιξε το KryftoPDF δωρεάν</a>
+</div></section>
+<div class="src">
+  <p><b>Πηγές:</b> Άρθρο 5 παρ. 1 γ και άρθρο 33 του ΓΚΠΔ. Αποφάσεις 34/2023 και 33/2025 της ΑΠΔΠΧ, όπως παρουσιάζονται στα σχετικά άρθρα αυτού του site.</p>
+  <p>Το άρθρο έχει ενημερωτικό χαρακτήρα και δεν αποτελεί νομική συμβουλή. Για συγκεκριμένες περιπτώσεις μίλησε με νομικό σύμβουλο ή με τον υπεύθυνο προστασίας δεδομένων.</p>
+</div>
+<style>.more{max-width:720px;margin:44px auto 0;padding:0 max(5vw,18px);font-family:Manrope,system-ui,sans-serif}.more h2{font-size:22px;margin:0 0 14px}.rels{display:grid;gap:10px}.rel{display:block;text-decoration:none;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.rel small{display:block;color:var(--mut);font-size:13px;font-weight:700}.rel b{font-size:16px;line-height:1.4}.rel:hover{border-color:var(--ink)}</style>
+<section class="more"><h2>Διάβασε επίσης</h2><div class="rels"><a class="rel" href="../prostimo-fotografia-mesites/index.html"><small>Μεσίτες</small><b>Πρόστιμο 20.000 € για μια φωτογραφία ακινήτου: τι πρέπει να κρύβεις πριν στείλεις έγγραφα</b></a><a class="rel" href="../ekkatharistiko-enoikiasi/index.html"><small>Ενοικιαστές</small><b>Ο ιδιοκτήτης ζητά εκκαθαριστικό: τι να κρύψεις πριν το στείλεις</b></a><a class="rel" href="../prostimo-email-paraliptes/index.html"><small>Γραφεία</small><b>Πρόστιμο 9.000 € για ένα email με 55 ορατούς παραλήπτες</b></a><a class="rel" href="../index.html"><b>Όλα τα άρθρα →</b></a></div></section>
+<footer><span>© 2026 KryftoPDF</span><span><a href="../index.html">Άρθρα</a> · <a href="../../index.html">Αρχική</a> · <a href="../../aporrito/index.html">Απόρρητο</a> · <a href="../../oroi/index.html">Όροι χρήσης</a></span></footer>
+</body>
+</html>
