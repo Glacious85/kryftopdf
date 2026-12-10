@@ -16,9 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kryftopdf.pages.dev/app/">
 <meta property="og:title" content="KryftoPDF – απόκρυψη προσωπικών δεδομένων">
-<meta name="description" content="Ανέβασε PDF ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
-<meta property="og:description" content="Ανέβασε PDF ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
-<meta name="claude:search" content="Εργαλείο που κρύβει ευαίσθητα στοιχεία από ελληνικά έγγραφα PDF και φωτογραφίες, όπως ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα, email και διευθύνσεις. Ο χρήστης ανεβάζει ένα αρχείο, ελέγχει τα στοιχεία που βρέθηκαν, σημαδεύει κι άλλα με το χέρι ή γράφει ονόματα για απόκρυψη, και κατεβάζει καθαρό PDF. Διαβάζει και σκαναρισμένα έγγραφα με OCR. Λευκή, λιτή εμφάνιση με κίτρινο μαρκαδόρο και μαύρες μπάρες απόκρυψης. Redaction tool, GDPR anonymizer.">
+<meta name="description" content="Ανέβασε PDF, Word ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
+<meta property="og:description" content="Ανέβασε PDF, Word ή φωτογραφία και κρύψε ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα και διευθύνσεις. Δωρεάν, χωρίς ανέβασμα αρχείων.">
+<meta name="claude:search" content="Εργαλείο που κρύβει ευαίσθητα στοιχεία από ελληνικά έγγραφα PDF, Word και φωτογραφίες, όπως ΑΦΜ, ΑΜΚΑ, IBAN, τηλέφωνα, email και διευθύνσεις. Ο χρήστης ανεβάζει ένα αρχείο, ελέγχει τα στοιχεία που βρέθηκαν, σημαδεύει κι άλλα με το χέρι ή γράφει ονόματα για απόκρυψη, και κατεβάζει καθαρό PDF. Διαβάζει και σκαναρισμένα έγγραφα με OCR. Λευκή, λιτή εμφάνιση με κίτρινο μαρκαδόρο και μαύρες μπάρες απόκρυψης. Redaction tool, GDPR anonymizer.">
 <style>
 /* VOICE: calm, exact, trustworthy – a tool for paperwork
    IDEA: the redaction marker – yellow highlight that becomes a black bar
@@ -57,15 +57,15 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
 <header class="band"><div class="wrap">
   <a class="top" href="../index.html" style="color:inherit;text-decoration:none"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l11 11v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><rect x="15" y="34" width="14" height="3.4" rx="1.7" fill="currentColor" opacity=".28"/><path d="M9 14c6-3 12 2 18-1s9 1 14-1v13c-5 3-9-1-14 2s-12-2-18 1z" fill="#ffd84a"/></svg>KryftoPDF</a>
   <h1>Κρύψε ΑΦΜ, ΑΜΚΑ και διευθύνσεις πριν στείλεις ένα έγγραφο</h1>
-  <p class="lead">Ανέβασε PDF ή φωτογραφία. Το εργαλείο βρίσκει τα ευαίσθητα στοιχεία, εσύ ελέγχεις, και κατεβάζεις καθαρό αρχείο. Τίποτα δεν ανεβαίνει σε server: όλη η επεξεργασία γίνεται στη συσκευή σου.</p>
+  <p class="lead">Ανέβασε PDF, Word ή φωτογραφία. Το εργαλείο βρίσκει τα ευαίσθητα στοιχεία, εσύ ελέγχεις, και κατεβάζεις καθαρό αρχείο. Τίποτα δεν ανεβαίνει σε server: όλη η επεξεργασία γίνεται στη συσκευή σου.</p>
   <div class="drop" id="drop">
     <strong>Ρίξε εδώ ένα ή περισσότερα έγγραφα</strong>
     <div class="row">
-      <label class="btn pri">Επιλογή αρχείων<input id="file" type="file" multiple accept=".pdf,application/pdf,image/jpeg,image/png,image/webp"></label>
+      <label class="btn pri">Επιλογή αρχείων<input id="file" type="file" multiple accept=".pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp"></label>
       <label class="btn cam">Φωτογράφισε έγγραφο<input id="cam" type="file" accept="image/*" capture="environment"></label>
       <select id="sample" class="btn" aria-label="Άνοιξε ένα δείγμα εγγράφου"><option value="">Δοκίμασε με δείγμα…</option><option value="ekkatharistiko">Εκκαθαριστικό εφορίας</option><option value="symfonitiko">Συμφωνητικό μίσθωσης</option><option value="e9">Έντυπο Ε9</option><option value="misthodosia">Απόδειξη μισθοδοσίας</option><option value="revma">Λογαριασμός ρεύματος</option></select>
     </div>
-    <span class="small">PDF, JPG ή PNG · ένα ή πολλά αρχεία μαζί, έως 20</span>
+    <span class="small">PDF, Word (.docx), JPG ή PNG · ένα ή πολλά αρχεία μαζί, έως 20</span>
   </div>
   <p id="status" role="status"></p>
 </div></header>
@@ -112,6 +112,7 @@ li .p{font-size:13px;color:var(--mut);white-space:nowrap}
     <span class="sp"></span>
     <button id="reset">Νέο αρχείο</button>
     <button id="save" class="pri">Κατέβασε καθαρό PDF</button>
+    <button id="saveDocx" class="pri" hidden>Κατέβασε καθαρό Word</button>
   </div></div>
   <div class="band"><div class="grid">
     <aside>
@@ -266,6 +267,9 @@ function scanLine(t){
   /* «ΑΦΜ - ΟΝΟΜΑΤΕΠΩΝΥΜΟ», όπως στο εκκαθαριστικό (πράξη προσδιορισμού) και στα υποσέλιδά του */
   R(/(?<![\d\p{L}])(\d{9})\s*[-–]\s*(\p{Lu}[\p{Lu}'.]+(?:[ ]+\p{Lu}[\p{Lu}'.]+){1,3})(?![\p{L}])/gu,t,m=>{add('afm',m.index,m.index+9);const s=m.index+m[0].length-m[2].length;add('name',s,s+m[2].length)});
   /* συμφωνητικά: «ο/η Όνομα Επώνυμο του Πατρός και της Μητρός» */
+  /* συμβαλλόμενοι σε συμβάσεις: «ο ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΙΩΡΓΟΣ του Νικολάου» ή «η Μαρία Ιωάννου του Πέτρου, κάτοικος …» */
+  R(/(?<![\p{L}])[οηΟΗ]\s+(\p{Lu}{3,}(?:[ -]\p{Lu}{2,}){1,3})\s+(?:του|της)\s+(\p{Lu}\p{Ll}+)(?![\p{L}])/gud,t,m=>{if(/δημοκρατ|υπουργ|εταιρ|τραπεζ|δημος|α\.?ε\.?$/.test(nrm(m[1])))return;add('name',m.indices[1][0],m.indices[2][1])});
+  R(/(?<![\p{L}])[οηΟΗ]\s+(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+(?:του|της)\s+(\p{Lu}\p{Ll}+)(?=[,\s]+(?:\([^)]*\)\s*)?(?:κ[αά]τοικ|γενν[ηή]θ|γεν\.|με\s+Α\.?Φ\.?Μ|με\s+Α\.?Δ\.?Τ|με\s+αριθμ|ετ[ωώ]ν|ως\s))/gud,t,m=>add('name',m.indices[1][0],m.indices[2][1]));
   R(/(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+του\s+(\p{Lu}\p{Ll}+)\s+και\s+της\s+(\p{Lu}\p{Ll}+)/gud,t,m=>{add('name',m.indices[1][0],m.indices[1][1]);add('name',m.indices[2][0],m.indices[3][1])});
   /* επιπλέον στοιχεία */
   const MON='(?:ιανουαριου|φεβρουαριου|μαρτιου|απριλιου|μαιου|ιουνιου|ιουλιου|αυγουστου|σεπτεμβριου|οκτωβριου|νοεμβριου|δεκεμβριου)';
@@ -300,7 +304,7 @@ function rectFor(L,a,b){
 function kwDets(k){
   const nk=nrm(k).trim();if(nk.length<2)return;
   for(const p of pages)for(const L of p.lines){const ln=nrm(L.text);let i=ln.indexOf(nk);
-    while(i>=0){const r=rectFor(L,i,i+nk.length);if(r)dets.push({id:nid++,page:p.i,cat:'kw',kw:k,text:L.text.slice(i,i+nk.length),rects:[r],on:true});i=ln.indexOf(nk,i+nk.length)}}
+    while(i>=0){const r=rectFor(L,i,i+nk.length);if(r)dets.push({id:nid++,page:p.i,cat:'kw',kw:k,text:L.text.slice(i,i+nk.length),rects:[r],src:srcRange(L,i,i+nk.length),on:true});i=ln.indexOf(nk,i+nk.length)}}
 }
 /* ετικέτες που μπορεί να έχουν την τιμή τους από κάτω ή σε άλλη στήλη (φόρμες, πίνακες, ταυτότητες) */
 const LABELS=[
@@ -363,9 +367,20 @@ function detect(){
   const push=(p,L,f)=>{const r=rectFor(L,f.a,f.b);if(!r)return;
     const dup=dets.find(d=>d.page===p.i&&d.rects.some(q=>inside(r,q)||inside(q,r)));
     if(dup){if(dup.weak&&!f.weak&&dup.cat===f.cat){dup.weak=false;dup.on=true}return}
-    dets.push({id:nid++,page:p.i,cat:f.cat,text:L.text.slice(f.a,f.b).trim(),rects:[r],on:!f.weak,weak:f.weak})};
-  for(const p of pages)p.lines.forEach(L=>{for(const f of scanLine(L.text))push(p,L,f)});
-  for(const p of pages)p.lines.forEach((L,li)=>{for(const P of pendingLabels(L))for(const {L:S,f} of belowValue(p,li,P))push(p,S,f)});
+    dets.push({id:nid++,page:p.i,cat:f.cat,text:L.text.slice(f.a,f.b).trim(),rects:[r],src:srcRange(L,f.a,f.b),on:!f.weak,weak:f.weak})};
+  /* Word: οι παράγραφοι ελέγχονται ολόκληρες, ώστε να πιάνεται και ό,τι σπάει σε δύο γραμμές */
+  for(let fi=0;fi<files.length;fi++){const D=files[fi].docx;if(!D)continue;const where=new Map();
+    for(const p of pages){if(p.file!==fi)continue;for(const L of p.lines){if(!L.flow)continue;for(const k of L.toks)if(k.src){if(!where.has(k.src.pi))where.set(k.src.pi,[]);where.get(k.src.pi).push({p,L,k})}}}
+    for(const [pi,tk] of where){const T=D.paras[pi].text||'';for(const f of scanLine(T)){
+      const parts=new Map();for(const {p,L,k} of tk){const s=k.src.o,e=s+k.str.length,a=Math.max(f.a,s),b=Math.min(f.b,e);if(b<=a)continue;const key=L;const la=k.o+a-s,lb=k.o+b-s;
+        const q=parts.get(key);if(q){q.a=Math.min(q.a,la);q.b=Math.max(q.b,lb)}else parts.set(key,{p,L,a:la,b:lb})}
+      const all=[...parts.values()];
+      for(const pg of new Set(all.map(g=>g.p))){const segs=all.filter(g=>g.p===pg);
+        const rects=segs.map(g=>rectFor(g.L,g.a,g.b)).filter(Boolean);if(!rects.length)continue;
+        if(dets.some(d=>d.page===pg.i&&d.rects.some(q=>rects.some(r=>inside(r,q)||inside(q,r)))))continue;
+        dets.push({id:nid++,page:pg.i,cat:f.cat,text:T.slice(f.a,f.b).trim(),rects,src:[{pi,a:f.a,b:f.b}],on:!f.weak,weak:f.weak})}}}}
+  for(const p of pages)p.lines.forEach(L=>{if(L.flow)return;for(const f of scanLine(L.text))push(p,L,f)});
+  for(const p of pages)p.lines.forEach((L,li)=>{if(L.flow)return;for(const P of pendingLabels(L))for(const {L:S,f} of belowValue(p,li,P))push(p,S,f)});
   /* μπλοκ αλληλογραφίας χωρίς ετικέτες (λογαριασμοί, επιστολές): ΟΝΟΜΑ / ΟΔΟΣ ΑΡΙΘΜΟΣ / Τ.Κ. ΠΟΛΗ, σε όποια στήλη κι αν είναι */
   const NOTNAME=/λογαριασμ|παροχ|ποσο|συνολ|τιμολογ|πληρωμ|ευρω|αθροισμ|καταναλωσ|χρεωσ|ημερομην|σελιδα|προς|θεμα|ενεργει|προμηθευτ|δημοκρατ|υπουργει|διευθυνσ/;
   const cells=L=>{const r=[];let a=0;for(const part of L.text.split(' ¦ ')){const tk=L.toks.find(k=>k.o>=a);const lead=part.length-part.trimStart().length;r.push({text:part.trim(),a:a+lead,b:a+lead+part.trim().length,x:tk?tk.x:0,y:tk?tk.y:0,h:tk?tk.h:10});a+=part.length+3}return r};
@@ -422,6 +437,93 @@ async function loadImg(file){
   base.getContext('2d').drawImage(img,0,0,base.width,base.height);URL.revokeObjectURL(img.src);
   addPage(base,[],base.width*.48,base.height*.48,false);
 }
+
+/* ---------- Word (.docx): διαβάζω το κείμενο, το στήνω σε σελίδες για έλεγχο, και ξέρω από πού ήρθε κάθε γράμμα ---------- */
+const WNS='http://schemas.openxmlformats.org/wordprocessingml/2006/main',DOCX_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+const isDocx=f=>/\.docx$/i.test(f.name)||f.type===DOCX_MIME;
+function wPieces(par){/* κομμάτια κειμένου μιας παραγράφου, με τον κόμβο από όπου ήρθαν */
+  const out=[];const walk=n=>{for(const c of n.childNodes){if(c.nodeType!==1)continue;const ln=c.localName;
+    if(c.namespaceURI===WNS&&(ln==='del'||ln==='instrText'||ln==='delText'||ln==='drawing'||ln==='pict'))continue;
+    if(c.namespaceURI===WNS&&ln==='p'&&c!==par)continue;
+    if(c.namespaceURI===WNS&&ln==='t')out.push({node:c,text:c.textContent});
+    else if(c.namespaceURI===WNS&&(ln==='tab'||ln==='br'||ln==='cr'))out.push({node:null,text:' '});
+    else walk(c)}};walk(par);return out}
+async function loadDocx(buf){
+  if(!window.JSZip)await loadScript(abs('../lib/jszip/jszip.min.js'));
+  const zip=await JSZip.loadAsync(buf),docXml=zip.file('word/document.xml');if(!docXml)throw new Error('docx');
+  const rels=zip.file('word/_rels/document.xml.rels')?await zip.file('word/_rels/document.xml.rels').async('string'):'';
+  const extra=[...rels.matchAll(/Target="([^"]+)"/g)].map(m=>m[1].replace(/^\/?(word\/)?/,'word/')).filter(t=>/^word\/(header|footer|footnotes|endnotes)\d*\.xml$/.test(t)&&zip.file(t));
+  const parts=[{path:'word/document.xml',doc:new DOMParser().parseFromString(await docXml.async('string'),'application/xml')}];
+  for(const t of extra)parts.push({path:t,doc:new DOMParser().parseFromString(await zip.file(t).async('string'),'application/xml')});
+  const paras=[];const F=files[curFile];F.docx={zip,parts,paras};
+  /* σελιδοποίηση σε Α4 */
+  const W=1240,H=1754,M=120,fs=24,lh=fs*1.55;let page=null,y=M;
+  const font=(b,z)=>`${b?'bold ':''}${z}px Arial, "Helvetica Neue", sans-serif`;
+  const newPage=()=>{const c=newCanvas(W,H),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#111';x.textBaseline='top';page={c,x,rows:[]};y=M};
+  const flush=()=>{if(!page)return;const lines=page.rows.filter(r=>r.length).map(r=>{const L=mkLine(r.sort((a,b)=>a.x-b.x));if(r.flow)L.flow=true;return L});addPage(page.c,lines,595.3,841.9,true);page=null};
+  const need=h=>{if(!page)newPage();else if(y+h>H-M){flush();newPage()}};
+  /* σπάει μια παράγραφο σε γραμμές μέσα στο πλάτος [x0,x1]· γυρνά γραμμές με λέξεις και θέσεις πηγής */
+  const wrap=(pi,x0,x1,z,b)=>{const pc=wPieces(paras[pi].el);let text='';for(const q of pc)text+=q.text;paras[pi].text=text;
+    page||newPage();const cx=page.x;cx.font=font(b,z);const sp=cx.measureText(' ').width,lines=[];let cur=[],cx0=x0;
+    for(const m of text.matchAll(/\S+/g)){let w=cx.measureText(m[0]).width;
+      if(cur.length&&cx0+w>x1){lines.push(cur);cur=[];cx0=x0}
+      cur.push({str:m[0],x:cx0,w,src:{pi,o:m.index},z,b});cx0+=w+sp}
+    if(cur.length)lines.push(cur);return lines};
+  const isBold=el=>{const rs=[...el.getElementsByTagNameNS(WNS,'r')].filter(r=>r.getElementsByTagNameNS(WNS,'t').length);return rs.length>0&&rs.every(r=>{const b=r.getElementsByTagNameNS(WNS,'b')[0];return b&&b.getAttributeNS(WNS,'val')!=='0'&&b.getAttributeNS(WNS,'val')!=='false'})};
+  const style=el=>{const st=el.getElementsByTagNameNS(WNS,'pStyle')[0],v=st?(st.getAttributeNS(WNS,'val')||''):'';return/title|τίτλος|titlos/i.test(v)?34:/heading1|επικεφαλίδα1/i.test(v.replace(/\s/g,''))?30:/heading|επικεφαλίδα/i.test(v)?27:fs};
+  const putLine=(ws,yy,z)=>{for(const k of ws){page.x.font=font(k.b,k.z);page.x.fillText(k.str,k.x,yy+(lh*(k.z/fs)-k.z)/2);page.rows[page.rows.length-1].push({str:k.str,x:k.x,y:yy+(lh*(k.z/fs)-k.z)/2,w:k.w,h:k.z*1.05,src:k.src})}};
+  const para=el=>{const pi=paras.push({el})-1,z=style(el),b=z>fs||isBold(el),L=wrap(pi,M,W-M,z,b),h=lh*(z/fs);
+    if(!L.length){need(h*.6);y+=h*.6;return}
+    if(z>fs)y+=h*.3;
+    for(const ws of L){need(h);const row=[];row.flow=true;page.rows.push(row);putLine(ws,y,z);y+=h}y+=fs*.45};
+  const table=tbl=>{const grid=[...tbl.getElementsByTagNameNS(WNS,'gridCol')].filter(g=>g.parentNode.parentNode===tbl).map(g=>+g.getAttributeNS(WNS,'w')||1);
+    for(const tr of [...tbl.childNodes].filter(n=>n.localName==='tr')){
+      const tcs=[...tr.childNodes].filter(n=>n.localName==='tc'),n=tcs.length;if(!n)continue;
+      let spans=tcs.map(tc=>{const g=tc.getElementsByTagNameNS(WNS,'gridSpan')[0];return g?+g.getAttributeNS(WNS,'val')||1:1});
+      const cols=grid.length>=spans.reduce((a,b)=>a+b,0)?grid:Array(spans.reduce((a,b)=>a+b,0)).fill(1),tot=cols.reduce((a,b)=>a+b,0);
+      let gi=0,xa=M;const cells=tcs.map((tc,i)=>{let w=0;for(let k=0;k<spans[i];k++)w+=cols[gi++]||0;const x0=xa,x1=xa+(W-2*M)*w/tot;xa=x1;
+        const ls=[];for(const pel of tc.getElementsByTagNameNS(WNS,'p')){const pi=paras.push({el:pel})-1;ls.push(...wrap(pi,x0+fs*.55,x1-fs*.55,fs,isBold(pel)))}
+        return{x0,x1,ls}});
+      const rowsN=Math.max(1,...cells.map(c=>c.ls.length)),rh=rowsN*lh+fs*.5;need(Math.min(rh,H-2*M));
+      const top=y;let yy=y+fs*.25;
+      for(let r=0;r<rowsN;r++){if(yy+lh>H-M){flush();newPage();yy=y}page.rows.push([]);for(const c of cells)if(c.ls[r])putLine(c.ls[r],yy,fs);yy+=lh}
+      y=yy+fs*.25;page.x.strokeStyle='#bbb';page.x.lineWidth=1.5;for(const c of cells)page.x.strokeRect(c.x0,Math.max(M-5,top),c.x1-c.x0,y-Math.max(M-5,top));
+    }y+=fs*.5};
+  const block=n=>{for(const c of n.childNodes){if(c.nodeType!==1||c.namespaceURI!==WNS)continue;
+    if(c.localName==='p')para(c);else if(c.localName==='tbl')table(c);else if(c.localName==='sdt'||c.localName==='sdtContent'||c.localName==='customXml'||c.localName==='body'||c.localName==='hdr'||c.localName==='ftr'||c.localName==='footnote'||c.localName==='endnote'||c.localName==='footnotes'||c.localName==='endnotes')block(c)}};
+  /* κεφαλίδες πρώτα, μετά το κυρίως κείμενο, μετά υποσημειώσεις και υποσέλιδα */
+  const order=[...parts.filter(p=>/header/.test(p.path)),parts[0],...parts.filter(p=>/foot|endnote/.test(p.path))];
+  for(const pt of order){if(pt!==parts[0]&&!pt.doc.documentElement.textContent.trim())continue;
+    if(pt!==parts[0]&&page){y+=fs;page.x.fillStyle='#888';page.x.font=font(0,16);need(fs*2);page.x.fillText(/header/.test(pt.path)?'— κεφαλίδα —':/footer/.test(pt.path)?'— υποσέλιδο —':'— υποσημειώσεις —',M,y);page.x.fillStyle='#111';y+=fs*1.2}
+    else if(pt!==parts[0]){need(fs*2);page.x.fillStyle='#888';page.x.font=font(0,16);page.x.fillText('— κεφαλίδα —',M,y);page.x.fillStyle='#111';y+=fs*1.2}
+    block(pt.doc.documentElement);if(pt!==parts[0]&&/header/.test(pt.path)){y+=fs*.5}}
+  if(!page)newPage();flush();
+  F.docx.images=parts.some(p=>p.doc.getElementsByTagNameNS(WNS,'drawing').length||p.doc.getElementsByTagNameNS(WNS,'pict').length);
+}
+/* από ποια γράμματα του Word προέρχεται ένα τμήμα γραμμής */
+function srcRange(L,a,b){const r=[];for(const k of L.toks){if(!k.src)continue;const s=k.o,e=s+k.str.length,p=Math.max(a,s),q=Math.min(b,e);if(q>p)r.push({pi:k.src.pi,a:k.src.o+p-s,b:k.src.o+q-s})}return r}
+function srcRect(pg,R){const r=[];for(const L of pg.lines)for(const k of L.toks){if(!k.src)continue;const cy=k.y+k.h/2;if(cy<R.y||cy>R.y+R.h)continue;const n=k.str.length;let p=-1,q=-1;
+  for(let i=0;i<n;i++){const cx=k.x+k.w*(i+.5)/n;if(cx>=R.x&&cx<=R.x+R.w){if(p<0)p=i;q=i+1}}if(p>=0)r.push({pi:k.src.pi,a:k.src.o+p,b:k.src.o+q})}return r}
+async function buildDocx(fi){
+  const F=files[fi],{zip,parts,paras}=F.docx,cut=new Map();
+  for(const d of dets){if(!d.on||pages[d.page].file!==fi)continue;const rs=d.src&&d.src.length?d.src:d.rects.flatMap(R=>srcRect(pages[d.page],R));
+    for(const r of rs){if(!cut.has(r.pi))cut.set(r.pi,[]);cut.get(r.pi).push(r)}}
+  for(const [pi,rs] of cut){let o=0;for(const q of wPieces(paras[pi].el)){const s=o,e=o+q.text.length;o=e;if(!q.node)continue;
+    let t=[...q.text];let ch=false;for(const r of rs){for(let i=Math.max(r.a,s);i<Math.min(r.b,e);i++){if(!/\s/.test(t[i-s])){t[i-s]='█';ch=true}}}
+    if(ch)q.node.textContent=t.join('')}}
+  /* ό,τι κρυμμένο μένει μέσα στο αρχείο: διαγραμμένο κείμενο αναθεωρήσεων, σχόλια, εικόνες, στοιχεία συντάκτη */
+  const out=await JSZip.loadAsync(await zip.generateAsync({type:'arraybuffer'}));
+  for(const pt of parts){const doc=pt.doc.cloneNode(true);
+    for(const tag of ['del','drawing','pict','object','commentRangeStart','commentRangeEnd','commentReference'])for(const n of [...doc.getElementsByTagNameNS(WNS,tag)]){const r=n.parentNode;r.removeChild(n)}
+    out.file(pt.path,new XMLSerializer().serializeToString(doc))}
+  for(const f of Object.keys(out.files))if(/^word\/(comments|commentsExtended|commentsIds|commentsExtensible|people)\.xml$/.test(f)){const x=await out.file(f).async('string');out.file(f,x.replace(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g,'<w:t></w:t>').replace(/w15:author="[^"]*"|w:author="[^"]*"|w:initials="[^"]*"/g,''))}
+  if(out.file('docProps/core.xml')){const x=await out.file('docProps/core.xml').async('string');out.file('docProps/core.xml',x.replace(/<(dc:creator|cp:lastModifiedBy|dc:title|dc:subject|dc:description|cp:keywords)>[^<]*<\/\1>/g,'<$1></$1>'))}
+  if(out.file('docProps/app.xml')){const x=await out.file('docProps/app.xml').async('string');out.file('docProps/app.xml',x.replace(/<(Company|Manager)>[^<]*<\/\1>/g,'<$1></$1>'))}
+  /* αφαιρώ και τα ίδια τα αρχεία εικόνων */
+  for(const f of Object.keys(out.files))if(/^word\/media\//.test(f))out.remove(f);
+  for(const rp of Object.keys(out.files).filter(f=>/^word\/_rels\/.*\.rels$/.test(f))){const x=await out.file(rp).async('string');out.file(rp,x.replace(/<Relationship [^>]*Type="[^"]*\/image"[^>]*\/>/g,''))}
+  return out.generateAsync({type:'blob',mimeType:DOCX_MIME,compression:'DEFLATE'});
+}
 function pageLabel(i){const p=pages[i];if(!p)return'';return files.length>1?`${files[p.file].name.slice(0,22)} · σ. ${p.pn}`:`σελ. ${p.pn}`}
 function addPage(base,lines,ptW,ptH,hasText){
   const i=pages.length,F=files[curFile],pn=++F.n,el=document.createElement('div');el.className='pg';
@@ -451,15 +553,16 @@ async function open(jobs){
   if(scans.length===pages.length&&!ocrOk)setDraw(true);
   const weak=dets.filter(d=>d.weak).length;
   if(weak)$('#notes').insertAdjacentHTML('beforeend',weak===1?'<div class="note">Βρέθηκε 1 στοιχείο που μοιάζει με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχει ετικέτα. Το άφησα ορατό: πάτα πάνω του αν θες να κρυφτεί.</div>':`<div class="note">Βρέθηκαν ${weak} στοιχεία που μοιάζουν με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχουν ετικέτα. Τα άφησα ορατά: πάτα πάνω τους αν θες να κρυφτούν.</div>`);
+  const dx=files.filter(f=>f.docx);if(dx.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">${dx.length>1?'Τα αρχεία Word εμφανίζονται':'Το αρχείο Word εμφανίζεται'} εδώ σε απλή μορφή για τον έλεγχο, χωρίς την αρχική μορφοποίηση. Το «καθαρό Word» κρατά τη μορφοποίηση και βάζει █ στη θέση κάθε κρυμμένου γράμματος. Αφαιρεί επίσης σχόλια, διαγραμμένο κείμενο αναθεωρήσεων και το όνομα του συντάκτη${dx.some(f=>f.docx.images)?'. <b>Οι εικόνες μέσα στο Word δεν ελέγχονται, γι\' αυτό αφαιρούνται</b> (π.χ. σκαναρισμένη ταυτότητα). Αν τις χρειάζεσαι, κρύψε τες χωριστά ως φωτογραφίες':''}.</div>`);
   if(failed.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">Δεν άνοιξ${failed.length===1?'ε':'αν'}: ${esc(failed.join(', '))}</div>`);
   refresh();$('#ws').scrollIntoView({behavior:'smooth'});
 }
 function handleFiles(list){
   const all=[...(list||[])];if(!all.length)return;
-  const ok=all.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||/^image\//.test(f.type));
-  if(!ok.length){status('Υποστηρίζονται αρχεία PDF, JPG και PNG.');return}
+  const ok=all.filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||/^image\//.test(f.type)||isDocx(f));
+  if(!ok.length){status(all.some(f=>/\.doc$/i.test(f.name))?'Τα παλιά αρχεία .doc δεν υποστηρίζονται. Άνοιξέ το στο Word και αποθήκευσέ το ως .docx ή PDF.':'Υποστηρίζονται αρχεία PDF, Word (.docx), JPG και PNG.');return}
   const use=ok.slice(0,20);
-  open(use.map(f=>({name:f.name,job:/^image\//.test(f.type)?()=>loadImg(f):async()=>loadPdf(await f.arrayBuffer())})));
+  open(use.map(f=>({name:f.name,job:/^image\//.test(f.type)?()=>loadImg(f):isDocx(f)?async()=>loadDocx(await f.arrayBuffer()):async()=>loadPdf(await f.arrayBuffer())})));
   if(ok.length>20)setTimeout(()=>status('Άνοιξαν τα πρώτα 20 αρχεία.'),0);
 }
 
@@ -516,7 +619,7 @@ function refresh(){
   const cats=[...new Set(dets.map(d=>d.cat))];
   $('#chips').innerHTML=cats.map(c=>{const all=dets.filter(d=>d.cat===c),k=all.filter(d=>d.on).length;return`<button class="chip" data-c="${c}" aria-pressed="${k>0}"><i style="background:${CATS[c][1]}"></i>${esc(CATS[c][0])} ${k}/${all.length}</button>`}).join('');
   $('#list').innerHTML=dets.map(d=>`<li><label><input type="checkbox" data-id="${d.id}" ${d.on?'checked':''}><span><span class="t">${esc(d.text)}</span><span class="c">${esc(CATS[d.cat][0])}${d.weak?' · πιθανός, χωρίς ετικέτα':''}</span></span><span class="p">${esc(pageLabel(d.page))}</span></label></li>`).join('');
-  $('#undo').disabled=!dets.some(d=>d.cat==='manual');$('#save').disabled=!pages.length;
+  $('#undo').disabled=!dets.some(d=>d.cat==='manual');$('#save').disabled=!pages.length;$('#saveDocx').hidden=!files.some(f=>f.docx);
 }
 function setDraw(v){drawMode=v;document.body.classList.toggle('draw',v);$('#drawBtn').setAttribute('aria-pressed',v);if(v&&preview){preview=false;$('#prev').setAttribute('aria-pressed',false)}refresh()}
 function resetAll(){pages=[];files=[];curFile=0;dets=[];$('#pages').innerHTML='';$('#notes').innerHTML='';$('#ws').classList.remove('on');setDraw(false)}
@@ -538,11 +641,7 @@ async function savePdf(){
     else{if(!window.JSZip)await loadScript('../lib/jszip/jszip.min.js');const z=new JSZip();
       for(let fi=0;fi<files.length;fi++){status(`Φτιάχνω το καθαρό PDF ${fi+1} από ${files.length}…`);z.file(files[fi].name+'-katharo.pdf',build(fi))}
       blob=await z.generateAsync({type:'blob'});outName='kryftopdf-katharo-'+files.length+'-arxeia.zip'}
-    if(!IN_CLAUDE){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);status(files.length>1?`Έτοιμο. Κατέβηκε ένα zip με ${files.length} καθαρά PDF.`:'Έτοιμο. Το καθαρό PDF κατέβηκε.');return}
-    const dl=await dlP;
-    if(!dl){status('Η αποθήκευση αρχείων δεν είναι διαθέσιμη σε αυτή την προβολή. Άνοιξε τη σελίδα στο claude.ai από browser.');return}
-    try{await dl.save({filename:outName,data:blob});status('Έτοιμο. Το αρχείο αποθηκεύτηκε.')}
-    catch(e){status(e&&e.code==='declined'?'Η αποθήκευση ακυρώθηκε.':e&&e.code==='host_unavailable'?'Η εφαρμογή δεν αποθηκεύει αρχεία εδώ. Άνοιξε τη σελίδα από browser.':'Δεν ολοκληρώθηκε η αποθήκευση. Δοκίμασε ξανά.')}
+    await deliver(blob,outName,files.length>1?`Έτοιμο. Κατέβηκε ένα zip με ${files.length} καθαρά PDF.`:'Έτοιμο. Το καθαρό PDF κατέβηκε.');
   }catch(e){status('Κάτι πήγε στραβά στη δημιουργία του PDF.')}
   finally{btn.disabled=false}
 }
@@ -561,6 +660,18 @@ $('#drawBtn').addEventListener('click',()=>setDraw(!drawMode));
 $('#undo').addEventListener('click',()=>{for(let i=dets.length-1;i>=0;i--)if(dets[i].cat==='manual'){dets.splice(i,1);break}refresh()});
 $('#reset').addEventListener('click',()=>{resetAll();status('');window.scrollTo({top:0,behavior:'smooth'})});
 $('#save').addEventListener('click',savePdf);
+async function deliver(blob,outName,msg){
+  if(!IN_CLAUDE){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=outName;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);status(msg);return}
+  const dl=await dlP;
+  if(!dl){status('Η αποθήκευση αρχείων δεν είναι διαθέσιμη σε αυτή την προβολή. Άνοιξε τη σελίδα στο claude.ai από browser.');return}
+  try{await dl.save({filename:outName,data:blob});status('Έτοιμο. Το αρχείο αποθηκεύτηκε.')}
+  catch(e){status(e&&e.code==='declined'?'Η αποθήκευση ακυρώθηκε.':e&&e.code==='host_unavailable'?'Η εφαρμογή δεν αποθηκεύει αρχεία εδώ. Άνοιξε τη σελίδα από browser.':'Δεν ολοκληρώθηκε η αποθήκευση. Δοκίμασε ξανά.')}
+}
+$('#saveDocx').addEventListener('click',async()=>{const btn=$('#saveDocx');btn.disabled=true;status('Φτιάχνω το καθαρό Word…');
+  try{const ix=files.map((f,i)=>f.docx?i:-1).filter(i=>i>=0),wm=($('#wm').value||'').trim()?' Το υδατογράφημα μπαίνει μόνο στο PDF.':'';
+    if(ix.length===1)await deliver(await buildDocx(ix[0]),files[ix[0]].name+'-katharo.docx','Έτοιμο. Το καθαρό Word κατέβηκε.'+wm);
+    else{const z=new JSZip();for(const i of ix)z.file(files[i].name+'-katharo.docx',await buildDocx(i));await deliver(await z.generateAsync({type:'blob'}),'kryftopdf-katharo-word.zip',`Έτοιμο. Κατέβηκε zip με ${ix.length} καθαρά Word.`+wm)}}
+  catch(e){console.error(e);status('Κάτι πήγε στραβά στη δημιουργία του Word.')}finally{btn.disabled=false}});
 $('#preset').addEventListener('change',e=>{preset=e.target.value;applyPreset();const w=$('#wm');if(w.dataset.auto==='1'||!w.value.trim()){if(preset!=='all'){w.value=wmSuggest();w.dataset.auto='1'}else if(w.dataset.auto==='1'){w.value='';w.dataset.auto=''}}refresh()});
 $('#wm').addEventListener('input',e=>{e.target.dataset.auto='';for(const p of pages)draw(p)});
 $('#wmSug').addEventListener('click',()=>{const w=$('#wm');w.value=wmSuggest();w.dataset.auto='1';for(const p of pages)draw(p)});
