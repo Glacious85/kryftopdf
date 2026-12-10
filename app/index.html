@@ -123,7 +123,8 @@ li .p{font-size:13px;color:var(--mut);white-space:nowrap}
       <div class="chips" id="chips"></div>
       <div class="kw"><label for="wm">Υδατογράφημα πάνω στο έγγραφο <span class="small">(προαιρετικό)</span></label>
         <div class="row"><input id="wm" placeholder="π.χ. Μόνο για ενοικίαση · Δεκ. 2026" autocomplete="off" maxlength="70"><button type="button" id="wmSug">Πρότεινε</button></div>
-        <p class="small">Γράφεται λοξά σε όλες τις σελίδες και δεν σβήνεται, ώστε το αντίγραφο να μη χρησιμοποιηθεί για άλλο σκοπό.</p></div>
+        <p class="small">Γράφεται λοξά σε όλες τις σελίδες και δεν σβήνεται, ώστε το αντίγραφο να μη χρησιμοποιηθεί για άλλο σκοπό.</p>
+        <p class="small">Σε κάθε σελίδα μπαίνει πάντα μικρή σήμανση «Αντίγραφο με απόκρυψη στοιχείων» με την ημερομηνία. <label style="display:inline-flex;gap:6px;align-items:center;font-weight:600"><input type="checkbox" id="brand" checked> με την ένδειξη «KryftoPDF»</label></p></div>
       <form id="kwf" class="kw"><label for="kwi">Κρύψε επίσης μια λέξη ή ένα όνομα</label>
         <div class="row"><input id="kwi" placeholder="π.χ. Παπαδοπούλου" autocomplete="off"><button>Πρόσθεσε</button></div>
         <div id="kwl" class="chips"></div></form>
@@ -160,7 +161,7 @@ li .p{font-size:13px;color:var(--mut);white-space:nowrap}
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const CATS={afm:['ΑΦΜ','#e8590c'],amka:['ΑΜΚΑ','#c2255c'],adt:['Αρ. ταυτότητας','#7048e8'],iban:['IBAN','#1971c2'],phone:['Τηλέφωνο','#0c8599'],email:['Email','#2f9e44'],name:['Ονοματεπώνυμο','#9c36b5'],addr:['Διεύθυνση','#b35c00'],dob:['Ημ. γέννησης','#d6336c'],card:['Αρ. κάρτας','#1864ab'],plate:['Πινακίδα','#5f3dc4'],lic:['Αρ. διπλώματος','#862e9c'],gemi:['ΓΕΜΗ','#e67700'],ama:['Αρ. μητρώου','#a61e4d'],paroxi:['Αρ. παροχής','#087f5b'],akin:['ΑΤΑΚ / ΚΑΕΚ','#5c7cfa'],kw:['Δική σου λέξη','#5c940d'],manual:['Με το χέρι','#495057']};
+const CATS={afm:['ΑΦΜ','#e8590c'],amka:['ΑΜΚΑ','#c2255c'],adt:['Αρ. ταυτότητας','#7048e8'],iban:['IBAN','#1971c2'],phone:['Τηλέφωνο','#0c8599'],email:['Email','#2f9e44'],name:['Ονοματεπώνυμο','#9c36b5'],addr:['Διεύθυνση','#b35c00'],dob:['Ημ. γέννησης','#d6336c'],card:['Αρ. κάρτας','#1864ab'],plate:['Πινακίδα','#5f3dc4'],qr:['QR / κωδ. επαλήθευσης','#495057'],lic:['Αρ. διπλώματος','#862e9c'],gemi:['ΓΕΜΗ','#e67700'],ama:['Αρ. μητρώου','#a61e4d'],paroxi:['Αρ. παροχής','#087f5b'],akin:['ΑΤΑΚ / ΚΑΕΚ','#5c7cfa'],kw:['Δική σου λέξη','#5c940d'],manual:['Με το χέρι','#495057']};
 let pages=[],files=[],curFile=0,dets=[],kws=[],nid=1,preview=false,drawMode=false,fileBase='eggrafo',drag=null;
 const IN_CLAUDE=!!(window.claude&&window.claude.use);
 const dlP=IN_CLAUDE?window.claude.use('downloads').catch(()=>null):Promise.resolve(null);
@@ -258,6 +259,8 @@ function scanLine(t){
   R(/(?<![\d+])(?:(?:\+|00)30[\s-]?)?(?:69\d|2\d\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)/g,t,m=>add('phone',m.index,m.index+m[0].length));
   /* τηλέφωνο με ετικέτα: ανέχομαι λάθη αναγνώρισης στα ψηφία (π.χ. 9 → 0 ή Θ, 0 → Ο) */
   if(/(?<!\p{L})(?:τηλ|κινητ|τηλεφ|phone|mobile|fax)/u.test(n))R(/(?<![\p{L}\d])(?:(?:\+|00)30[\s-]?)?[\dOΟoοΘθIlΙ|](?:[\s.-]?[\dOΟoοΘθIlΙ|]){9}(?![\p{L}\d])/gu,t,m=>{if((m[0].match(/\d/g)||[]).length>=8)add('phone',m.index,m.index+m[0].length)});
+  /* κωδικός επαλήθευσης εγγράφου (π.χ. gov.gr): με αυτόν βλέπει κανείς το πρωτότυπο */
+  R(/(?:κωδικος\s+(?:επαληθευσης|ελεγχου\s+γνησιοτητας)|κωδ\.?\s?επαληθευσης|αριθμος\s+επαληθευσης|verification\s+code)\s*[:.]?\s*/g,n,m=>{const a=m.index+m[0].length,v=t.slice(a).match(/^[A-Za-zΑ-Ωα-ω0-9][A-Za-zΑ-Ωα-ω0-9\-]{5,40}/);if(v)add('qr',a,a+v[0].length,true)});
   R(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,t,m=>add('email',m.index,m.index+m[0].length));
   /* αριθμός ταυτότητας: μόνο όταν η ίδια γραμμή έχει ετικέτα, γιατί κωδικοί σε λογαριασμούς μοιάζουν πολύ */
   if(/α\.?\s?[δα]\.?\s?τ(?!\p{L})|ταυτοτητ(?!ας\s+ακινητ)|διαβατηρ|αρ\.?\s?δελτιου|εγγραφου/u.test(n))R(/(?<![\p{L}\d])[Α-ΩA-Z]{1,2}[\s-]?\d{6,7}(?!\d)/gu,t,m=>add('adt',m.index,m.index+m[0].length));
@@ -531,6 +534,29 @@ async function buildDocx(fi){
   for(const rp of Object.keys(out.files).filter(f=>/^word\/_rels\/.*\.rels$/.test(f))){const x=await out.file(rp).async('string');out.file(rp,x.replace(/<Relationship [^>]*Type="[^"]*\/image"[^>]*\/>/g,''))}
   return out.generateAsync({type:'blob',mimeType:DOCX_MIME,compression:'DEFLATE'});
 }
+
+/* ---------- QR: εντοπίζω τα τρία «μάτια» (finder patterns) του κωδικού, χωρίς να τον διαβάσω ---------- */
+function findQRs(cv){
+  const k=Math.min(1,1400/Math.max(cv.width,cv.height)),w=Math.round(cv.width*k),h=Math.round(cv.height*k),sm=newCanvas(w,h);
+  sm.getContext('2d').drawImage(cv,0,0,w,h);const g=gray(ocrClean(sm)),B=new Uint8Array(w*h);for(let i=0;i<w*h;i++)B[i]=g[i]<128?1:0;
+  const ok=r=>{const t=r[0]+r[1]+r[2]+r[3]+r[4];if(t<7)return 0;const m=t/7,v=m*.6;return Math.abs(r[0]-m)<v&&Math.abs(r[1]-m)<v&&Math.abs(r[2]-3*m)<v*2.2&&Math.abs(r[3]-m)<v&&Math.abs(r[4]-m)<v?m:0};
+  const vert=(x,y,m)=>{/* ίδιο μοτίβο κάθετα, γύρω από το κέντρο */x=Math.round(x);if(!B[y*w+x])return 0;let a=y,b=y;while(a>0&&B[(a-1)*w+x])a--;while(b<h-1&&B[(b+1)*w+x])b++;
+    let a1=a;while(a1>0&&!B[(a1-1)*w+x])a1--;let a2=a1;while(a2>0&&B[(a2-1)*w+x])a2--;let b1=b;while(b1<h-1&&!B[(b1+1)*w+x])b1++;let b2=b1;while(b2<h-1&&B[(b2+1)*w+x])b2++;
+    const r=[a1-a2,a-a1,b-a+1,b1-b,b2-b1];const mm=ok(r);return mm&&Math.abs(mm-m)<m*.5?{cy:(a+b)/2,m:mm}:0};
+  const hits=[];
+  for(let y=0;y<h;y+=2){let runs=[],c=B[y*w],len=0,xs=0;
+    for(let x=0;x<=w;x++){const v=x<w?B[y*w+x]:2;if(v===c){len++;continue}runs.push({c,len,x:xs});xs=x;c=v;len=1}
+    for(let i=0;i+4<runs.length;i++){if(runs[i].c!==1)continue;const r=[0,1,2,3,4].map(j=>runs[i+j].len),m=ok(r);if(!m)continue;
+      const cx=runs[i+2].x+runs[i+2].len/2,V=vert(cx,y,m);if(V)hits.push({x:cx,y:V.cy,m:(m+V.m)/2})}}
+  const C=[];for(const p of hits){const q=C.find(c=>Math.hypot(c.x-p.x,c.y-p.y)<c.m*3);if(q){q.n++;q.x+=(p.x-q.x)/q.n;q.y+=(p.y-q.y)/q.n;q.m+=(p.m-q.m)/q.n}else C.push({...p,n:1})}
+  const F=C.filter(c=>c.n>=2),out=[],used=new Set();
+  for(let i=0;i<F.length;i++)for(let j=0;j<F.length;j++)for(let l=0;l<F.length;l++){if(i===j||j===l||i===l||used.has(i)||used.has(j)||used.has(l))continue;
+    const A=F[i],P=F[j],Q=F[l],ms=[A.m,P.m,Q.m];if(Math.max(...ms)/Math.min(...ms)>1.5)continue;const m=(A.m+P.m+Q.m)/3;
+    const d1=Math.hypot(P.x-A.x,P.y-A.y),d2=Math.hypot(Q.x-A.x,Q.y-A.y),d3=Math.hypot(P.x-Q.x,P.y-Q.y);
+    if(d1<m*13||Math.abs(d1-d2)>Math.max(d1,d2)*.15||Math.abs(d3-Math.SQRT2*(d1+d2)/2)>d3*.12||d1>m*190)continue;
+    const D={x:P.x+Q.x-A.x,y:P.y+Q.y-A.y},xs=[A.x,P.x,Q.x,D.x],ys=[A.y,P.y,Q.y,D.y],pd=m*5;
+    out.push({x:(Math.min(...xs)-pd)/k,y:(Math.min(...ys)-pd)/k,w:(Math.max(...xs)-Math.min(...xs)+2*pd)/k,h:(Math.max(...ys)-Math.min(...ys)+2*pd)/k});used.add(i).add(j).add(l)}
+  return out}
 function pageLabel(i){const p=pages[i];if(!p)return'';return files.length>1?`${files[p.file].name.slice(0,22)} · σ. ${p.pn}`:`σελ. ${p.pn}`}
 function addPage(base,lines,ptW,ptH,hasText){
   const i=pages.length,F=files[curFile],pn=++F.n,el=document.createElement('div');el.className='pg';
@@ -551,14 +577,18 @@ async function open(jobs){
   if(!pages.length){status(failed.length===1&&/κωδικό/.test(failed[0])?'Το PDF έχει κωδικό. Άνοιξέ το χωρίς κωδικό και ξαναδοκίμασε.':'Δεν μπόρεσα να ανοίξω '+(jobs.length>1?'αυτά τα αρχεία.':'αυτό το αρχείο.'));resetAll();return}
   const scans=pages.filter(p=>!p.hasText);let ocrOk=false;
   if(scans.length){try{await ocrPages(scans);ocrOk=true}catch(e){ocrOk=false}}
-  detect();applyPreset();for(const k of kws)kwDets(k);$('#ws').classList.add('on');
+  detect();
+  for(const p of pages){try{for(const r of findQRs(p.base))dets.push({id:nid++,page:p.i,cat:'qr',text:'Κωδικός QR',rects:[r],on:false,weak:true})}catch(e){}}
+  applyPreset();for(const k of kws)kwDets(k);$('#ws').classList.add('on');
   const found=dets.length;status(found?`Βρέθηκαν ${found} στοιχεία. Έλεγξέ τα πριν κατεβάσεις.`:'Δεν βρέθηκαν στοιχεία αυτόματα. Σημάδεψε με το χέρι ό,τι θέλεις να κρύψεις.');
   const nums=scans.map(p=>pageLabel(p.i)),which=scans.length===pages.length?(files.length>1?'Τα αρχεία είναι σκαναρισμένα ή φωτογραφίες':'Το αρχείο είναι σκαναρισμένο ή φωτογραφία'):(scans.length===1?'Η σελίδα «'+nums[0]+'» είναι σκαναρισμένη':'Οι σελίδες «'+nums.join('», «')+'» είναι σκαναρισμένες');
   $('#notes').innerHTML=!scans.length?'':ocrOk?`<div class="note">${which} και ${(scans.length===pages.length?files.length>1:scans.length>1)?'διαβάστηκαν':'διαβάστηκε'} με αναγνώριση κειμένου (OCR). Η αναγνώριση μπορεί να χάσει κάτι: έλεγξε τη σελίδα με το μάτι πριν κατεβάσεις.</div>`
     :`<div class="note">${which}. Η αναγνώριση κειμένου (OCR) δεν μπόρεσε να τρέξει σε αυτόν τον browser. Μέχρι τότε πάτα «Σημάδεψε με το χέρι» και σύρε πάνω στα στοιχεία.</div>`;
   const fx=scans.filter(p=>p.fixed);if(fx.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">Διόρθωσα αυτόματα τη θέση ${fx.length===1&&pages.length===1?'της σελίδας':'σελίδων'} πριν την ανάγνωση (${esc([...new Set(fx.flatMap(p=>p.fixed.map(t=>t.replace(/ [\d.]+°$/,''))))].join(', '))}). Οι σκιές και το χαμηλό φως εξισορροπούνται μόνο για την ανάγνωση· η εικόνα που κατεβάζεις μένει όπως ήταν.</div>`);
   if(scans.length===pages.length&&!ocrOk)setDraw(true);
-  const weak=dets.filter(d=>d.weak).length;
+  const qr=dets.filter(d=>d.cat==='qr'),verif=qr.length||pages.some(p=>p.lines&&p.lines.some(L=>/επαληθε|docs\.gov\.gr|wallet\.gov\.gr|ελεγχος\s+γνησιοτητας/.test(nrm(L.text))));
+  if(verif)$('#notes').insertAdjacentHTML('beforeend',`<div class="note"><b>Το έγγραφο ${qr.length?'έχει κωδικό QR ή κωδικό επαλήθευσης':'μοιάζει να έχει κωδικό επαλήθευσης'}.</b> Όποιος τον σκανάρει ή τον βάλει στο gov.gr μπορεί να δει το <b>πρωτότυπο με όλα τα στοιχεία</b>, ακόμα και αυτά που κρύβεις εδώ. ${qr.length?'Αν δεν θέλεις να μπορεί, τσέκαρε «QR / κωδ. επαλήθευσης» στη λίστα':'Αν δεν θέλεις να μπορεί, κάλυψέ τον με «Σημάδεψε με το χέρι»'}. Τότε όμως ο παραλήπτης δεν θα μπορεί να ελέγξει ότι το έγγραφο είναι γνήσιο.</div>`);
+  const weak=dets.filter(d=>d.weak&&d.cat!=='qr').length;
   if(weak)$('#notes').insertAdjacentHTML('beforeend',weak===1?'<div class="note">Βρέθηκε 1 στοιχείο που μοιάζει με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχει ετικέτα. Το άφησα ορατό: πάτα πάνω του αν θες να κρυφτεί.</div>':`<div class="note">Βρέθηκαν ${weak} στοιχεία που μοιάζουν με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχουν ετικέτα. Τα άφησα ορατά: πάτα πάνω τους αν θες να κρυφτούν.</div>`);
   const dx=files.filter(f=>f.docx);if(dx.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">${dx.length>1?'Τα αρχεία Word εμφανίζονται':'Το αρχείο Word εμφανίζεται'} εδώ σε απλή μορφή για τον έλεγχο, χωρίς την αρχική μορφοποίηση. Το «καθαρό Word» κρατά τη μορφοποίηση και βάζει █ στη θέση κάθε κρυμμένου γράμματος. Αφαιρεί επίσης σχόλια, διαγραμμένο κείμενο αναθεωρήσεων και το όνομα του συντάκτη${dx.some(f=>f.docx.images)?'. <b>Οι εικόνες μέσα στο Word δεν ελέγχονται, γι\' αυτό αφαιρούνται</b> (π.χ. σκαναρισμένη ταυτότητα). Αν τις χρειάζεσαι, κρύψε τες χωριστά ως φωτογραφίες':''}.</div>`);
   if(failed.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">Δεν άνοιξ${failed.length===1?'ε':'αν'}: ${esc(failed.join(', '))}</div>`);
@@ -617,7 +647,9 @@ function applyPreset(){const P=PRESETS[preset];for(const d of dets){if(d.cat==='
 const MONTHS=['Ιαν.','Φεβ.','Μαρ.','Απρ.','Μαΐου','Ιουν.','Ιουλ.','Αυγ.','Σεπ.','Οκτ.','Νοε.','Δεκ.'];
 const wmSuggest=()=>{const d=new Date();return (PRESETS[preset].wm||'Μόνο για τον σκοπό για τον οποίο στάλθηκε')+' · '+MONTHS[d.getMonth()]+' '+d.getFullYear()};
 /* σήμανση σε κάθε σελίδα: δείχνει ότι είναι αντίγραφο με κρυμμένα στοιχεία, για να μη θεωρηθεί πρωτότυπο */
-const stampText=()=>{const d=new Date();return 'Αντίγραφο με απόκρυψη στοιχείων · '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+' · KryftoPDF'};
+const stampText=()=>{const d=new Date();return 'Αντίγραφο με απόκρυψη στοιχείων · '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+($('#brand').checked?' · KryftoPDF':'')};
+{try{if(localStorage.getItem('kp-brand')==='0')$('#brand').checked=false}catch(e){}
+ $('#brand').addEventListener('change',()=>{try{localStorage.setItem('kp-brand',$('#brand').checked?'1':'0')}catch(e){}refresh()})}
 const fileHasHidden=fi=>dets.some(d=>d.on&&pages[d.page]&&pages[d.page].file===fi);
 function drawStamp(x,w,h){const t=stampText(),fs=Math.max(11,Math.round(w/95));x.save();x.font='600 '+fs+'px Manrope, Arial, sans-serif';
   const tw=x.measureText(t).width,pad=fs*.55,bw=tw+pad*2,bh=fs*1.7,bx=w-bw-fs,by=h-bh-fs*.8;
@@ -633,7 +665,7 @@ function refresh(){
   const on=dets.filter(d=>d.on).length;$('#cnt').textContent=on;$('#cntl').textContent=on===1?'στοιχείο θα κρυφτεί':'στοιχεία θα κρυφτούν';
   const cats=[...new Set(dets.map(d=>d.cat))];
   $('#chips').innerHTML=cats.map(c=>{const all=dets.filter(d=>d.cat===c),k=all.filter(d=>d.on).length;return`<button class="chip" data-c="${c}" aria-pressed="${k>0}"><i style="background:${CATS[c][1]}"></i>${esc(CATS[c][0])} ${k}/${all.length}</button>`}).join('');
-  $('#list').innerHTML=dets.map(d=>`<li><label><input type="checkbox" data-id="${d.id}" ${d.on?'checked':''}><span><span class="t">${esc(d.text)}</span><span class="c">${esc(CATS[d.cat][0])}${d.weak?' · πιθανός, χωρίς ετικέτα':''}</span></span><span class="p">${esc(pageLabel(d.page))}</span></label></li>`).join('');
+  $('#list').innerHTML=dets.map(d=>`<li><label><input type="checkbox" data-id="${d.id}" ${d.on?'checked':''}><span><span class="t">${esc(d.text)}</span><span class="c">${esc(CATS[d.cat][0])}${d.cat==='qr'?' · προαιρετικό: αν το κρύψεις, δεν θα επαληθεύεται':d.weak?' · πιθανός, χωρίς ετικέτα':''}</span></span><span class="p">${esc(pageLabel(d.page))}</span></label></li>`).join('');
   $('#undo').disabled=!dets.some(d=>d.cat==='manual');$('#save').disabled=!pages.length;$('#saveDocx').hidden=!files.some(f=>f.docx);
 }
 function setDraw(v){drawMode=v;document.body.classList.toggle('draw',v);$('#drawBtn').setAttribute('aria-pressed',v);if(v&&preview){preview=false;$('#prev').setAttribute('aria-pressed',false)}refresh()}
