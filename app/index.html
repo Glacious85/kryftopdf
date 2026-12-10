@@ -173,13 +173,15 @@ const gray=(cv)=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.heigh
 /* εκτιμώ την κλίση του κειμένου: στη σωστή γωνία οι γραμμές δίνουν το πιο «απότομο» ιστόγραμμα γραμμών */
 function skewAngle(cv){
   const k=Math.min(1,700/Math.max(cv.width,cv.height)),w=Math.round(cv.width*k),h=Math.round(cv.height*k),sm=newCanvas(w,h);
-  sm.getContext('2d').drawImage(cv,0,0,w,h);const g=gray(sm);let sum=0;for(const v of g)sum+=v;const thr=sum/g.length*0.72;
+  sm.getContext('2d').drawImage(cv,0,0,w,h);const g=gray(ocrClean(sm));/* χωρίς σκιές, για να μη μετρήσει η σκιά ως κείμενο */let sum=0;for(const v of g)sum+=v;const thr=sum/g.length*0.72;
   const xs=[],ys=[];for(let y=0;y<h;y+=1)for(let x=0;x<w;x+=1)if(g[y*w+x]<thr){xs.push(x-w/2);ys.push(y-h/2)}
   if(xs.length<200)return 0;
   const step=Math.max(1,Math.floor(xs.length/40000)),H=Math.ceil(Math.hypot(w,h))+4;
   const score=a=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),bins=new Float64Array(H);for(let i=0;i<xs.length;i+=step){const r=Math.round(-xs[i]*s+ys[i]*c+H/2);if(r>=0&&r<H)bins[r]++}let t=0;for(let i=1;i<H;i++){const d=bins[i]-bins[i-1];t+=d*d}return t};
   /* ψάχνω και γύρω στις 90°: αν οι γραμμές είναι κάθετες, η φωτογραφία είναι πλάγια */
-  let best=0,bs=score(0);for(const c of [0,90])for(let a=c-15;a<=c+15;a+=0.5){const v=score(a);if(v>bs){bs=v;best=a}}
+  const near=c=>{let b=c,v0=score(c);for(let a=c-15;a<=c+15;a+=0.5){const v=score(a);if(v>v0){v0=v;b=a}}return[b,v0]};
+  const [b0,s0]=near(0),[b9,s9]=near(90);/* πλάγια μόνο αν οι κάθετες γραμμές είναι καθαρά πιο έντονες */
+  let [best,bs]=s9>s0*1.6?[b9,s9]:[b0,s0];
   const base=best;for(let a=base-0.5;a<=base+0.5;a+=0.1){const v=score(a);if(v>bs){bs=v;best=a}}
   return Math.abs(best)<0.25?0:best;  /* 75..105 = πλάγια σελίδα */
 }
@@ -254,9 +256,11 @@ function scanLine(t){
   R(/GR\s?[\dOo]{2}(?:\s?[\dOo]{1,4}){5,9}(?![\dOo])/gi,t,m=>{const v=m[0].toUpperCase().replace(/\s/g,'').replace(/(?<=..)O/g,'0');if(ibanOk(v))add('iban',m.index,m.index+m[0].length)});
   R(/i\.?\s?b\.?\s?a\.?\s?n\.?\s*[:.¦]?\s*/g,nL,m=>{const a=m.index+m[0].length,v=t.slice(a).match(/^[A-Za-z]{2}\s?[\dOo]{2}(?:\s?[\dA-Za-z]{1,4}){3,8}/);if(v)add('iban',a,a+v[0].replace(/\s+$/,'').length)});
   R(/(?<![\d+])(?:(?:\+|00)30[\s-]?)?(?:69\d|2\d\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)/g,t,m=>add('phone',m.index,m.index+m[0].length));
+  /* τηλέφωνο με ετικέτα: ανέχομαι λάθη αναγνώρισης στα ψηφία (π.χ. 9 → 0 ή Θ, 0 → Ο) */
+  if(/(?<!\p{L})(?:τηλ|κινητ|τηλεφ|phone|mobile|fax)/u.test(n))R(/(?<![\p{L}\d])(?:(?:\+|00)30[\s-]?)?[\dOΟoοΘθIlΙ|](?:[\s.-]?[\dOΟoοΘθIlΙ|]){9}(?![\p{L}\d])/gu,t,m=>{if((m[0].match(/\d/g)||[]).length>=8)add('phone',m.index,m.index+m[0].length)});
   R(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,t,m=>add('email',m.index,m.index+m[0].length));
   /* αριθμός ταυτότητας: μόνο όταν η ίδια γραμμή έχει ετικέτα, γιατί κωδικοί σε λογαριασμούς μοιάζουν πολύ */
-  if(/α\.?\s?δ\.?\s?τ|ταυτοτητ(?!ας\s+ακινητ)|διαβατηρ|αρ\.?\s?δελτιου|εγγραφου/.test(n))R(/(?<![\p{L}\d])[Α-ΩA-Z]{1,2}[\s-]?\d{6,7}(?!\d)/gu,t,m=>add('adt',m.index,m.index+m[0].length));
+  if(/α\.?\s?[δα]\.?\s?τ(?!\p{L})|ταυτοτητ(?!ας\s+ακινητ)|διαβατηρ|αρ\.?\s?δελτιου|εγγραφου/u.test(n))R(/(?<![\p{L}\d])[Α-ΩA-Z]{1,2}[\s-]?\d{6,7}(?!\d)/gu,t,m=>add('adt',m.index,m.index+m[0].length));
   lab(/(?<![\p{L}])(?:ονοματεπωνυμο|επωνυμο|ονομα|πατρωνυμο|μητρωνυμο|ονοματεπ\.|πελατης|συνδρομητης|δικαιουχος|κατοχος|ασφαλισμενος|εργαζομενος|μισθωτης|εκμισθωτης|εκμισθωτρια|ονομα\s+πατ(?:ερα|ρος)|ονομα\s+μητ(?:ερας|ρος))(?:\s*\/\s*[a-z ]{2,20})?(?:\s+(?:φορ\/νου|φορολογουμενου|υποχρεου|συζυγου(?:\/μσσ)?|η\s+επωνυμια|εργαζομενου|μισθωτη|εκμισθωτη|πατερα|μητερας|πατρος|μητρος)){0,2}\s*[:¦]\s*/gu,'name');
   lab(/(?<![\p{L}])(?:ταχυδρομικη\s+διευθυνση|διευθυνση(?:\s+(?:κατοικιας|ακινητου|επικοινωνιας|αλληλογραφιας|παροχης|μισθιου)){0,2}|δ\/νση(?:\s+κατοικιας)?|κατοικια|οδος(?:\s*-\s*αριθμος)?)\s*[:¦]\s*/gu,'addr');
   R(/τ\.?\s?κ\.?\s*[:¦]?\s*(\d{3}\s?\d{2})(?!\d)/g,n,m=>add('addr',m.index+m[0].length-m[1].length,m.index+m[0].length));
