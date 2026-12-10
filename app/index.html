@@ -518,6 +518,9 @@ async function buildDocx(fi){
   /* ό,τι κρυμμένο μένει μέσα στο αρχείο: διαγραμμένο κείμενο αναθεωρήσεων, σχόλια, εικόνες, στοιχεία συντάκτη */
   const out=await JSZip.loadAsync(await zip.generateAsync({type:'arraybuffer'}));
   for(const pt of parts){const doc=pt.doc.cloneNode(true);
+    if(pt===parts[0]&&cut.size){const body=doc.getElementsByTagNameNS(WNS,'body')[0];if(body){const mk=n=>doc.createElementNS(WNS,'w:'+n);
+      const P=mk('p'),R=mk('r'),RP=mk('rPr'),C=mk('color'),SZ=mk('sz'),I=mk('i'),T=mk('t');C.setAttributeNS(WNS,'w:val','6B7480');SZ.setAttributeNS(WNS,'w:val','16');RP.append(I,C,SZ);
+      T.textContent=stampText();R.append(RP,T);P.append(R);body.insertBefore(P,body.firstChild)}}
     for(const tag of ['del','drawing','pict','object','commentRangeStart','commentRangeEnd','commentReference'])for(const n of [...doc.getElementsByTagNameNS(WNS,tag)]){const r=n.parentNode;r.removeChild(n)}
     out.file(pt.path,new XMLSerializer().serializeToString(doc))}
   for(const f of Object.keys(out.files))if(/^word\/(comments|commentsExtended|commentsIds|commentsExtensible|people)\.xml$/.test(f)){const x=await out.file(f).async('string');out.file(f,x.replace(/<w:t(?:\s[^>]*)?>[^<]*<\/w:t>/g,'<w:t></w:t>').replace(/w15:author="[^"]*"|w:author="[^"]*"|w:initials="[^"]*"/g,''))}
@@ -582,6 +585,7 @@ function draw(p){
       x.strokeRect(r.x,r.y,r.w,r.h);x.setLineDash([]);
     }}
   drawWM(x,p.base.width,p.base.height,!preview);
+  if(preview&&fileHasHidden(p.file))drawStamp(x,p.base.width,p.base.height);
   if(drag&&drag.p===p&&drawMode){const r=norm(drag);x.fillStyle='#10141855';x.fillRect(r.x,r.y,r.w,r.h)}
 }
 const norm=d=>({x:Math.min(d.x0,d.x1),y:Math.min(d.y0,d.y1),w:Math.abs(d.x1-d.x0),h:Math.abs(d.y1-d.y0)});
@@ -612,6 +616,13 @@ function applyPreset(){const P=PRESETS[preset];for(const d of dets){if(d.cat==='
   $('#presetNote').textContent=P.note}
 const MONTHS=['Ιαν.','Φεβ.','Μαρ.','Απρ.','Μαΐου','Ιουν.','Ιουλ.','Αυγ.','Σεπ.','Οκτ.','Νοε.','Δεκ.'];
 const wmSuggest=()=>{const d=new Date();return (PRESETS[preset].wm||'Μόνο για τον σκοπό για τον οποίο στάλθηκε')+' · '+MONTHS[d.getMonth()]+' '+d.getFullYear()};
+/* σήμανση σε κάθε σελίδα: δείχνει ότι είναι αντίγραφο με κρυμμένα στοιχεία, για να μη θεωρηθεί πρωτότυπο */
+const stampText=()=>{const d=new Date();return 'Αντίγραφο με απόκρυψη στοιχείων · '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()+' · KryftoPDF'};
+const fileHasHidden=fi=>dets.some(d=>d.on&&pages[d.page]&&pages[d.page].file===fi);
+function drawStamp(x,w,h){const t=stampText(),fs=Math.max(11,Math.round(w/95));x.save();x.font='600 '+fs+'px Manrope, Arial, sans-serif';
+  const tw=x.measureText(t).width,pad=fs*.55,bw=tw+pad*2,bh=fs*1.7,bx=w-bw-fs,by=h-bh-fs*.8;
+  x.fillStyle='rgba(255,255,255,.92)';x.fillRect(bx,by,bw,bh);x.strokeStyle='rgba(16,20,24,.35)';x.lineWidth=1;x.strokeRect(bx,by,bw,bh);
+  x.fillStyle='#3a4450';x.textBaseline='middle';x.fillText(t,bx+pad,by+bh/2);x.restore()}
 function drawWM(x,w,h,soft){const t=($('#wm').value||'').trim();if(!t)return;
   x.save();const fs=Math.max(18,Math.round(w/30));x.font='700 '+fs+'px Manrope, Arial, sans-serif';x.fillStyle=soft?'rgba(180,35,24,.22)':'rgba(180,35,24,.30)';
   x.translate(w/2,h/2);x.rotate(-Math.PI/7);const tw=x.measureText(t).width+fs*3,step=fs*5;
@@ -636,6 +647,7 @@ async function savePdf(){
       const o=newCanvas(p.base.width,p.base.height),x=o.getContext('2d');x.drawImage(p.base,0,0);x.fillStyle='#000';
       for(const d of dets)if(d.on&&d.page===p.i)for(const r of d.rects)x.fillRect(r.x,r.y,r.w,r.h);
       drawWM(x,o.width,o.height,false);
+      if(fileHasHidden(fi))drawStamp(x,o.width,o.height);
       const or=p.ptW>p.ptH?'l':'p';
       if(!doc)doc=new J({unit:'pt',format:[p.ptW,p.ptH],orientation:or,compress:true});else doc.addPage([p.ptW,p.ptH],or);
       doc.addImage(o.toDataURL('image/jpeg',.9),'JPEG',0,0,p.ptW,p.ptH)}
