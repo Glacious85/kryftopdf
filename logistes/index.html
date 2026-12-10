@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<title>KryftoPDF για λογιστικά γραφεία – KryftoPDF</title>
+<meta name="description" content="Αντίγραφα χωρίς στοιχεία τρίτων, δείγματα για υποστήριξη λογισμικού, μισθοδοσίες προς πελάτες. Κρύψε ΑΦΜ, ΑΜΚΑ και IBAN από PDF, Word και φωτογραφίες, στη συσκευή σου.">
+<link rel="canonical" href="https://kryftopdf.pages.dev/logistes/">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="theme-color" content="#101418">
+<meta property="og:title" content="KryftoPDF για λογιστικά γραφεία">
+<meta property="og:description" content="Αντίγραφα χωρίς στοιχεία τρίτων, δείγματα για υποστήριξη λογισμικού, μισθοδοσίες προς πελάτες. Κρύψε ΑΦΜ, ΑΜΚΑ και IBAN από PDF, Word και φωτογραφίες, στη συσκευή σου.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kryftopdf.pages.dev/logistes/">
+<meta property="og:image" content="https://kryftopdf.pages.dev/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:site_name" content="KryftoPDF"><meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Σελίδα για λογιστικά και φοροτεχνικά γραφεία: πώς να κρύβουν προσωπικά στοιχεία (ΑΦΜ, ΑΜΚΑ, IBAN) από μισθοδοσίες, εκκαθαριστικά και βεβαιώσεις πριν τα στείλουν σε πελάτες, τρίτους ή υποστήριξη λογισμικού. Landing page, GDPR.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 3h20l11 11v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23101418'/%3E%3Crect x='8' y='17' width='33' height='12' fill='%23ffd84a'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Πρέπει να κρύβω στοιχεία από τα έγγραφα των πελατών μου;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι από τον δικό σου φάκελο: εκεί ο νόμος για το ξέπλυμα χρήματος ζητά πλήρη ταυτοποίηση. Η απόκρυψη αφορά τα αντίγραφα που στέλνεις σε τρίτους, όταν ο παραλήπτης δεν χρειάζεται όλα τα στοιχεία."}}, {"@type": "Question", "name": "Ανεβαίνουν τα αρχεία κάπου;", "acceptedAnswer": {"@type": "Answer", "text": "Όχι. Η επεξεργασία γίνεται μέσα στον browser, στη συσκευή σου. Τα αρχεία δεν στέλνονται σε κανέναν server, ούτε σε εμάς."}}, {"@type": "Question", "name": "Δουλεύει με καταστάσεις μισθοδοσίας πολλών σελίδων;", "acceptedAnswer": {"@type": "Answer", "text": "Ναι, έως 30 σελίδες ανά αρχείο και έως 20 αρχεία μαζί. Στους πίνακες βρίσκει τα στοιχεία και όταν η τιμή είναι σε άλλη στήλη ή κάτω από την ετικέτα."}}, {"@type": "Question", "name": "Κι αν το εργαλείο χάσει κάτι;", "acceptedAnswer": {"@type": "Answer", "text": "Ελέγχεις πάντα τη σελίδα πριν κατεβάσεις. Ό,τι λείπει το σημαδεύεις με το ποντίκι, ή γράφεις μια λέξη και κρύβεται παντού."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#525c68,#9ea8b3);--line:light-dark(#e3e7eb,#28303a);--soft:light-dark(#f5f6f8,#161c23);--y:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.12;text-wrap:balance;margin:0}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid #1971c2;outline-offset:3px}
+mark{background:linear-gradient(transparent 58%,var(--y) 58%);color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border-radius:12px;font:700 16px Manrope,system-ui,sans-serif;text-decoration:none;background:var(--ink);color:var(--bg)}
+.btn.y{background:var(--y);color:#101418}
+.btn.o{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(5vw,18px)}
+.nav{border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:20px;min-height:66px;padding:0 max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.logo svg{width:32px;height:32px}
+.nav .btn{margin-left:auto;min-height:42px;padding:0 16px;font-size:15px}
+.hero{padding-top:clamp(40px,7vw,88px);padding-bottom:clamp(32px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,60px);align-items:center}
+.kick{display:inline-block;background:var(--y);color:#101418;font-weight:800;font-size:14px;padding:4px 12px;border-radius:99px}
+.hero h1{font-size:clamp(34px,5.2vw,56px);margin:18px 0 18px;letter-spacing:-.01em}
+.hero p{font-size:19px;color:var(--mut);margin:0 0 26px;max-width:36em}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.doc{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px;font-size:14px;line-height:1.5}
+.doc .pp{background:light-dark(#fff,#0c1014);border-radius:10px;padding:20px 20px 16px;box-shadow:0 10px 30px #0001;font-family:Literata,Georgia,serif}
+.doc h4{margin:0 0 12px;font:800 13px Manrope,system-ui,sans-serif;letter-spacing:.06em}
+.doc .r{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:6px 0}
+.doc .r span:first-child{color:var(--mut)}
+.doc .k{background:#101418;color:transparent;border-radius:3px;padding:0 4px;user-select:none}
+.doc .v{background:light-dark(#fff4c2,#3a3313);border-radius:3px;padding:0 4px}
+.doc small{display:block;margin-top:12px;color:var(--mut);font:13px Manrope,system-ui,sans-serif}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+section{padding:clamp(40px,6vw,72px) 0}
+section.alt{background:var(--soft)}
+section h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 12px}
+.sub{color:var(--mut);font-size:18px;margin:0 0 30px;max-width:44em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:20px}
+.card p{margin:0;color:var(--mut);font-size:15.5px;line-height:1.6}
+.card .kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;font-size:14.5px;line-height:1.5;margin:4px 0 4px}
+.card .kv b{font-weight:800}
+.card .kv .h{color:#c92a2a}.card .kv .s{color:#2b8a3e}
+@media(prefers-color-scheme:dark){.card .kv .h{color:#ff8787}.card .kv .s{color:#69db7c}}
+.card a.go{margin-top:auto;align-self:flex-start;font-weight:800;font-size:15px;text-decoration:none;border-bottom:3px solid var(--y);padding-bottom:1px}
+.law{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.law{grid-template-columns:minmax(0,1fr)}}
+.law>div{border-left:4px solid var(--y);background:var(--bg);border-radius:10px;padding:18px 20px;font-size:15.5px}
+.law h3{font-size:17px;margin:0 0 8px}
+.law p{margin:0;color:var(--mut)}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;padding:0;margin:0}
+@media(max-width:820px){.feat{grid-template-columns:minmax(0,1fr)}}
+.feat li{border:1px solid var(--line);border-radius:14px;padding:18px}
+.feat b{display:block;font-size:16px;margin-bottom:4px}
+.feat span{color:var(--mut);font-size:15px;line-height:1.55}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{font-weight:800;font-size:17px;cursor:pointer}
+details p{color:var(--mut);margin:10px 0 0;max-width:46em}
+.cta{background:#101418;color:#eef1f4;border-radius:20px;padding:clamp(26px,4vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{color:#eef1f4;font-size:clamp(24px,3vw,32px)}
+.cta p{color:#a9b3be;margin:8px 0 0}
+.src{font-size:14px;color:var(--mut);margin-top:28px}
+footer{border-top:1px solid var(--line);padding:26px max(5vw,18px);font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="123f2ec6-50cd-47b7-a2a8-97476f681ddb" data-domains="kryftopdf.pages.dev"></script>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="../index.html"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 4h19l11 11v27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/><rect x="15" y="34" width="14" height="3.4" rx="1.7" fill="currentColor" opacity=".28"/><path d="M9 14c6-3 12 2 18-1s9 1 14-1v13c-5 3-9-1-14 2s-12-2-18 1z" fill="#ffd84a"/></svg>KryftoPDF</a>
+  <a class="btn" href="../app/index.html?preset=all" data-umami-event="logistes-nav">Δοκίμασε δωρεάν</a>
+</div></header>
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="kick">Για λογιστικά γραφεία</span>
+    <h1>Ο φάκελος μένει πλήρης. <mark>Το αντίγραφο φεύγει καθαρό.</mark></h1>
+    <p>Ως λογιστής κρατάς πλήρη στοιχεία για τους πελάτες σου, και πρέπει. Τα αντίγραφα όμως που στέλνεις σε τρίτους δεν χρειάζεται να τα έχουν όλα: στην υποστήριξη του λογισμικού, σε συνάδελφο, στον πελάτη όταν το έγγραφο αφορά και άλλους. Το KryftoPDF τα καθαρίζει σε ένα λεπτό.</p>
+    <div class="acts"><a class="btn y" href="../app/index.html?preset=all" data-umami-event="logistes-hero">Άνοιξε το εργαλείο</a><a class="btn o" href="#senaria">Δες πότε χρειάζεται</a></div>
+  </div>
+  <div class="doc" aria-label="Παράδειγμα: έγγραφο με κρυμμένα στοιχεία">
+    <div class="pp"><h4>ΑΠΟΔΕΙΞΗ ΠΛΗΡΩΜΗΣ ΜΙΣΘΟΔΟΣΙΑΣ</h4><div class="r"><span>Εργαζόμενος</span><span class="k">ΔΟΚΙΜΑΣΤΙΚΗ ΔΟΚΙΜΗ</span></div><div class="r"><span>ΑΦΜ</span><span class="k">098765432</span></div><div class="r"><span>ΑΜΚΑ</span><span class="k">01019000000</span></div><div class="r"><span>ΑΜΑ ΕΦΚΑ</span><span class="k">0000000</span></div><div class="r"><span>IBAN</span><span class="k">GR00 0000 0000 0000</span></div><div class="r"><span>Καθαρές αποδοχές</span><span class="">1.182,40 €</span></div></div>
+    <small>Για ένα ticket στην υποστήριξη του λογισμικού μισθοδοσίας: φαίνονται τα ποσά που πρέπει να ελεγχθούν, κανένα στοιχείο του εργαζομένου.</small>
+  </div>
+</div>
+<section class="alt" id="senaria"><div class="wrap">
+  <h2>Πότε στέλνεις περισσότερα απ' όσα χρειάζεται ο άλλος</h2>
+  <p class="sub">Για κάθε περίπτωση το εργαλείο έχει έτοιμη ρύθμιση. Τη διαλέγεις με ένα πάτημα και μετά ελέγχεις τι θα κρυφτεί.</p>
+  <div class="cards"><div class="card"><h3>Υποστήριξη λογισμικού, συνάδελφοι, εκπαίδευση</h3><p>Ένα λάθος στη μισθοδοσία ή σε μια δήλωση το δείχνεις με το πραγματικό έγγραφο. Ο τεχνικός ή ο συνάδελφος χρειάζεται τα ποσά, όχι τα στοιχεία του πελάτη.</p><div class="kv"><b class="s">Μένουν</b><span>ποσά, ημερομηνίες, κωδικοί</span><b class="h">Κρύβονται</b><span>όλα τα προσωπικά στοιχεία</span></div><a class="go" href="../app/index.html?preset=all" data-umami-event="logistes-senario" data-umami-event-senario="all">Ρύθμιση «Κρύψε όλα τα στοιχεία» →</a></div><div class="card"><h3>Αντίγραφο σε πελάτη, όταν αφορά και άλλους</h3><p>Ένας εργαζόμενος ζητά αντίγραφο από μια κατάσταση μισθοδοσίας ή ένας πελάτης ζητά τον φάκελό του. Δικαιούται τα δικά του δεδομένα, όχι των συναδέλφων ή άλλων πελατών.</p><div class="kv"><b class="s">Μένουν</b><span>τα στοιχεία του αιτούντος</span><b class="h">Κρύβονται</b><span>ονόματα και αριθμοί τρίτων: σημάδεψέ τα ή γράψε το όνομα</span></div><a class="go" href="../app/index.html?preset=all" data-umami-event="logistes-senario" data-umami-event-senario="all">Άνοιξε το εργαλείο →</a></div><div class="card"><h3>Έγγραφα του πελάτη προς ιδιοκτήτη ή εργοδότη</h3><p>Ο πελάτης σου νοικιάζει σπίτι και ζητά το εκκαθαριστικό του για τον ιδιοκτήτη, ή ξεκινά δουλειά. Στείλε το καθαρό, έτοιμο να το προωθήσει.</p><div class="kv"><b class="s">Ιδιοκτήτης</b><span>όνομα, ΑΦΜ, ποσά</span><b class="s">Εργοδότης</b><span>ό,τι χρειάζεται η πρόσληψη, χωρίς κάρτες και ακίνητα</span></div><a class="go" href="../app/index.html?preset=landlord" data-umami-event="logistes-senario" data-umami-event-senario="landlord">Ρύθμιση «Ιδιοκτήτης: σύνταξη μίσθωσης» →</a></div><div class="card"><h3>Τράπεζα, συμβολαιογράφος, δημόσιο</h3><p>Εδώ ο παραλήπτης συνήθως έχει υποχρέωση να δει πλήρες έγγραφο, και τα κρυμμένα στοιχεία μπορεί να φέρουν απόρριψη. Βάλε μόνο υδατογράφημα με τον σκοπό.</p><div class="kv"><b class="s">Μένουν</b><span>όλα</span><b class="s">Προστίθεται</b><span>«Μόνο για την υπόθεση …» σε κάθε σελίδα</span></div><a class="go" href="../app/index.html?preset=official" data-umami-event="logistes-senario" data-umami-event-senario="official">Ρύθμιση «Τράπεζα, συμβολαιογράφος ή δημόσιο» →</a></div></div>
+</div></section>
+<section><div class="wrap">
+  <h2>Τι λέει ο νόμος, με απλά λόγια</h2>
+  <p class="sub">Δύο υποχρεώσεις ισχύουν μαζί: πλήρης ταυτοποίηση για τον φάκελό σου, και ελάχιστα στοιχεία σε ό,τι στέλνεις έξω.</p>
+  <div class="law"><div><h3>Ο φάκελός σου πρέπει να είναι πλήρης</h3><p>Οι εξωτερικοί λογιστές και φοροτεχνικοί είναι υπόχρεα πρόσωπα του ν. 4557/2018 για το ξέπλυμα χρήματος. Ταυτοποιούν τους πελάτες τους και κρατούν τα έγγραφα. Γι' αυτό η ρύθμιση «Λογιστικό γραφείο» κρύβει μόνο αριθμούς καρτών. Το KryftoPDF δεν αλλάζει τα πρωτότυπα: φτιάχνει ξεχωριστό καθαρό αντίγραφο.</p></div><div><h3>Ό,τι φεύγει, μόνο τα αναγκαία (ΓΚΠΔ, άρθρο 5)</h3><p>Η ελαχιστοποίηση δεδομένων ζητά τα στοιχεία να περιορίζονται στο αναγκαίο για τον σκοπό. Ένα ticket υποστήριξης δεν χρειάζεται ΑΜΚΑ.</p></div><div><h3>Αντίγραφα χωρίς στοιχεία τρίτων (ΓΚΠΔ, άρθρο 15)</h3><p>Όποιος ζητά αντίγραφο των δεδομένων του το δικαιούται, αλλά το αντίγραφο δεν πρέπει να θίγει τα δικαιώματα άλλων. Στοιχεία τρίτων στο ίδιο έγγραφο κρύβονται.</p></div><div><h3>Το μαύρο κουτάκι δεν αρκεί</h3><p>Ένα ορθογώνιο ζωγραφισμένο πάνω σε PDF συνήθως αφήνει το κείμενο από κάτω. Το KryftoPDF ξαναφτιάχνει κάθε σελίδα ως εικόνα. Στο Word βάζει █ στη θέση των γραμμάτων και αφαιρεί σχόλια, αναθεωρήσεις και τον συντάκτη.</p></div></div>
+  <p class="src">Πηγές: ΓΚΠΔ (Κανονισμός 2016/679), άρθρα 5 παρ. 1 γ και 15 παρ. 4· ν. 4557/2018 και ΠΟΛ.1204/2018 της ΑΑΔΕ για τους εξωτερικούς λογιστές-φοροτεχνικούς ως υπόχρεα πρόσωπα· <a href="../blog/mavro-koutaki-pdf/index.html">γιατί το μαύρο κουτάκι δεν κρύβει</a>. Η σελίδα έχει ενημερωτικό χαρακτήρα και δεν αποτελεί νομική συμβουλή.</p>
+</div></section>
+<section class="alt"><div class="wrap">
+  <h2>Τι κάνει το εργαλείο</h2>
+  <p class="sub">Όλα γίνονται μέσα στον browser σου. Τα αρχεία δεν ανεβαίνουν πουθενά.</p>
+  <ul class="feat"><li><b>Βρίσκει μόνο του τα στοιχεία</b><span>ΑΦΜ, ΑΜΚΑ, ΑΜΑ, IBAN, ταυτότητα, ΓΕΜΗ, τηλέφωνα, email, διευθύνσεις, κάρτες.</span></li><li><b>Έως 20 αρχεία μαζί</b><span>Μια ολόκληρη κατάσταση μισθοδοσίας ή όλα τα έγγραφα ενός πελάτη με μία κίνηση, σε ένα zip.</span></li><li><b>PDF και Word</b><span>Καθαρό PDF ή καθαρό Word με τη μορφοποίηση. Σκαναρισμένα και φωτογραφίες διαβάζονται με OCR.</span></li><li><b>Λέξη που κρύβεται παντού</b><span>Γράψε ένα όνομα ή έναν κωδικό και κρύβεται σε όλες τις σελίδες όλων των αρχείων.</span></li><li><b>Έτοιμες ρυθμίσεις ανά παραλήπτη</b><span>Ιδιοκτήτης, εργοδότης, λογιστικό γραφείο, τράπεζα ή δημόσιο, συνεργάτης.</span></li><li><b>Τίποτα δεν ανεβαίνει</b><span>Η επεξεργασία γίνεται στον browser. Δεν υπάρχει server που να βλέπει τα αρχεία των πελατών σου.</span></li></ul>
+</div></section>
+<section><div class="wrap">
+  <h2>Ερωτήσεις</h2>
+  <details><summary>Πρέπει να κρύβω στοιχεία από τα έγγραφα των πελατών μου;</summary><p>Όχι από τον δικό σου φάκελο: εκεί ο νόμος για το ξέπλυμα χρήματος ζητά πλήρη ταυτοποίηση. Η απόκρυψη αφορά τα αντίγραφα που στέλνεις σε τρίτους, όταν ο παραλήπτης δεν χρειάζεται όλα τα στοιχεία.</p></details><details><summary>Ανεβαίνουν τα αρχεία κάπου;</summary><p>Όχι. Η επεξεργασία γίνεται μέσα στον browser, στη συσκευή σου. Τα αρχεία δεν στέλνονται σε κανέναν server, ούτε σε εμάς.</p></details><details><summary>Δουλεύει με καταστάσεις μισθοδοσίας πολλών σελίδων;</summary><p>Ναι, έως 30 σελίδες ανά αρχείο και έως 20 αρχεία μαζί. Στους πίνακες βρίσκει τα στοιχεία και όταν η τιμή είναι σε άλλη στήλη ή κάτω από την ετικέτα.</p></details><details><summary>Κι αν το εργαλείο χάσει κάτι;</summary><p>Ελέγχεις πάντα τη σελίδα πριν κατεβάσεις. Ό,τι λείπει το σημαδεύεις με το ποντίκι, ή γράφεις μια λέξη και κρύβεται παντού.</p></details>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="cta">
+  <div><h2>Καθάρισε το επόμενο αντίγραφο σε ένα λεπτό</h2><p>Δωρεάν, χωρίς λογαριασμό, χωρίς ανέβασμα αρχείων.</p></div>
+  <a class="btn y" href="../app/index.html?preset=all" data-umami-event="logistes-telos">Άνοιξε το KryftoPDF</a>
+</div></div></section>
+</main>
+<footer><span>© 2026 KryftoPDF</span><span><a href="../mesites/index.html">Για μεσίτες</a> · <a href="../logistes/index.html">Για λογιστές</a> · <a href="../blog/index.html">Άρθρα</a> · <a href="../index.html">Αρχική</a> · <a href="../aporrito/index.html">Απόρρητο</a> · <a href="../oroi/index.html">Όροι χρήσης</a></span></footer>
+</body>
+</html>

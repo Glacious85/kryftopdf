@@ -676,6 +676,8 @@ $('#preset').addEventListener('change',e=>{preset=e.target.value;applyPreset();c
 $('#wm').addEventListener('input',e=>{e.target.dataset.auto='';for(const p of pages)draw(p)});
 $('#wmSug').addEventListener('click',()=>{const w=$('#wm');w.value=wmSuggest();w.dataset.auto='1';for(const p of pages)draw(p)});
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const c=b.dataset.c,v=b.getAttribute('aria-pressed')!=='true';dets.forEach(d=>{if(d.cat===c)d.on=v});refresh()});
+/* έτοιμη ρύθμιση από τον σύνδεσμο, π.χ. /app/?preset=landlord από τη σελίδα για μεσίτες */
+{const q=new URLSearchParams(location.search).get('preset');if(q&&PRESETS[q]&&q!=='all'){const s=$('#preset');s.value=q;s.dispatchEvent(new Event('change'))}}
 function renderKw(){$('#kwl').innerHTML=kws.map((k,i)=>`<button type="button" class="chip" data-i="${i}" aria-pressed="true" aria-label="Αφαίρεση: ${esc(k)}">${esc(k)} ✕</button>`).join('')}
 $('#kwf').addEventListener('submit',e=>{e.preventDefault();const v=$('#kwi').value.trim();$('#kwi').value='';
   if(v.length<2||kws.includes(v))return;kws.push(v);const before=dets.length;kwDets(v);const n=dets.length-before;
