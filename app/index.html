@@ -167,11 +167,58 @@ const withTimeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(ne
 const abs=u=>new URL(u,location.href).href;
 const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.append(s)});
 /* OCR για σκαναρισμένες σελίδες και φωτογραφίες: τρέχει στη συσκευή με tesseract.js */
+/* ---------- φωτογραφίες: ίσιωμα, σκιές, προσανατολισμός ---------- */
+const gray=(cv)=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,g=new Uint8ClampedArray(cv.width*cv.height);for(let i=0,j=0;j<g.length;i+=4,j++)g[j]=(d[i]*77+d[i+1]*150+d[i+2]*29)>>8;return g};
+/* εκτιμώ την κλίση του κειμένου: στη σωστή γωνία οι γραμμές δίνουν το πιο «απότομο» ιστόγραμμα γραμμών */
+function skewAngle(cv){
+  const k=Math.min(1,700/Math.max(cv.width,cv.height)),w=Math.round(cv.width*k),h=Math.round(cv.height*k),sm=newCanvas(w,h);
+  sm.getContext('2d').drawImage(cv,0,0,w,h);const g=gray(sm);let sum=0;for(const v of g)sum+=v;const thr=sum/g.length*0.72;
+  const xs=[],ys=[];for(let y=0;y<h;y+=1)for(let x=0;x<w;x+=1)if(g[y*w+x]<thr){xs.push(x-w/2);ys.push(y-h/2)}
+  if(xs.length<200)return 0;
+  const step=Math.max(1,Math.floor(xs.length/40000)),H=Math.ceil(Math.hypot(w,h))+4;
+  const score=a=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),bins=new Float64Array(H);for(let i=0;i<xs.length;i+=step){const r=Math.round(-xs[i]*s+ys[i]*c+H/2);if(r>=0&&r<H)bins[r]++}let t=0;for(let i=1;i<H;i++){const d=bins[i]-bins[i-1];t+=d*d}return t};
+  /* ψάχνω και γύρω στις 90°: αν οι γραμμές είναι κάθετες, η φωτογραφία είναι πλάγια */
+  let best=0,bs=score(0);for(const c of [0,90])for(let a=c-15;a<=c+15;a+=0.5){const v=score(a);if(v>bs){bs=v;best=a}}
+  const base=best;for(let a=base-0.5;a<=base+0.5;a+=0.1){const v=score(a);if(v>bs){bs=v;best=a}}
+  return Math.abs(best)<0.25?0:best;  /* 75..105 = πλάγια σελίδα */
+}
+function rotated(cv,deg){
+  if(!deg)return cv;const r=deg*Math.PI/180,q=Math.abs(deg)%180===90;
+  const o=newCanvas(q?cv.height:cv.width,q?cv.width:cv.height),x=o.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,o.width,o.height);
+  x.translate(o.width/2,o.height/2);x.rotate(r);x.drawImage(cv,-cv.width/2,-cv.height/2);return o;
+}
+/* για την ανάγνωση μόνο: γκρι, χωρίς σκιές (διαίρεση με το φόντο), με τεντωμένη αντίθεση */
+function ocrClean(cv){
+  const w=cv.width,h=cv.height,bw=Math.max(8,Math.round(w/24)),bh=Math.max(8,Math.round(h/24));
+  const b1=newCanvas(bw,bh),bx=b1.getContext('2d');bx.imageSmoothingQuality='high';bx.drawImage(cv,0,0,bw,bh);
+  /* φόντο χωρίς τα γράμματα: κρατάω το πιο φωτεινό από κάθε γειτονιά */
+  const bd=bx.getImageData(0,0,bw,bh),D=bd.data,lum=new Float32Array(bw*bh);for(let i=0;i<bw*bh;i++)lum[i]=(D[i*4]*77+D[i*4+1]*150+D[i*4+2]*29)/256;
+  const mx=new Float32Array(bw*bh);for(let y=0;y<bh;y++)for(let x=0;x<bw;x++){let m=0;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const yy=Math.min(bh-1,Math.max(0,y+dy)),xx=Math.min(bw-1,Math.max(0,x+dx));m=Math.max(m,lum[yy*bw+xx])}mx[y*bw+x]=m}
+  for(let i=0;i<bw*bh;i++){D[i*4]=D[i*4+1]=D[i*4+2]=mx[i];D[i*4+3]=255}bx.putImageData(bd,0,0);
+  const bg=newCanvas(w,h),gx=bg.getContext('2d');gx.imageSmoothingQuality='high';gx.drawImage(b1,0,0,w,h);
+  const B=gx.getImageData(0,0,w,h).data,o=newCanvas(w,h),ox=o.getContext('2d'),od=ox.getImageData(0,0,w,h),O=od.data,g=gray(cv);
+  const hist=new Uint32Array(256),tmp=new Uint8ClampedArray(w*h);
+  for(let j=0;j<w*h;j++){const v=Math.min(255,Math.round(g[j]*255/Math.max(30,B[j*4])));tmp[j]=v;hist[v]++}
+  let lo=0,c=0;const cut=w*h*0.01;while(lo<254&&(c+=hist[lo])<cut)lo++;
+  for(let j=0;j<w*h;j++){const v=Math.max(0,Math.min(255,(tmp[j]-lo)*255/Math.max(1,250-lo)));O[j*4]=O[j*4+1]=O[j*4+2]=v;O[j*4+3]=255}
+  ox.putImageData(od,0,0);return o;
+}
+function setBase(p,cv,swap){p.base=cv;p.cv.width=cv.width;p.cv.height=cv.height;if(swap)[p.ptW,p.ptH]=[p.ptH,p.ptW]}
+function straighten(p){let a=skewAngle(p.base);if(!a)return;
+  if(a>45){setBase(p,rotated(p.base,-90),true);a-=90;p.fixed=(p.fixed||[]).concat('περιστροφή 90°');p.side=true}
+  if(Math.abs(a)>=0.25){setBase(p,rotated(p.base,-a));p.fixed=(p.fixed||[]).concat('ίσιωμα '+Math.abs(a).toFixed(1)+'°')}}
 async function ocrPages(list){
   if(!window.Tesseract)await loadScript('../lib/tesseract/tesseract.min.js');
   let cur=0;status('Φορτώνω την αναγνώριση κειμένου. Την πρώτη φορά θέλει λίγα δευτερόλεπτα…');
   const w=await withTimeout(Tesseract.createWorker('ell+eng',1,{workerPath:abs('../lib/tesseract/worker.min.js'),corePath:abs('../lib/tesseract-core'),langPath:abs('../lib/lang'),workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')status(`Διαβάζω τη σελίδα ${cur} (${Math.round(m.progress*100)}%)…`)}}),90000);
-  try{for(const p of list){cur=p.i+1;const {data}=await withTimeout(w.recognize(p.base),180000);
+  const read=async(cv,ms=180000)=>{const {data}=await withTimeout(w.recognize(ocrClean(cv)),ms);const words=(data.words||[]).filter(x=>x.text.trim().length>1);return{data,score:(data.confidence||0)*Math.min(1,words.length/25)}};
+  try{for(const p of list){cur=p.i+1;
+    /* 1. ισιώνω τη σελίδα αν η φωτογραφία είναι στραβή */
+    straighten(p);
+    let {data,score}=await read(p.base);
+    /* 2. αν δεν διαβάζεται, ίσως είναι γυρισμένη 90°: δοκιμάζω τις δύο πλευρές και κρατάω την καλύτερη */
+    /* 2. αν διαβάζεται άσχημα, ίσως είναι ανάποδα: δοκιμάζω και γυρισμένη 180° και κρατάω την καλύτερη */
+    if(score<40){status(`Η σελίδα ${cur} μοιάζει ανάποδη· δοκιμάζω γυρισμένη…`);const cv=rotated(p.base,180);try{const r=await read(cv,90000);if(r.score>score*1.3){score=r.score;data=r.data;setBase(p,cv);p.fixed=(p.fixed||[]).concat('περιστροφή 180°')}}catch(e){}}
     p.lines=(data.lines||[]).map(l=>mkLine(l.words.filter(x=>x.text.trim()).map(x=>({str:x.text,x:x.bbox.x0,y:x.bbox.y0,w:x.bbox.x1-x.bbox.x0,h:x.bbox.y1-x.bbox.y0})))).filter(L=>L.toks.length);
     p.ocr=true}}
   finally{w.terminate()}
@@ -400,6 +447,7 @@ async function open(jobs){
   const nums=scans.map(p=>pageLabel(p.i)),which=scans.length===pages.length?(files.length>1?'Τα αρχεία είναι σκαναρισμένα ή φωτογραφίες':'Το αρχείο είναι σκαναρισμένο ή φωτογραφία'):(scans.length===1?'Η σελίδα «'+nums[0]+'» είναι σκαναρισμένη':'Οι σελίδες «'+nums.join('», «')+'» είναι σκαναρισμένες');
   $('#notes').innerHTML=!scans.length?'':ocrOk?`<div class="note">${which} και ${(scans.length===pages.length?files.length>1:scans.length>1)?'διαβάστηκαν':'διαβάστηκε'} με αναγνώριση κειμένου (OCR). Η αναγνώριση μπορεί να χάσει κάτι: έλεγξε τη σελίδα με το μάτι πριν κατεβάσεις.</div>`
     :`<div class="note">${which}. Η αναγνώριση κειμένου (OCR) δεν μπόρεσε να τρέξει σε αυτόν τον browser. Μέχρι τότε πάτα «Σημάδεψε με το χέρι» και σύρε πάνω στα στοιχεία.</div>`;
+  const fx=scans.filter(p=>p.fixed);if(fx.length)$('#notes').insertAdjacentHTML('beforeend',`<div class="note">Διόρθωσα αυτόματα τη θέση ${fx.length===1&&pages.length===1?'της σελίδας':'σελίδων'} πριν την ανάγνωση (${esc([...new Set(fx.flatMap(p=>p.fixed.map(t=>t.replace(/ [\d.]+°$/,''))))].join(', '))}). Οι σκιές και το χαμηλό φως εξισορροπούνται μόνο για την ανάγνωση· η εικόνα που κατεβάζεις μένει όπως ήταν.</div>`);
   if(scans.length===pages.length&&!ocrOk)setDraw(true);
   const weak=dets.filter(d=>d.weak).length;
   if(weak)$('#notes').insertAdjacentHTML('beforeend',weak===1?'<div class="note">Βρέθηκε 1 στοιχείο που μοιάζει με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχει ετικέτα. Το άφησα ορατό: πάτα πάνω του αν θες να κρυφτεί.</div>':`<div class="note">Βρέθηκαν ${weak} στοιχεία που μοιάζουν με ΑΦΜ, ΑΜΚΑ ή πινακίδα αλλά δεν έχουν ετικέτα. Τα άφησα ορατά: πάτα πάνω τους αν θες να κρυφτούν.</div>`);
