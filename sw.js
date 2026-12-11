@@ -1,6 +1,6 @@
 /* KryftoPDF service worker: κρατά το εργαλείο στη συσκευή ώστε να δουλεύει και χωρίς ίντερνετ.
    Δεν βλέπει ποτέ τα έγγραφα: αυτά δεν περνούν από το δίκτυο. Αποθηκεύει μόνο τα αρχεία του ίδιου του site. */
-const V='kp-2026-12-11b',CORE='core-'+V,OCR='ocr-'+V,RUN='run-'+V;
+const V='kp-2026-12-11c',CORE='core-'+V,OCR='ocr-'+V,RUN='run-'+V;
 const CORE_FILES=['/app/','/manifest.webmanifest','/fonts/fonts.css',
  '/fonts/manrope-greek-400-normal.woff2','/fonts/manrope-greek-600-normal.woff2','/fonts/manrope-greek-700-normal.woff2','/fonts/manrope-greek-800-normal.woff2',
  '/fonts/manrope-latin-400-normal.woff2','/fonts/manrope-latin-600-normal.woff2','/fonts/manrope-latin-700-normal.woff2','/fonts/manrope-latin-800-normal.woff2',

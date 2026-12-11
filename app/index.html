@@ -178,10 +178,10 @@ const gray=(cv)=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.heigh
 function skewAngle(cv){
   const k=Math.min(1,700/Math.max(cv.width,cv.height)),w=Math.round(cv.width*k),h=Math.round(cv.height*k),sm=newCanvas(w,h);
   sm.getContext('2d').drawImage(cv,0,0,w,h);const g=gray(ocrClean(sm));/* χωρίς σκιές, για να μη μετρήσει η σκιά ως κείμενο */let sum=0;for(const v of g)sum+=v;const thr=sum/g.length*0.72;
-  const xs=[],ys=[];for(let y=0;y<h;y+=1)for(let x=0;x<w;x+=1)if(g[y*w+x]<thr){xs.push(x-w/2);ys.push(y-h/2)}
+  /* κρατάω μόνο το χαρτί: οι σκούρες λωρίδες γύρω του (τραπέζι, φόντο) είναι ολόκληρες στήλες/γραμμές και θα έμοιαζαν με κάθετες γραμμές κειμένου */const col=new Float32Array(w),row=new Float32Array(h);for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(g[y*w+x]<thr){col[x]++;row[y]++}let x0=0,x1=w-1,y0=0,y1=h-1;while(x0<x1&&col[x0]>h*0.45)x0++;while(x1>x0&&col[x1]>h*0.45)x1--;while(y0<y1&&row[y0]>w*0.45)y0++;while(y1>y0&&row[y1]>w*0.45)y1--;const mx=Math.round((x1-x0)*0.03),my=Math.round((y1-y0)*0.03);x0+=mx;x1-=mx;y0+=my;y1-=my;/* και ό,τι σκούρο σε μεγάλη έκταση (στραβό φόντο, γωνίες), μαζί με μια ζώνη γύρω του */const W1=w+1,I=new Uint32Array(W1*(h+1)),ii=(a,x,y)=>a[y*W1+x],box=(a,xa,ya,xb,yb)=>ii(a,xb,yb)-ii(a,xa,yb)-ii(a,xb,ya)+ii(a,xa,ya);for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){r+=g[y*w+x]<thr?1:0;I[(y+1)*W1+x+1]=I[y*W1+x+1]+r}}const R=7,B=new Uint32Array(W1*(h+1));for(let y=0;y<h;y++){let r=0;for(let x=0;x<w;x++){const xa=Math.max(0,x-R),ya=Math.max(0,y-R),xb=Math.min(w,x+R+1),yb=Math.min(h,y+R+1);r+=box(I,xa,ya,xb,yb)>(xb-xa)*(yb-ya)*0.5?1:0;B[(y+1)*W1+x+1]=B[y*W1+x+1]+r}}const D=9,xs=[],ys=[];for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++)if(g[y*w+x]<thr&&!box(B,Math.max(0,x-D),Math.max(0,y-D),Math.min(w,x+D+1),Math.min(h,y+D+1))){xs.push(x-w/2);ys.push(y-h/2)}
   if(xs.length<200)return 0;
   const step=Math.max(1,Math.floor(xs.length/40000)),H=Math.ceil(Math.hypot(w,h))+4;
-  const score=a=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),bins=new Float64Array(H);for(let i=0;i<xs.length;i+=step){const r=Math.round(-xs[i]*s+ys[i]*c+H/2);if(r>=0&&r<H)bins[r]++}let t=0;for(let i=1;i<H;i++){const d=bins[i]-bins[i-1];t+=d*d}return t};
+  const score=a=>{const s=Math.sin(a*Math.PI/180),c=Math.cos(a*Math.PI/180),bins=new Float64Array(H);for(let i=0;i<xs.length;i+=step){const r=Math.round(-xs[i]*s+ys[i]*c+H/2);if(r>=0&&r<H)bins[r]++}/* κόβω τις μεμονωμένες πολύ ψηλές κορυφές: είναι οι άκρες της σελίδας ή του τραπεζιού, όχι γραμμές κειμένου */const nz=[...bins].filter(v=>v>0).sort((a,b)=>a-b),cap=nz.length?nz[Math.floor(nz.length*0.97)]:0;let t=0;for(let i=1;i<H;i++){const d=Math.min(bins[i],cap)-Math.min(bins[i-1],cap);t+=d*d}return t};
   /* ψάχνω και γύρω στις 90°: αν οι γραμμές είναι κάθετες, η φωτογραφία είναι πλάγια */
   const near=c=>{let b=c,v0=score(c);for(let a=c-15;a<=c+15;a+=0.5){const v=score(a);if(v>v0){v0=v;b=a}}return[b,v0]};
   const [b0,s0]=near(0),[b9,s9]=near(90);/* πλάγια μόνο αν οι κάθετες γραμμές είναι καθαρά πιο έντονες */
@@ -216,7 +216,7 @@ function straighten(p){let a=skewAngle(p.base);if(!a)return;
   if(Math.abs(a)>=0.25){setBase(p,rotated(p.base,-a));p.fixed=(p.fixed||[]).concat('ίσιωμα '+Math.abs(a).toFixed(1)+'°')}}
 async function ocrPages(list){
   if(!window.Tesseract)await loadScript('../lib/tesseract/tesseract.min.js');
-  let cur=0;status('Φορτώνω την αναγνώριση κειμένου. Την πρώτη φορά θέλει λίγα δευτερόλεπτα…');
+  let cur=0;status('Φορτώνω την αναγνώριση κειμένου. Την πρώτη φορά κατεβαίνουν περίπου 8 MB· με αργή σύνδεση μπορεί να πάρει έως ένα λεπτό…');
   const w=await withTimeout(Tesseract.createWorker('ell+eng',1,{workerPath:abs('../lib/tesseract/worker.min.js'),corePath:abs('../lib/tesseract-core'),langPath:abs('../lib/lang'),workerBlobURL:false,logger:m=>{if(m.status==='recognizing text')status(`Διαβάζω τη σελίδα ${cur} (${Math.round(m.progress*100)}%)…`)}}),90000);
   const read=async(cv,ms=180000)=>{const {data}=await withTimeout(w.recognize(ocrClean(cv)),ms);const words=(data.words||[]).filter(x=>x.text.trim().length>1);return{data,score:(data.confidence||0)*Math.min(1,words.length/25)}};
   try{for(const p of list){cur=p.i+1;
@@ -240,7 +240,7 @@ const amkaOk=s=>{const d=+s.slice(0,2),m=+s.slice(2,4);return d>=1&&d<=31&&m>=1&
 const mod97=s=>{let r=0;for(const ch of s)r=(r*10+ +ch)%97;return r};
 const ibanNum=s=>(s.slice(4)+s.slice(0,4)).replace(/[A-Z]/g,c=>c.charCodeAt(0)-55);
 const ibanOk=s=>/^GR\d{25}$/.test(s)&&mod97(ibanNum(s))===1;
-const nrm=s=>s.split('').map(c=>(c.normalize('NFD').replace(/\p{M}/gu,'')[0]||c).toLowerCase()[0]).join('').replace(/σ(?![\p{L}])/gu,'ς');
+const nrm=s=>s.replace(/\u00b5/g,'μ').split('').map(c=>(c.normalize('NFD').replace(/\p{M}/gu,'')[0]||c).toLowerCase()[0]).join('').replace(/σ(?![\p{L}])/gu,'ς');
 
 /* ---------- εντοπισμός ανά γραμμή ---------- */
 const STOP=/\s(?:α\.?φ\.?μ|δ\.?ο\.?υ|α\.?μ\.?κ\.?α|α\.?δ\.?τ|τηλ|κιν|ιβαν|διευθυνση|δ\/νση|ημ\/ν|ημερομηνια|γεννησ|πινακιδ|γ\.?ε\.?μ\.?η|α\.?μ\.?α|παροχ|διπλωμ|επαγγελμα|ιδιοτητα|α\.?τ\.?α\.?κ|κ\.?α\.?ε\.?κ|πατρωνυμο|μητρωνυμο|ονομα\s+πατ|ποσοστο|αρμοδια|εκπροσωπος)/,STOPL=/\s(?:e-?mail|iban)/;
@@ -257,8 +257,8 @@ function scanLine(t){
   /* χωρίς ετικέτα: «πιθανοί», γιατί κωδικοί σε λογαριασμούς μπορεί να περνούν κατά τύχη τον έλεγχο */
   R(/(?<!\d)\d{9}(?!\d)/g,t,m=>afmOk(m[0])&&add('afm',m.index,m.index+9,true));
   R(/(?<!\d)\d{11}(?!\d)/g,t,m=>amkaOk(m[0])&&add('amka',m.index,m.index+11,true));
-  R(/GR\s?[\dOo]{2}(?:\s?[\dOo]{1,4}){5,9}(?![\dOo])/gi,t,m=>{const v=m[0].toUpperCase().replace(/\s/g,'').replace(/(?<=..)O/g,'0');if(ibanOk(v))add('iban',m.index,m.index+m[0].length)});
-  R(/i\.?\s?b\.?\s?a\.?\s?n\.?\s*[:.¦]?\s*/g,nL,m=>{const a=m.index+m[0].length,v=t.slice(a).match(/^[A-Za-z]{2}\s?[\dOo]{2}(?:\s?[\dA-Za-z]{1,4}){3,8}/);if(v)add('iban',a,a+v[0].replace(/\s+$/,'').length)});
+  R(/GR\s?[\dOoΟο]{2}(?:\s?[\dOoΟο]{1,4}){5,9}(?![\dOoΟο])/gi,t,m=>{const v=m[0].toUpperCase().replace(/\s/g,'').replace(/(?<=..)[OΟ]/g,'0');if(ibanOk(v))add('iban',m.index,m.index+m[0].length)});
+  R(/i\.?\s?b\.?\s?a\.?\s?n\.?\s*[:.¦]?\s*/g,nL,m=>{const a=m.index+m[0].length,v=t.slice(a).match(/^[A-Za-zΑ-Ρ]{2}\s?[\dOoΟο]{2}(?:\s?[\dA-Za-zΟοΙ]{1,4}){3,8}/);if(v)add('iban',a,a+v[0].replace(/\s+$/,'').length)});
   R(/(?<![\d+])(?:(?:\+|00)30[\s-]?)?(?:69\d|2\d\d)[\s-]?\d{3}[\s-]?\d{4}(?!\d)/g,t,m=>add('phone',m.index,m.index+m[0].length));
   /* τηλέφωνο με ετικέτα: ανέχομαι λάθη αναγνώρισης στα ψηφία (π.χ. 9 → 0 ή Θ, 0 → Ο) */
   if(/(?<!\p{L})(?:τηλ|κινητ|τηλεφ|phone|mobile|fax)/u.test(n))R(/(?<![\p{L}\d])(?:(?:\+|00)30[\s-]?)?[\dOΟoοΘθIlΙ|](?:[\s.-]?[\dOΟoοΘθIlΙ|]){9}(?![\p{L}\d])/gu,t,m=>{if((m[0].match(/\d/g)||[]).length>=8)add('phone',m.index,m.index+m[0].length)});
@@ -271,7 +271,7 @@ function scanLine(t){
   lab(/(?<![\p{L}])(?:ταχυδρομικη\s+διευθυνση|διευθυνση(?:\s+(?:κατοικιας|ακινητου|επικοινωνιας|αλληλογραφιας|παροχης|μισθιου)){0,2}|δ\/νση(?:\s+κατοικιας)?|κατοικια|οδος(?:\s*-\s*αριθμος)?)\s*[:¦]\s*/gu,'addr');
   R(/τ\.?\s?κ\.?\s*[:¦]?\s*(\d{3}\s?\d{2})(?!\d)/g,n,m=>add('addr',m.index+m[0].length-m[1].length,m.index+m[0].length));
   /* αριθμοί με ετικέτα: κρύβονται ακόμη κι αν το OCR διάβασε λάθος ένα ψηφίο */
-  const labNum=(re,cat,len)=>R(re,n,m=>{const a=m.index+m[0].length,mm=t.slice(a).match(/^[\dOo ]+/);if(!mm)return;let b=a,c=0;for(const ch of mm[0]){if(/[\dOo]/.test(ch)){if(c===len+2)break;c++}else if(c>=len)break;b++}while(b>a&&t[b-1]===' ')b--;if(c>=len-1)add(cat,a,b)});
+  const labNum=(re,cat,len)=>R(re,n,m=>{const a=m.index+m[0].length,mm=t.slice(a).match(/^[\dOoΟο ]+/);if(!mm)return;let b=a,c=0;for(const ch of mm[0]){if(/[\dOoΟο]/.test(ch)){if(c===len+2)break;c++}else if(c>=len)break;b++}while(b>a&&t[b-1]===' ')b--;if(c>=len-1)add(cat,a,b)});
   labNum(/(?:α\.?\s?φ\.?\s?μ\.?|αριθμος\s+φορολογικου\s+μητρωου)(?:\s*\(α\.?φ\.?μ\.?\))?(?:\s+(?:εκμισθωτη|μισθωτη|υποχρεου|συζυγου|εργαζομενου|εργοδοτη|δικαιουχου|φορ\/νου))?\s*[:¦]?\s*/g,'afm',9);
   labNum(/α\.?\s?μ\.?\s?κ\.?\s?α\.?\s*[:¦]?\s*/g,'amka',11);
   /* «ΑΦΜ - ΟΝΟΜΑΤΕΠΩΝΥΜΟ», όπως στο εκκαθαριστικό (πράξη προσδιορισμού) και στα υποσέλιδά του */
@@ -280,7 +280,7 @@ function scanLine(t){
   /* συμβαλλόμενοι σε συμβάσεις: «ο ΠΑΠΑΔΟΠΟΥΛΟΣ ΓΙΩΡΓΟΣ του Νικολάου» ή «η Μαρία Ιωάννου του Πέτρου, κάτοικος …» */
   R(/(?<![\p{L}])[οηΟΗ]\s+(\p{Lu}{3,}(?:[ -]\p{Lu}{2,}){1,3})\s+(?:του|της)\s+(\p{Lu}\p{Ll}+)(?![\p{L}])/gud,t,m=>{if(/δημοκρατ|υπουργ|εταιρ|τραπεζ|δημος|α\.?ε\.?$/.test(nrm(m[1])))return;add('name',m.indices[1][0],m.indices[2][1])});
   R(/(?<![\p{L}])[οηΟΗ]\s+(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+(?:του|της)\s+(\p{Lu}\p{Ll}+)(?=[,\s]+(?:\([^)]*\)\s*)?(?:κ[αά]τοικ|γενν[ηή]θ|γεν\.|με\s+Α\.?Φ\.?Μ|με\s+Α\.?Δ\.?Τ|με\s+αριθμ|ετ[ωώ]ν|ως\s))/gud,t,m=>add('name',m.indices[1][0],m.indices[2][1]));
-  R(/(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+του\s+(\p{Lu}\p{Ll}+)\s+και\s+της\s+(\p{Lu}\p{Ll}+)/gud,t,m=>{add('name',m.indices[1][0],m.indices[1][1]);add('name',m.indices[2][0],m.indices[3][1])});
+  R(/(\p{Lu}\p{Ll}+(?:[ -]\p{Lu}\p{Ll}+){1,2})\s+του\s+(\p{Lu}\p{Ll}+)\s+κα[ιίὶ]\s+της\s+(\p{Lu}\p{Ll}+)/gud,t,m=>{add('name',m.indices[1][0],m.indices[1][1]);add('name',m.indices[2][0],m.indices[3][1])});
   /* επιπλέον στοιχεία */
   const MON='(?:ιανουαριου|φεβρουαριου|μαρτιου|απριλιου|μαιου|ιουνιου|ιουλιου|αυγουστου|σεπτεμβριου|οκτωβριου|νοεμβριου|δεκεμβριου)';
   R(new RegExp('(?:ημερομηνια\\s+γεννησης(?:\\s*\\/\\s*date of birth)?|ημ\\/?νια\\s+γεννησης|ημ\\.?\\s?γεν(?:νησης)?\\.?|γεννηθηκε|γενν\\.)\\s*[:.¦]?\\s*(?:την\\s+|στις\\s+)?(\\d{1,2}[\\/.\\- ]\\d{1,2}[\\/.\\- ](?:19|20)?\\d{2}|\\d{1,2}\\s+'+MON+'\\s+(?:19|20)\\d{2})','g'),n,m=>add('dob',m.index+m[0].length-m[1].length,m.index+m[0].length));
