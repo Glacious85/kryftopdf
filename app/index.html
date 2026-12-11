@@ -63,7 +63,7 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
     <div class="row">
       <label class="btn pri">Επιλογή αρχείων<input id="file" type="file" multiple accept=".pdf,application/pdf,.docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document,image/jpeg,image/png,image/webp"></label>
       <label class="btn cam">Φωτογράφισε έγγραφο<input id="cam" type="file" accept="image/*" capture="environment"></label>
-      <select id="sample" class="btn" aria-label="Άνοιξε ένα δείγμα εγγράφου"><option value="">Δοκίμασε με δείγμα…</option><option value="ekkatharistiko">Εκκαθαριστικό εφορίας</option><option value="symfonitiko">Συμφωνητικό μίσθωσης</option><option value="e9">Έντυπο Ε9</option><option value="misthodosia">Απόδειξη μισθοδοσίας</option><option value="revma">Λογαριασμός ρεύματος</option></select>
+      <select id="sample" class="btn" aria-label="Άνοιξε ένα δείγμα εγγράφου"><option value="">Δοκίμασε με δείγμα…</option><option value="ekkatharistiko">Εκκαθαριστικό εφορίας</option><option value="symfonitiko">Συμφωνητικό μίσθωσης</option><option value="e9">Έντυπο Ε9</option><option value="misthodosia">Απόδειξη μισθοδοσίας</option><option value="revma">Λογαριασμός ρεύματος</option><option value="vevaiosi_apodoxon">Βεβαίωση αποδοχών</option><option value="aae_efka">Ασφαλιστική ενημερότητα e-ΕΦΚΑ</option><option value="symvolaio">Συμβόλαιο αγοραπωλησίας</option></select>
     </div>
     <span class="small">PDF, Word (.docx), JPG ή PNG · ένα ή πολλά αρχεία μαζί, έως 20</span>
   </div>
@@ -329,8 +329,10 @@ const LBL_G=new RegExp('(?<![\\p{L}\\d])(?:'+LABELS.map(x=>x[0].source).join('|'
 const LBL_ANY=new RegExp('^(?:'+LABELS.map(x=>x[0].source).join('|')+')\\s*[:.]?','');
 function pendingLabels(L){
   const n0=nrm(L.text),n=mapc(n0,L2G),nL=mapc(n0,G2L),res=[],hdrN=(n.match(LBL_G)||[]).length;
+  /* οδηγίες μέσα σε παρένθεση, π.χ. «(Πόλη - Οδός - Αριθμός - Ταχ. Κωδ.)», δεν είναι δικές τους ετικέτες */
+  const par=[...n.matchAll(/\([^)]*\)/g)].map(m=>[m.index,m.index+m[0].length]),inPar=i=>par.some(([s,e])=>i>s&&i<e);
   for(const [re,cat,lat] of LABELS){const src=lat?nL:n,g=new RegExp('(?<![\\p{L}\\d])(?:'+re.source+')\\s*[:.]?[ ]*','gu');let m;
-    while((m=g.exec(src))){const a=m.index,b=a+m[0].length;
+    while((m=g.exec(src))){const a=m.index,b=a+m[0].length;if(inPar(a))continue;
       /* μόνο αν μετά την ετικέτα δεν υπάρχει τιμή στην ίδια γραμμή, ή ακολουθεί άλλη ετικέτα */
       const cell=n.slice(b).split('¦')[0].trim().replace(/^[-–\/]\s*/,''),cell0=n0.slice(b).split('¦')[0].trim();if(cell&&!LBL_ANY.test(cell)&&!/^\/?\s*[a-z .'\/]{0,30}$/.test(cell0))continue;
       /* «ΕΤΙΚΕΤΑ ¦ τιμή» στην ίδια γραμμή: η τιμή είναι δεξιά, όχι από κάτω (εκτός αν η γραμμή είναι επικεφαλίδα πίνακα) */
@@ -338,7 +340,7 @@ function pendingLabels(L){
       const tk=L.toks.find(k=>a>=k.o&&a<k.o+k.str.length+1)||L.toks[0],te=L.toks.find(k=>b-1>=k.o&&b-1<k.o+k.str.length+1)||tk;
       res.push({cat,label:L.text.slice(a,b).trim()||'x',x0:tk.x,x1:te.x+te.w,y:tk.y,h:tk.h})}}
   /* σε πίνακες με πολλές ετικέτες στη σειρά, κάθε ετικέτα «κρατά» μόνο τη δική της στήλη */
-  const all=[];{const g=new RegExp('(?<![\\p{L}\\d])(?:'+LABELS.map(x=>x[0].source).join('|')+')','gu');let m;for(const src of [n,nL]){g.lastIndex=0;while((m=g.exec(src))){const tk=L.toks.find(k=>m.index>=k.o&&m.index<k.o+k.str.length+1);if(tk)all.push(tk.x)}}}
+  const all=[];{const g=new RegExp('(?<![\\p{L}\\d])(?:'+LABELS.map(x=>x[0].source).join('|')+')','gu');let m;for(const src of [n,nL]){g.lastIndex=0;let pe=-9;while((m=g.exec(src))){const st=m.index;if(inPar(st))continue;/* «Δ/νση κατοικίας»: η δεύτερη λέξη συνεχίζει την ίδια ετικέτα, δεν ανοίγει νέα στήλη */const adj=/^[\s:.]*$/.test(src.slice(pe,st))&&pe>=0;pe=st+m[0].length;if(adj)continue;const tk=L.toks.find(k=>st>=k.o&&st<k.o+k.str.length+1);if(tk)all.push(tk.x)}}}
   const xs=[...new Set(all)].sort((a,b)=>a-b);
   for(const P of res){const prev=xs.filter(x=>x<P.x0-1).pop(),next=xs.find(x=>x>P.x0+1);
     P.lo=prev==null?-1e9:(prev+P.x0)/2;P.hi=next==null?1e9:next-P.h*.3}
@@ -358,7 +360,7 @@ function belowValue(p,li,P){
     if(!prose&&t0.y-P.y<P.h*1.45&&sel.every(k=>!/\d/.test(k.str)&&k.str===k.str.toUpperCase()))continue;
     const cut=[sel[0]];for(let i=1;i<sel.length;i++){if(sel[i].x-(sel[i-1].x+sel[i-1].w)>P.h*2.5)break;cut.push(sel[i])}
     const txt=cut.map(k=>k.str).join(' ');if(LBL_ANY.test(mapc(nrm(txt),L2G))||LBL_ANY.test(mapc(nrm(txt),G2L)))continue;
-    const L0=P.label.replace(/\s*\/.*$/,'').replace(/[\s¦]+$/,''),lab={str:/[:.]$/.test(L0)?L0:L0+':',x:cut[0].x-2,y:cut[0].y,w:1,h:cut[0].h},syn=mkLine([lab,...cut.map(k=>({...k}))]),off=lab.str.length+1;
+    const L0=P.label.replace(/\s+\/.*$/,'').replace(/[\s¦]+$/,''),lab={str:/[:.]$/.test(L0)?L0:L0+':',x:cut[0].x-2,y:cut[0].y,w:1,h:cut[0].h},syn=mkLine([lab,...cut.map(k=>({...k}))]),off=lab.str.length+1;
     const found=scanLine(syn.text).filter(f=>f.a>=off&&(f.cat===P.cat||(P.cat==='adt'&&f.cat==='adt')));
     if(!found.length)continue;
     const out=found.map(f=>({L:syn,f}));
