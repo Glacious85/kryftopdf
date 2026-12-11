@@ -68,6 +68,9 @@ h1{font-size:clamp(30px,4.4vw,48px);max-width:20ch}
     <span class="small">PDF, Word (.docx), JPG ή PNG · ένα ή πολλά αρχεία μαζί, έως 20</span>
   </div>
   <p id="status" role="status"></p>
+  <p id="offline" class="small" hidden style="margin:10px 0 0;font-size:14px"></p>
+  <p id="installRow" hidden style="margin:10px 0 0"><button type="button" id="installBtn" class="btn">Εγκατάσταση ως εφαρμογή</button></p>
+  <p id="iosHint" class="small" hidden style="margin:10px 0 0;font-size:14px">Στο iPhone: πάτα <b>Κοινοποίηση</b> και μετά <b>«Προσθήκη στην οθόνη Αφετηρίας»</b> για να το έχεις σαν εφαρμογή.</p>
 </div></header>
 
 <style>
@@ -733,6 +736,22 @@ $('#kwf').addEventListener('submit',e=>{e.preventDefault();const v=$('#kwi').val
 $('#kwl').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=kws[+b.dataset.i];kws=kws.filter(x=>x!==k);dets=dets.filter(d=>d.kw!==k);renderKw();refresh()});
 $('#list').addEventListener('change',e=>{const d=dets.find(d=>d.id===+e.target.dataset.id);if(d){d.on=e.target.checked;refresh()}});
 }
+</script>
+<script>
+/* χωρίς ίντερνετ: το εργαλείο μένει στη συσκευή μετά την πρώτη επίσκεψη */
+(function(){
+  const off=document.getElementById('offline'),standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const show=k=>{off.hidden=false;off.innerHTML=k==='ocr-ready'?'✓ <b>Δουλεύει και χωρίς ίντερνετ</b>, μαζί με τις φωτογραφίες. Δοκίμασέ το σε λειτουργία πτήσης: αφού δουλεύει, είναι σίγουρο ότι τίποτα δεν ανεβαίνει.':'✓ <b>Δουλεύει και χωρίς ίντερνετ</b> για PDF και Word. Για φωτογραφίες χωρίς ίντερνετ, μένει λίγο ακόμα να κατέβει η αναγνώριση κειμένου.'};
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+    navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(()=>navigator.serviceWorker.ready).then(r=>{(navigator.serviceWorker.controller||r.active).postMessage('kp-status')}).catch(()=>{});
+    navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.kp)show(e.data.kp)});
+  }
+  let ev=null;const row=document.getElementById('installRow');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;if(!standalone)row.hidden=false});
+  document.getElementById('installBtn').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;row.hidden=true});
+  addEventListener('appinstalled',()=>{row.hidden=true});
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)document.getElementById('iosHint').hidden=false;
+})();
 </script>
 </body>
 </html>

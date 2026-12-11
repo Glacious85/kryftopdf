@@ -3,7 +3,7 @@
  "short_name": "KryftoPDF",
  "description": "Κρύψε ΑΦΜ, ΑΜΚΑ, IBAN και διευθύνσεις από ελληνικά έγγραφα. Όλα στη συσκευή σου.",
  "lang": "el",
- "start_url": "/app/index.html",
+ "start_url": "/app/",
  "scope": "/",
  "display": "standalone",
  "background_color": "#ffffff",
