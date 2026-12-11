@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<title>Pro – δοκιμαστική πληρωμή – KryftoPDF</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath d='M10 3h20l11 11v29a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z' fill='%23101418'/%3E%3Crect x='8' y='17' width='33' height='12' fill='%23ffd84a'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101418);--ink:light-dark(#101418,#eef1f4);--mut:light-dark(#525c68,#9ea8b3);--line:light-dark(#e3e7eb,#28303a);--soft:light-dark(#f5f6f8,#161c23);--y:#ffd84a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif}
+.w{max-width:640px;margin:0 auto;padding:48px 20px}
+.warn{background:#fff3bf;color:#5c4400;border:1px solid #f0c400;border-radius:12px;padding:12px 16px;font-size:15px;margin-bottom:28px}
+h1{font-size:34px;line-height:1.15;margin:0 0 12px}
+.card{border:1px solid var(--line);border-radius:18px;padding:24px;margin:22px 0;background:var(--soft)}
+.price{font-size:40px;font-weight:800}.price small{font-size:17px;color:var(--mut);font-weight:600}
+ul{padding-left:20px;margin:12px 0 20px}li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:12px;background:var(--y);color:#101418;font-weight:800;text-decoration:none}
+.small{font-size:14px;color:var(--mut)}code{background:var(--soft);padding:2px 6px;border-radius:6px}
+#ok{display:none}.done #ok{display:block}.done #buy{display:none}
+</style>
+<script defer src="/js/stats.js"></script>
+</head>
+<body>
+<div class="w">
+  <div class="warn"><b>Δοκιμαστική σελίδα.</b> Δεν χρεώνεται τίποτα: η πληρωμή γίνεται σε δοκιμαστική λειτουργία του Stripe. Η σελίδα δεν εμφανίζεται στο μενού ούτε στο Google.</div>
+  <div id="buy">
+    <h1>KryftoPDF Pro για γραφεία</h1>
+    <div class="card">
+      <div class="price">9 € <small>/ μήνα</small></div>
+      <ul><li>Όλα τα δωρεάν</li><li>Μεγαλύτερες παρτίδες αρχείων</li><li>Αποθηκευμένες λίστες λέξεων ανά πελάτη</li><li>Υποστήριξη στα ελληνικά</li></ul>
+      <a class="btn" href="https://buy.stripe.com/test_8x214m0TWduD7Nj8sSfrW00" data-umami-event="pro-dokimi-pliromi">Συνέχεια στην πληρωμή</a>
+    </div>
+    <p class="small">Για δοκιμή χρησιμοποίησε την κάρτα <code>4242 4242 4242 4242</code>, οποιαδήποτε μελλοντική ημερομηνία λήξης, οποιοδήποτε CVC και οποιοδήποτε email.</p>
+  </div>
+  <div id="ok">
+    <h1>Η δοκιμαστική πληρωμή ολοκληρώθηκε ✓</h1>
+    <p>Το Stripe σε έφερε πίσω στο site. Έτσι θα δουλεύει και η πραγματική συνδρομή, όταν ενεργοποιηθεί.</p>
+    <p class="small">Δεν χρεώθηκε τίποτα. Η «συνδρομή» φαίνεται μόνο στη δοκιμαστική λειτουργία (Sandbox) του Stripe.</p>
+    <p><a href="/app/">Πίσω στο εργαλείο</a></p>
+  </div>
+</div>
+<script>
+if(new URLSearchParams(location.search).get('ok')==='1'){document.body.classList.add('done');
+  /* μετράει την επιστροφή από το Stripe ως συμβάν, μόνο αν φορτώσει το σενάριο στατιστικών */
+  addEventListener('load',()=>{const a=document.createElement('a');a.setAttribute('data-umami-event','pro-dokimi-epistrofi');a.style.display='none';document.body.append(a);setTimeout(()=>{a.addEventListener('click',e=>e.preventDefault());a.click();a.remove()},300)})}
+</script>
+</body>
+</html>
